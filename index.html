@@ -538,6 +538,12 @@
       .budget-sub { color: var(--ink-2); font-size: .76rem; margin-top: 3px; }
       .budget-row.total { border-top: 2px solid var(--ink); border-radius: 0; margin-top: 4px; padding-top: 9px; }
       .budget-row.total .bname, .budget-row.total .bamt { font-weight: 900; }
+      .budget-list.use-items .budget-row { grid-template-columns: minmax(7.2em, 10.8em) 1fr 7.2em; }
+      .budget-list.use-items .bname { white-space: normal; }
+      .ministry-panel[hidden] { display: none; }
+      .ministry-head { font-weight: 800; font-size: 1rem; margin: 12px 0 2px; }
+      .ministry-total { color: var(--ink-2); font-size: .85rem; margin: 0 0 8px; }
+      .ministry-note { color: var(--ink-2); font-size: .82rem; margin: 8px 0 0; }
       .burden-svg .area-tax { fill: var(--c-income); opacity: .80; }
       .burden-svg .area-soc { fill: var(--c-shaho); opacity: .70; }
       .burden-svg .line-total { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
@@ -701,6 +707,7 @@
               <button type="button" class="side-sub-btn" data-side-subtab="taxhist" aria-selected="false">税収の推移</button>
               <button type="button" class="side-sub-btn" data-side-subtab="burden" aria-selected="false">国民負担率</button>
               <button type="button" class="side-sub-btn" data-side-subtab="benefit" aria-selected="false">社会保障給付費</button>
+              <button type="button" class="side-sub-btn" data-side-subtab="use" aria-selected="false">使い道</button>
             </div>
             <button type="button" class="side-btn has-subs" data-target-tab="pop" data-cat="cat-data" role="tab" aria-selected="false" aria-expanded="false">人口</button>
             <div class="side-subs" data-side-subs="pop" hidden>
@@ -750,7 +757,7 @@
     <main>
       <h1>でーたけんきゅうじょ</h1>
       <p class="subtitle">年収と税金の計算／年金／国の予算／人口／労働／政治／エネルギー／給付金のデータ集と出典一覧</p>
-      <p class="lead" id="leadText">年収（額面）を入れるだけで、所得税・住民税・社会保険料と手取りの目安がわかります。ふるさと納税で自己負担2,000円で済む寄付上限の目安も、同じ入力から試算できます。買い物で払う消費税の概算や、会社が負担する社会保険料と総人件費もあわせて試算できます。会社員では、年収が給与所得者の中で上位何%かもわかります。「ランキング」タブには自治体別比較もあり、協会けんぽの健康保険料率の47都道府県ランキング（入力中の年収での社会保険料・手取りの比較）と、国民健康保険料の主要都市比較（単身・40歳未満・前年所得200万円のモデルケース、53件）を載せています。年代別（年齢階層別）の平均年収と、自分の年収を比べる表示もあります。世界全体の所得分布での位置や、アメリカ・ドイツ・韓国など主要国の賃金分布の中で上位何%に入るかも比べられます。年収階級別の人数（分布）は2008年・2013年・2019年・2024年の各年の統計に切り替えて比べられます。また、同じ年収のまま2008年（平成20年）〜2026年（令和8年）の各年の制度で計算し直した「年別の手取り」もグラフで見られます。財務省・OECDの統計による主要国との「国際比較」（国民負担率と税ウェッジ）も載せています。働き方で「自営業・個人事業主」を選ぶと、売上・経費から事業所得・国民年金・国民健康保険・個人事業税と手残りを試算できます。「年金」タブでは、今の年収のまま働き続けた場合に65歳から受け取る老齢年金の目安も試算できます。年金保険料の推移（厚生年金保険料率と国民年金保険料の月額、2004年〜2026年）と、受け取る側の老齢基礎年金・満額（年額）の推移もグラフで確認できます。「国の予算」タブでは、一般会計予算の歳入の内訳と省庁別の歳出を一覧でき、年度を切り替えて2010年度・2015年度・2020年度・2025年度・2026年度の当初予算（総額は92.3兆円〜122.3兆円）を比べられます。歳入のうち税収については、消費税・所得税・法人税など税目別の内訳も年度ごとに表示されます。税収の決算額の長期推移（1990年度〜2025年度、所得税・法人税・消費税・その他の積み上げ）もグラフで載せています。同じタブには、税金と社会保険料を合わせた国民負担率（対国民所得比）の1970年度〜2026年度の推移グラフも載せています。さらに、社会保障給付費（年金・医療・福祉その他の3区分）の1990年度〜2024年度の推移も積み上げグラフで載せています。「人口」タブでは、総人口の推移と将来推計（1970年〜2070年）、年齢3区分（年少・生産年齢・老年）の構成と高齢化率の変化、生産年齢人口何人で高齢者1人を支える構造かも載せています。「労働」タブでは、厚生労働省「毎月勤労統計調査」による産業別の残業時間（所定外労働時間・1人平均月間）の2010年〜2025年の推移を、産業を切り替える折れ線グラフと、年度を切り替えて見られる産業別ランキング（2010年〜2025年）で載せています。あわせて、財務省「法人企業統計調査」による産業別の売上高ランキング（2015年度・2020年度・2024年度）と、国税庁「民間給与実態統計調査」による産業別の平均年収ランキング（2019年分・2024年分）も、年度を切り替えて見られます。さらに、厚生労働省「就労条件総合調査」（令和7年調査）による産業別の年間休日数ランキング（労働者1人平均、全産業平均116.6日）も載せています。「政治」タブでは、衆議院議員総選挙ごとの政党別獲得議席数（1990年〜2024年の12回）の推移を、政党別に色分けした積み上げグラフと、選挙ごとの年表形式の数値表で載せています。あわせて、税金から政党に配られる政党交付金の政党別交付額（2015年・2020年・2025年）も、年を切り替える横棒グラフで載せています。さらに、衆議院総選挙と参議院通常選挙の投票率の推移（戦後〜最新、衆院選は1946年〜2026年・参院選は1947年〜2025年）を2系列の折れ線グラフと選挙ごとの数値表で載せ、2024年衆議院総選挙については総務省の抽出調査による年代別投票率（10歳刻み）も棒グラフで載せています。「エネルギー」タブでは、日本の発電電力量と電源構成（火力・原子力・水力・再生可能エネルギー）の推移を、資源エネルギー庁「総合エネルギー統計」に基づき、東日本大震災の前（2010年度）から2024年度まで、電源別の積み上げグラフと表で載せています。発電した電気が産業・業務・家庭・運輸のどの部門で使われたか（電力の最終消費）も、同じ年度について部門別の積み上げグラフと表で載せています。発電量と最終消費の差（ロス・所内消費など）も、年度ごとの電力量と発電量に対する割合で載せています。あわせて、一次エネルギー自給率の推移（1990年度〜2024年度、IEAベース。震災前の約20%から2014年度に過去最低の6.3%まで落ち、2024年度は16.3%）も、折れ線グラフと表で載せています。「出典」タブでは、サイト全体で使っている統計・公表資料をタブごとにまとめ、発行機関・資料名と使っているデータの一覧が見られます。「給付金」タブでは、会社を辞めたときに使える公的支援（失業手当の目安計算、再就職手当、健康保険の3つの選択肢、国民年金の特例免除、傷病手当金、教育訓練給付と職業訓練）に加えて、子育て・出産（出産育児一時金50万円、児童手当、育児休業給付金、高校・大学の修学支援）、住まい（住宅ローン減税、省エネリフォーム補助、移住支援金、結婚新生活支援）、病気・ケガ・介護（高額療養費、医療費控除、介護休業給付金、被災者生活再建支援金）など、条件を満たすと個人が受けられる国の給付・補助をまとめています。自治体独自の上乗せがある制度は、その旨を明記しています。</p>
+      <p class="lead" id="leadText">年収（額面）を入れるだけで、所得税・住民税・社会保険料と手取りの目安がわかります。ふるさと納税で自己負担2,000円で済む寄付上限の目安も、同じ入力から試算できます。買い物で払う消費税の概算や、会社が負担する社会保険料と総人件費もあわせて試算できます。会社員では、年収が給与所得者の中で上位何%かもわかります。「ランキング」タブには自治体別比較もあり、協会けんぽの健康保険料率の47都道府県ランキング（入力中の年収での社会保険料・手取りの比較）と、国民健康保険料の主要都市比較（単身・40歳未満・前年所得200万円のモデルケース、53件）を載せています。年代別（年齢階層別）の平均年収と、自分の年収を比べる表示もあります。世界全体の所得分布での位置や、アメリカ・ドイツ・韓国など主要国の賃金分布の中で上位何%に入るかも比べられます。年収階級別の人数（分布）は2008年・2013年・2019年・2024年の各年の統計に切り替えて比べられます。また、同じ年収のまま2008年（平成20年）〜2026年（令和8年）の各年の制度で計算し直した「年別の手取り」もグラフで見られます。財務省・OECDの統計による主要国との「国際比較」（国民負担率と税ウェッジ）も載せています。働き方で「自営業・個人事業主」を選ぶと、売上・経費から事業所得・国民年金・国民健康保険・個人事業税と手残りを試算できます。「年金」タブでは、今の年収のまま働き続けた場合に65歳から受け取る老齢年金の目安も試算できます。年金保険料の推移（厚生年金保険料率と国民年金保険料の月額、2004年〜2026年）と、受け取る側の老齢基礎年金・満額（年額）の推移もグラフで確認できます。「国の予算」タブでは、一般会計予算の歳入の内訳と省庁別の歳出を一覧でき、年度を切り替えて2010年度・2015年度・2020年度・2025年度・2026年度の当初予算（総額は92.3兆円〜122.3兆円）を比べられます。歳出については、目的別（主要経費別）の内訳と、主な省庁ごとの使い道（令和8年度）も「使い道」サブタブに載せています。歳入のうち税収については、消費税・所得税・法人税など税目別の内訳も年度ごとに表示されます。税収の決算額の長期推移（1990年度〜2025年度、所得税・法人税・消費税・その他の積み上げ）もグラフで載せています。同じタブには、税金と社会保険料を合わせた国民負担率（対国民所得比）の1970年度〜2026年度の推移グラフも載せています。さらに、社会保障給付費（年金・医療・福祉その他の3区分）の1990年度〜2024年度の推移も積み上げグラフで載せています。「人口」タブでは、総人口の推移と将来推計（1970年〜2070年）、年齢3区分（年少・生産年齢・老年）の構成と高齢化率の変化、生産年齢人口何人で高齢者1人を支える構造かも載せています。「労働」タブでは、厚生労働省「毎月勤労統計調査」による産業別の残業時間（所定外労働時間・1人平均月間）の2010年〜2025年の推移を、産業を切り替える折れ線グラフと、年度を切り替えて見られる産業別ランキング（2010年〜2025年）で載せています。あわせて、財務省「法人企業統計調査」による産業別の売上高ランキング（2015年度・2020年度・2024年度）と、国税庁「民間給与実態統計調査」による産業別の平均年収ランキング（2019年分・2024年分）も、年度を切り替えて見られます。さらに、厚生労働省「就労条件総合調査」（令和7年調査）による産業別の年間休日数ランキング（労働者1人平均、全産業平均116.6日）も載せています。「政治」タブでは、衆議院議員総選挙ごとの政党別獲得議席数（1990年〜2024年の12回）の推移を、政党別に色分けした積み上げグラフと、選挙ごとの年表形式の数値表で載せています。あわせて、税金から政党に配られる政党交付金の政党別交付額（2015年・2020年・2025年）も、年を切り替える横棒グラフで載せています。さらに、衆議院総選挙と参議院通常選挙の投票率の推移（戦後〜最新、衆院選は1946年〜2026年・参院選は1947年〜2025年）を2系列の折れ線グラフと選挙ごとの数値表で載せ、2024年衆議院総選挙については総務省の抽出調査による年代別投票率（10歳刻み）も棒グラフで載せています。「エネルギー」タブでは、日本の発電電力量と電源構成（火力・原子力・水力・再生可能エネルギー）の推移を、資源エネルギー庁「総合エネルギー統計」に基づき、東日本大震災の前（2010年度）から2024年度まで、電源別の積み上げグラフと表で載せています。発電した電気が産業・業務・家庭・運輸のどの部門で使われたか（電力の最終消費）も、同じ年度について部門別の積み上げグラフと表で載せています。発電量と最終消費の差（ロス・所内消費など）も、年度ごとの電力量と発電量に対する割合で載せています。あわせて、一次エネルギー自給率の推移（1990年度〜2024年度、IEAベース。震災前の約20%から2014年度に過去最低の6.3%まで落ち、2024年度は16.3%）も、折れ線グラフと表で載せています。「出典」タブでは、サイト全体で使っている統計・公表資料をタブごとにまとめ、発行機関・資料名と使っているデータの一覧が見られます。「給付金」タブでは、会社を辞めたときに使える公的支援（失業手当の目安計算、再就職手当、健康保険の3つの選択肢、国民年金の特例免除、傷病手当金、教育訓練給付と職業訓練）に加えて、子育て・出産（出産育児一時金50万円、児童手当、育児休業給付金、高校・大学の修学支援）、住まい（住宅ローン減税、省エネリフォーム補助、移住支援金、結婚新生活支援）、病気・ケガ・介護（高額療養費、医療費控除、介護休業給付金、被災者生活再建支援金）など、条件を満たすと個人が受けられる国の給付・補助をまとめています。自治体独自の上乗せがある制度は、その旨を明記しています。</p>
       <div class="premise">
         <span>令和8年分</span>
         <span id="workChip">会社員・給与所得のみ</span>
@@ -1522,6 +1529,7 @@
           <button type="button" class="subtab-btn" data-subtab="taxhist" role="tab" aria-selected="false">税収の推移</button>
           <button type="button" class="subtab-btn" data-subtab="burden" role="tab" aria-selected="false">国民負担率</button>
           <button type="button" class="subtab-btn" data-subtab="benefit" role="tab" aria-selected="false">社会保障給付費</button>
+          <button type="button" class="subtab-btn" data-subtab="use" role="tab" aria-selected="false">使い道</button>
         </div>
 
         <h3>歳入（入ってくるお金）</h3>
@@ -1664,6 +1672,128 @@
           <div class="budget-row total"><span class="bname">合計</span><div></div><span class="bamt num">1,223,092億円<span class="bpct">100%</span></span></div>
         </div>
 
+        <h3>目的別に見る（主要経費別）</h3>
+        <p class="intl-sub">上の「所管別」とは別の切り口で、同じ令和8年度（2026年度）一般会計の歳出を「何のために使うか」で分類した、財務省の主要経費別内訳です。省庁をまたぐ経費も目的ごとにまとめ直しているため、所管別の金額とは一致しない項目があります（例：文教及び科学振興費には、文部科学省以外の省庁の科学技術経費も含まれます）。金額の大きい順で、バーの長さは最大の社会保障関係費を100%とした相対表示です。この内訳は令和8年度のみで、年度切替の対象外です。</p>
+        <div class="budget-list" role="img" aria-label="令和8年度一般会計の主要経費別内訳。社会保障関係費390,559億円（31.9%）が最大で、国債費312,758億円（25.6%）、地方交付税交付金等208,778億円（17.1%）と続きます">
+          <div class="budget-row"><span class="bname">社会保障関係費</span><div><div class="budget-track"><div style="width:100%"></div></div><div class="budget-sub">年金給付費 139,012億円・医療給付費 126,895億円・介護給付費 37,806億円・生活扶助等社会福祉費 47,277億円・少子化対策費 35,335億円・保健衛生対策費 3,778億円・雇用労災対策費 456億円</div></div><span class="bamt num">390,559億円<span class="bpct">31.9%</span></span></div>
+          <div class="budget-row"><span class="bname">国債費</span><div><div class="budget-track"><div style="width:80.1%"></div></div><div class="budget-sub">債務償還費 182,086億円（借金の元本返済）・利払費等 130,672億円（利子の支払いなど）</div></div><span class="bamt num">312,758億円<span class="bpct">25.6%</span></span></div>
+          <div class="budget-row"><span class="bname">地方交付税交付金等</span><div><div class="budget-track"><div style="width:53.5%"></div></div><div class="budget-sub">地方自治体の一般財源を補うための配分（総務省所管）</div></div><span class="bamt num">208,778億円<span class="bpct">17.1%</span></span></div>
+          <div class="budget-row"><span class="bname">その他</span><div><div class="budget-track"><div style="width:25.5%"></div></div><div class="budget-sub">その他の事項経費 61,640億円・食料安定供給費 12,729億円・予備費 10,000億円・エネルギー対策費 8,001億円・経済協力費 5,108億円・中小企業対策費 1,700億円・恩給関係費 493億円</div></div><span class="bamt num">99,670億円<span class="bpct">8.1%</span></span></div>
+          <div class="budget-row"><span class="bname">防衛関係費</span><div><div class="budget-track"><div style="width:23.0%"></div></div><div class="budget-sub">自衛隊の人件・糧食費、装備品の購入・維持整備など（防衛省所管）</div></div><span class="bamt num">89,843億円<span class="bpct">7.3%</span></span></div>
+          <div class="budget-row"><span class="bname">公共事業関係費</span><div><div class="budget-track"><div style="width:15.6%"></div></div><div class="budget-sub">治水・道路・港湾・住宅などのインフラ整備（国土交通省・農林水産省など）</div></div><span class="bamt num">61,078億円<span class="bpct">5.0%</span></span></div>
+          <div class="budget-row"><span class="bname">文教及び科学振興費</span><div><div class="budget-track"><div style="width:15.5%"></div></div><div class="budget-sub">文教関係費 46,029億円・科学技術振興費 14,378億円（他省庁の科学技術経費を含む）</div></div><span class="bamt num">60,406億円<span class="bpct">4.9%</span></span></div>
+          <div class="budget-row total"><span class="bname">合計</span><div></div><span class="bamt num">1,223,092億円<span class="bpct">100%</span></span></div>
+        </div>
+        <table class="pen-table">
+          <thead>
+            <tr><th scope="col">経費</th><th scope="col">金額</th><th scope="col">構成比</th><th scope="col">主な中身</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>社会保障関係費</td><td class="num">390,559億円</td><td class="num">31.9%</td><td>年金・医療・介護の給付、生活保護、子育て支援など</td></tr>
+            <tr><td>国債費</td><td class="num">312,758億円</td><td class="num">25.6%</td><td>国債の元本返済（債務償還費）と利払い</td></tr>
+            <tr><td>地方交付税交付金等</td><td class="num">208,778億円</td><td class="num">17.1%</td><td>地方自治体への一般財源の配分</td></tr>
+            <tr><td>その他</td><td class="num">99,670億円</td><td class="num">8.1%</td><td>食料安定供給、エネルギー対策、経済協力（ODA）、予備費など</td></tr>
+            <tr><td>防衛関係費</td><td class="num">89,843億円</td><td class="num">7.3%</td><td>自衛隊の人件費・装備品・維持整備など</td></tr>
+            <tr><td>公共事業関係費</td><td class="num">61,078億円</td><td class="num">5.0%</td><td>治水・道路・港湾・住宅などのインフラ整備</td></tr>
+            <tr><td>文教及び科学振興費</td><td class="num">60,406億円</td><td class="num">4.9%</td><td>義務教育・大学・私学助成、科学技術の研究開発</td></tr>
+            <tr><td>合計</td><td class="num">1,223,092億円</td><td class="num">100%</td><td>一般会計総額と一致</td></tr>
+          </tbody>
+        </table>
+
+        <h3>省庁ごとの主な使い道（令和8年度）</h3>
+        <p class="intl-sub">主な省庁について、その予算が何に使われているかを、各省庁の当初予算概要などの公式資料から主な項目だけ抜き出しました。全額の内訳ではなく、項目の合計が省庁の総額と一致しない場合があります。省庁によって集計の範囲が異なるため、各パネルに範囲を明記しています。この内訳も令和8年度のみで、年度切替の対象外です。</p>
+        <div class="hist-ctl">
+          <div>
+            <label for="ministryUseSelect">省庁を選ぶ</label>
+            <select id="ministryUseSelect">
+              <option value="mhlw" selected>厚生労働省</option>
+              <option value="mof">財務省</option>
+              <option value="soumu">総務省</option>
+              <option value="mod">防衛省</option>
+              <option value="mlit">国土交通省</option>
+              <option value="mext">文部科学省</option>
+              <option value="cfa">こども家庭庁</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ministry-panel" data-ministry-panel="mhlw">
+          <p class="ministry-head">厚生労働省</p>
+          <p class="ministry-total">一般会計 350,433億円。厚生労働省「令和8年度厚生労働省予算の概要」の主要経費別の内訳です。約95%が年金・医療などの給付の国庫負担といった義務的経費です。</p>
+          <div class="budget-list use-items">
+            <div class="budget-row"><span class="bname">年金</span><div><div class="budget-track"><div style="width:100%"></div></div><div class="budget-sub">基礎年金の国庫負担など、年金給付への国の支出</div></div><span class="bamt num">138,231億円<span class="bpct">39.4%</span></span></div>
+            <div class="budget-row"><span class="bname">医療</span><div><div class="budget-track"><div style="width:91.6%"></div></div><div class="budget-sub">医療給付費の国庫負担など</div></div><span class="bamt num">126,682億円<span class="bpct">36.2%</span></span></div>
+            <div class="budget-row"><span class="bname">介護</span><div><div class="budget-track"><div style="width:27.0%"></div></div><div class="budget-sub">介護給付費の国庫負担など</div></div><span class="bamt num">37,319億円<span class="bpct">10.6%</span></span></div>
+            <div class="budget-row"><span class="bname">福祉等</span><div><div class="budget-track"><div style="width:26.9%"></div></div><div class="budget-sub">生活保護・障害福祉・児童福祉など</div></div><span class="bamt num">37,178億円<span class="bpct">10.6%</span></span></div>
+            <div class="budget-row"><span class="bname">雇用</span><div><div class="budget-track"><div style="width:1.0%"></div></div></div><span class="bamt num">1,413億円<span class="bpct">0.4%</span></span></div>
+            <div class="budget-row"><span class="bname">その他</span><div><div class="budget-track"><div style="width:7.0%"></div></div><div class="budget-sub">公共投資関係費・行政経費など（残りの額）</div></div><span class="bamt num">9,610億円<span class="bpct">2.7%</span></span></div>
+          </div>
+        </div>
+
+        <div class="ministry-panel" data-ministry-panel="mof" hidden>
+          <p class="ministry-head">財務省</p>
+          <p class="ministry-total">一般会計 326,116億円。その約96%は国債費（国の借金の元本返済と利払い）で、財務省が自由に使えるお金ではありません。</p>
+          <div class="budget-list use-items">
+            <div class="budget-row"><span class="bname">国債費</span><div><div class="budget-track"><div style="width:100%"></div></div><div class="budget-sub">債務償還費 182,086億円（元本の返済）・利払費等 130,672億円（利子の支払いなど）</div></div><span class="bamt num">312,758億円<span class="bpct">95.9%</span></span></div>
+            <div class="budget-row"><span class="bname">その他</span><div><div class="budget-track"><div style="width:4.3%"></div></div><div class="budget-sub">税関・国税庁などの運営経費ほか（残りの額）</div></div><span class="bamt num">13,358億円<span class="bpct">4.1%</span></span></div>
+          </div>
+        </div>
+
+        <div class="ministry-panel" data-ministry-panel="soumu" hidden>
+          <p class="ministry-head">総務省</p>
+          <p class="ministry-total">一般会計 212,701億円。その約98%は地方交付税交付金等で、地方自治体へ配るお金が大半です。</p>
+          <div class="budget-list use-items">
+            <div class="budget-row"><span class="bname">地方交付税交付金等</span><div><div class="budget-track"><div style="width:100%"></div></div><div class="budget-sub">どの自治体でも一定の行政サービスを行えるよう、財源を調整して配分する交付金</div></div><span class="bamt num">208,778億円<span class="bpct">98.2%</span></span></div>
+            <div class="budget-row"><span class="bname">その他</span><div><div class="budget-track"><div style="width:1.9%"></div></div><div class="budget-sub">消防・情報通信・統計・行政運営など（残りの額）</div></div><span class="bamt num">3,923億円<span class="bpct">1.8%</span></span></div>
+          </div>
+        </div>
+
+        <div class="ministry-panel" data-ministry-panel="mod" hidden>
+          <p class="ministry-head">防衛省</p>
+          <p class="ministry-total">防衛関係予算 90,353億円（防衛省所管の防衛関係費89,843億円に、デジタル庁所管の防衛システム経費を加えた額）。防衛省資料による人件・糧食費と物件費の内訳です。</p>
+          <div class="budget-list use-items">
+            <div class="budget-row"><span class="bname">物件費</span><div><div class="budget-track"><div style="width:100%"></div></div><div class="budget-sub">装備品の購入・維持整備、研究開発、施設整備、基地周辺対策など。防衛省の説明では、戦車・護衛艦・戦闘機などの装備品の購入費は全体の約2割です</div></div><span class="bamt num">66,456億円<span class="bpct">73.5%</span></span></div>
+            <div class="budget-row"><span class="bname">人件・糧食費</span><div><div class="budget-track"><div style="width:36.0%"></div></div><div class="budget-sub">自衛官らの給与・退職金、隊員の食事など</div></div><span class="bamt num">23,897億円<span class="bpct">26.5%</span></span></div>
+          </div>
+        </div>
+
+        <div class="ministry-panel" data-ministry-panel="mlit" hidden>
+          <p class="ministry-head">国土交通省</p>
+          <p class="ministry-total">国土交通省関係予算 60,749億円（地域計上分を含む集計で、所管別歳出の61,993億円とは集計範囲が異なります）。財務省の予算特集資料による公共事業関係費と非公共予算の内訳です。</p>
+          <div class="budget-list use-items">
+            <div class="budget-row"><span class="bname">公共事業関係費</span><div><div class="budget-track"><div style="width:100%"></div></div><div class="budget-sub">治水・道路・港湾・住宅・都市などのインフラ整備。埼玉県八潮市の道路陥没事故を受けた上下水道管路の更新（300億円・新規）など、防災・減災と国土強靱化が重点</div></div><span class="bamt num">52,950億円<span class="bpct">87.2%</span></span></div>
+            <div class="budget-row"><span class="bname">非公共予算</span><div><div class="budget-track"><div style="width:14.7%"></div></div><div class="budget-sub">海上保安庁、観光、気象、運輸行政など</div></div><span class="bamt num">7,798億円<span class="bpct">12.8%</span></span></div>
+          </div>
+        </div>
+
+        <div class="ministry-panel" data-ministry-panel="mext" hidden>
+          <p class="ministry-head">文部科学省</p>
+          <p class="ministry-total">一般会計 58,809億円。財務省「令和8年度文教・科学技術予算のポイント」などによる主な項目です。</p>
+          <div class="budget-list use-items">
+            <div class="budget-row"><span class="bname">義務教育費国庫負担金</span><div><div class="budget-track"><div style="width:100%"></div></div><div class="budget-sub">公立の小中学校の教職員の給与への国の負担</div></div><span class="bamt num">17,118億円<span class="bpct">29.1%</span></span></div>
+            <div class="budget-row"><span class="bname">国立大学法人運営費交付金</span><div><div class="budget-track"><div style="width:64.1%"></div></div><div class="budget-sub">国立大学の運営への交付金</div></div><span class="bamt num">10,971億円<span class="bpct">18.7%</span></span></div>
+            <div class="budget-row"><span class="bname">科学技術振興費</span><div><div class="budget-track"><div style="width:52.3%"></div></div><div class="budget-sub">科研費・宇宙・量子など研究開発への支援（文部科学省所管分）</div></div><span class="bamt num">8,952億円<span class="bpct">15.2%</span></span></div>
+            <div class="budget-row"><span class="bname">高等学校等就学支援金交付金等</span><div><div class="budget-track"><div style="width:34.2%"></div></div><div class="budget-sub">いわゆる高校無償化の就学支援金など</div></div><span class="bamt num">5,852億円<span class="bpct">10.0%</span></span></div>
+            <div class="budget-row"><span class="bname">私学助成</span><div><div class="budget-track"><div style="width:23.8%"></div></div><div class="budget-sub">私立学校への経常費補助など</div></div><span class="bamt num">4,072億円<span class="bpct">6.9%</span></span></div>
+            <div class="budget-row"><span class="bname">学校給食費の抜本的な負担軽減</span><div><div class="budget-track"><div style="width:9.6%"></div></div><div class="budget-sub">給食費の負担軽減のための交付金（令和8年度の新規）</div></div><span class="bamt num">1,649億円<span class="bpct">2.8%</span></span></div>
+            <div class="budget-row"><span class="bname">育英事業費</span><div><div class="budget-track"><div style="width:7.1%"></div></div><div class="budget-sub">奨学金事業など</div></div><span class="bamt num">1,215億円<span class="bpct">2.1%</span></span></div>
+            <div class="budget-row"><span class="bname">文化庁予算</span><div><div class="budget-track"><div style="width:6.3%"></div></div><div class="budget-sub">文化財の保護・芸術文化の振興など</div></div><span class="bamt num">1,070億円<span class="bpct">1.8%</span></span></div>
+            <div class="budget-row"><span class="bname">その他</span><div><div class="budget-track"><div style="width:46.2%"></div></div><div class="budget-sub">文教施設費・スポーツ関係予算ほか（残りの額）</div></div><span class="bamt num">7,910億円<span class="bpct">13.5%</span></span></div>
+          </div>
+        </div>
+
+        <div class="ministry-panel" data-ministry-panel="cfa" hidden>
+          <p class="ministry-head">こども家庭庁</p>
+          <p class="ministry-total">こども家庭庁の給付の多くは、子ども・子育て支援特別会計を通じて行われます。ここでは同特別会計の子ども・子育て支援勘定の歳出 47,969億円の内訳です（一般会計のこども家庭庁分42,795億円の多くは、この特別会計への繰入れです）。</p>
+          <div class="budget-list use-items">
+            <div class="budget-row"><span class="bname">児童手当</span><div><div class="budget-track"><div style="width:100%"></div></div><div class="budget-sub">高校生年代までのこどもへの手当</div></div><span class="bamt num">20,973億円<span class="bpct">43.7%</span></span></div>
+            <div class="budget-row"><span class="bname">子どものための教育・保育給付等</span><div><div class="budget-track"><div style="width:93.6%"></div></div><div class="budget-sub">保育所・幼稚園・認定こども園などの運営費への給付</div></div><span class="bamt num">19,640億円<span class="bpct">40.9%</span></span></div>
+            <div class="budget-row"><span class="bname">妊婦のための支援給付</span><div><div class="budget-track"><div style="width:3.8%"></div></div><div class="budget-sub">妊婦への給付金（出産・子育て応援交付金）</div></div><span class="bamt num">798億円<span class="bpct">1.7%</span></span></div>
+            <div class="budget-row"><span class="bname">乳児等のための支援給付</span><div><div class="budget-track"><div style="width:1.7%"></div></div><div class="budget-sub">こども誰でも通園制度などの給付</div></div><span class="bamt num">349億円<span class="bpct">0.7%</span></span></div>
+            <div class="budget-row"><span class="bname">その他</span><div><div class="budget-track"><div style="width:29.6%"></div></div><div class="budget-sub">障害児支援・児童虐待防止・ひとり親支援・放課後児童クラブなど（残りの額）</div></div><span class="bamt num">6,209億円<span class="bpct">12.9%</span></span></div>
+          </div>
+        </div>
+
         
         
         
@@ -1703,6 +1833,16 @@
           <li>金額は各年度の公表値です。内訳の合計と総額は四捨五入のため1億円程度ずれる年があります。また、この統計は集計方法の見直しで過去の値が改定されることがあります。</li>
         </ul>
 <p class="intl-src">出典：国立社会保障・人口問題研究所「社会保障費用統計」（各年度版および令和6年度版）の部門別社会保障給付費（ILO基準）。</p>
+        <h3 class="notes-h3">使い道（目的別・省庁別）について</h3>
+<ul class="intl-points">
+          <li>「目的別（主要経費別）」は、所管別とは<b>別の分類</b>です。同じ一般会計の歳出を「何のために使うか」で切り直したもので、省庁をまたぐ経費もまとめています。たとえば文教及び科学振興費には文部科学省以外の省庁の科学技術経費が含まれ、社会保障関係費にはこども家庭庁などの子育て関係経費も含まれます。そのため、所管別の金額とは一致しない項目があります。</li>
+          <li>主要経費別の7項目の合計は、一般会計総額<b>1,223,092億円と一致</b>します。ただし「その他」の内訳（その他の事項経費・食料安定供給費・予備費など）を足し合わせると、四捨五入のため合計が1億円ずれる場合があります。構成比の合計も四捨五入のため100%ちょうどになりません。</li>
+          <li>「省庁ごとの主な使い道」は、各省庁の当初予算概要などから<b>主な項目だけ</b>を抜き出したもので、全額の内訳ではありません。「その他（残りの額）」とある項目は、総額から主な項目を差し引いた残りです。</li>
+          <li>省庁によって集計の範囲が異なります。防衛省は防衛関係予算（防衛省所管にデジタル庁所管の防衛システム経費を加えた90,353億円）、国土交通省は国土交通省関係予算（地域計上分を含む60,749億円）、こども家庭庁は子ども・子育て支援特別会計（子ども・子育て支援勘定）の歳出がベースです。各パネルに範囲を明記しています。</li>
+          <li>農林水産省・経済産業省・法務省・外務省・環境省などは、主な項目の金額を公式資料でそろえて確認できなかったため、この一覧には載せていません（所管別の総額は「省庁別予算」にあります）。</li>
+          <li>使い道の内訳はいずれも<b>令和8年度（2026年度）当初予算のみ</b>で、上の年度切替の対象外です。</li>
+        </ul>
+<p class="intl-src">出典：財務省「令和8年度予算について」（特集・主要な経費の概要）および「我が国財政の現状」（令和8年度一般会計歳出の内訳）、厚生労働省「令和8年度厚生労働省予算の概要」、財務省「令和8年度防衛関係予算のポイント」・防衛省資料、財務省「令和8年度文教・科学技術予算のポイント」、財務省広報誌「ファイナンス」令和8年度予算特集（国土交通省・公共事業関係予算）、こども家庭庁「令和8年度予算の概要（子ども・子育て支援特別会計）」。</p>
         <h3 class="notes-h3">歳出・金額表示について</h3>
 <ul class="intl-points" id="budgetPoints">
           <li><b>上位3省庁で全体の約73%</b>を占めますが、その中身は省庁が自由に使えるお金ばかりではありません。財務省の約96%は国債費（借金の返済と利払い）、総務省の約98%は地方交付税交付金等（地方自治体への配分）で、いわば国を「通過するお金」が大半です。</li>
@@ -2626,6 +2766,8 @@
           <li><span class="src-name">財務省「昭和54年度以降の税収の推移」（税収に関する資料）</span><span class="src-use">一般会計税収と所得税・法人税・消費税の決算額の推移。「税収の推移」セクション（1990年度〜2025年度・決算ベース）に使用。</span></li>
           <li><span class="src-name">財務省「国民負担率（対国民所得比）の推移」（令和8年度版）</span><span class="src-use">国民負担率の推移（1970年度〜2026年度）。国際比較タブの各国の国民負担率も同じ統計に基づく。</span></li>
           <li><span class="src-name">国立社会保障・人口問題研究所「社会保障費用統計」（各年度版および令和6年度版）</span><span class="src-use">部門別社会保障給付費（ILO基準）。年金・医療・福祉その他の推移（1990年度〜2024年度）に使用。</span></li>
+          <li><span class="src-name">財務省「令和8年度予算について」（特集）・「我が国財政の現状」</span><span class="src-use">一般会計歳出の主要経費別内訳（社会保障関係費・国債費・地方交付税交付金等・防衛関係費・公共事業関係費・文教及び科学振興費・その他）。「使い道」サブタブの目的別表示（令和8年度）に使用。主要経費別は所管別とは別の分類。</span></li>
+          <li><span class="src-name">厚生労働省「令和8年度厚生労働省予算の概要」、財務省「令和8年度防衛関係予算のポイント」・「令和8年度文教・科学技術予算のポイント」、財務省広報誌「ファイナンス」令和8年度予算特集、こども家庭庁「令和8年度予算の概要」</span><span class="src-use">省庁ごとの主な使い道（厚生労働省・防衛省・文部科学省・国土交通省・こども家庭庁など）。各省の当初予算概要などから主な項目のみを抜粋し、全額の内訳ではない。</span></li>
         </ul>
 
         <h3>人口タブ</h3>
@@ -6163,7 +6305,9 @@
             { text: '税収の推移（1990年度〜2025年度・決算）', group: 'taxhist' },
             { text: '国民負担率の推移（1970年度〜2026年度）', group: 'burden' },
             { text: '社会保障給付費の推移（1990年度〜2024年度）', group: 'benefit' },
-            { text: '歳出（使うお金・所管別）', group: 'main' }
+            { text: '歳出（使うお金・所管別）', group: 'main' },
+            { text: '目的別に見る（主要経費別）', group: 'use' },
+            { text: '省庁ごとの主な使い道（令和8年度）', group: 'use' }
           ] },
           { tab: 'pop', sectionId: 'popSection', markers: [
             { text: '総人口の推移と将来推計（1970年〜2070年）', group: 'total' },
@@ -6478,6 +6622,22 @@
         for (var i = 0; i < watchTargets.length; i++) {
           if (watchTargets[i]) mo2.observe(watchTargets[i], { childList: true, characterData: true, subtree: true });
         }
+        update();
+      })();
+    </script>
+    <script>
+      // ===== 使い道：省庁ごとの主な使い道（省庁セレクタ） =====
+      // セレクトで選んだ省庁のパネルだけを表示する。パネルは静的HTMLで、再構築はしない。
+      (function () {
+        var sel = document.getElementById('ministryUseSelect');
+        if (!sel) return;
+        var panels = document.querySelectorAll('[data-ministry-panel]');
+        function update() {
+          for (var i = 0; i < panels.length; i++) {
+            panels[i].hidden = panels[i].getAttribute('data-ministry-panel') !== sel.value;
+          }
+        }
+        sel.addEventListener('change', update);
         update();
       })();
     </script>
