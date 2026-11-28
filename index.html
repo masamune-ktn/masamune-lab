@@ -576,6 +576,17 @@
       .rates-svg .anno-sub { fill: var(--ink-2); font-size: 11px; font-family: "Zen Kaku Gothic New", sans-serif; }
       .rates-table th, .rates-table td { text-align: left; }
       .rates-table td.num, .rates-table th.num-h { text-align: right; }
+      #nikkeiCmpToggle { max-width: 460px; }
+      .nikkei-svg .line-nikkei { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .nikkei-svg .line-cmp-jgb { fill: none; stroke: var(--c-shaho); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .nikkei-svg .line-cmp-policy { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .nikkei-svg .line-cmp-tax { fill: none; stroke: var(--c-income); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .nikkei-svg .zero-line { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .65; }
+      .nikkei-svg .anno-dot-nikkei { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5; }
+      .nikkei-svg .anno-dot-cmp { fill: var(--surface); stroke-width: 2.5; }
+      .nikkei-svg .anno { fill: var(--ink); font-size: 13px; font-weight: 700; font-family: "IBM Plex Mono", monospace; }
+      .nikkei-svg .anno-sub { fill: var(--ink-2); font-size: 11px; font-family: "Zen Kaku Gothic New", sans-serif; }
+      .nikkei-svg .axis-label-r { fill: var(--ink-2); font-size: 12px; font-family: "IBM Plex Mono", monospace; }
       .seats-svg .bar-total { fill: var(--ink); font-size: 12px; font-weight: 700; font-family: "IBM Plex Mono", monospace; }
       .seats-svg .seg-label { fill: #ffffff; font-size: 11px; font-weight: 700; font-family: "IBM Plex Mono", monospace; }
       .seats-svg .seg-label-dark { fill: #43390a; font-size: 11px; font-weight: 700; font-family: "IBM Plex Mono", monospace; }
@@ -767,7 +778,7 @@
     <main>
       <h1>でーたけんきゅうじょ</h1>
       <p class="subtitle">年収と税金の計算／年金／国の予算／人口／労働／政治／エネルギー／給付金のデータ集と出典一覧</p>
-      <p class="lead" id="leadText">年収（額面）を入れるだけで、所得税・住民税・社会保険料と手取りの目安がわかります。ふるさと納税で自己負担2,000円で済む寄付上限の目安も、同じ入力から試算できます。買い物で払う消費税の概算や、会社が負担する社会保険料と総人件費もあわせて試算できます。会社員では、年収が給与所得者の中で上位何%かもわかります。「ランキング」タブには自治体別比較もあり、協会けんぽの健康保険料率の47都道府県ランキング（入力中の年収での社会保険料・手取りの比較）と、国民健康保険料の主要都市比較（単身・40歳未満・前年所得200万円のモデルケース、53件）を載せています。年代別（年齢階層別）の平均年収と、自分の年収を比べる表示もあります。世界全体の所得分布での位置や、アメリカ・ドイツ・韓国など主要国の賃金分布の中で上位何%に入るかも比べられます。年収階級別の人数（分布）は2008年・2013年・2019年・2024年の各年の統計に切り替えて比べられます。また、同じ年収のまま2008年（平成20年）〜2026年（令和8年）の各年の制度で計算し直した「年別の手取り」もグラフで見られます。財務省・OECDの統計による主要国との「国際比較」（国民負担率と税ウェッジ）も載せています。働き方で「自営業・個人事業主」を選ぶと、売上・経費から事業所得・国民年金・国民健康保険・個人事業税と手残りを試算できます。「年金」タブでは、今の年収のまま働き続けた場合に65歳から受け取る老齢年金の目安も試算できます。年金保険料の推移（厚生年金保険料率と国民年金保険料の月額、2004年〜2026年）と、受け取る側の老齢基礎年金・満額（年額）の推移もグラフで確認できます。「国の予算」タブでは、一般会計予算の歳入の内訳と省庁別の歳出を一覧でき、年度を切り替えて2010年度・2015年度・2020年度・2025年度・2026年度の当初予算（総額は92.3兆円〜122.3兆円）を比べられます。歳出については、目的別（主要経費別）の内訳と、主な省庁ごとの使い道（令和8年度）も「使い道」サブタブに載せています。歳入のうち税収については、消費税・所得税・法人税など税目別の内訳も年度ごとに表示されます。税収の決算額の長期推移（1990年度〜2025年度、所得税・法人税・消費税・その他の積み上げ）もグラフで載せています。同じタブには、税金と社会保険料を合わせた国民負担率（対国民所得比）の1970年度〜2026年度の推移グラフも載せています。さらに、社会保障給付費（年金・医療・福祉その他の3区分）の1990年度〜2024年度の推移も積み上げグラフで載せています。金利については、日本銀行の政策金利の主な変更の推移（1999年〜2026年）と、長期金利（10年物国債利回り）の年末値の推移、現在の主な金利の一覧を「金利」サブタブに載せています。「人口」タブでは、総人口の推移と将来推計（1970年〜2070年）、年齢3区分（年少・生産年齢・老年）の構成と高齢化率の変化、生産年齢人口何人で高齢者1人を支える構造かも載せています。「労働」タブでは、厚生労働省「毎月勤労統計調査」による産業別の残業時間（所定外労働時間・1人平均月間）の2010年〜2025年の推移を、産業を切り替える折れ線グラフと、年度を切り替えて見られる産業別ランキング（2010年〜2025年）で載せています。あわせて、財務省「法人企業統計調査」による産業別の売上高ランキング（2015年度・2020年度・2024年度）と、国税庁「民間給与実態統計調査」による産業別の平均年収ランキング（2019年分・2024年分）も、年度を切り替えて見られます。さらに、厚生労働省「就労条件総合調査」（令和7年調査）による産業別の年間休日数ランキング（労働者1人平均、全産業平均116.6日）も載せています。「政治」タブでは、衆議院議員総選挙ごとの政党別獲得議席数（1990年〜2024年の12回）の推移を、政党別に色分けした積み上げグラフと、選挙ごとの年表形式の数値表で載せています。あわせて、税金から政党に配られる政党交付金の政党別交付額（2015年・2020年・2025年）も、年を切り替える横棒グラフで載せています。さらに、衆議院総選挙と参議院通常選挙の投票率の推移（戦後〜最新、衆院選は1946年〜2026年・参院選は1947年〜2025年）を2系列の折れ線グラフと選挙ごとの数値表で載せ、2024年衆議院総選挙については総務省の抽出調査による年代別投票率（10歳刻み）も棒グラフで載せています。「エネルギー」タブでは、日本の発電電力量と電源構成（火力・原子力・水力・再生可能エネルギー）の推移を、資源エネルギー庁「総合エネルギー統計」に基づき、東日本大震災の前（2010年度）から2024年度まで、電源別の積み上げグラフと表で載せています。発電した電気が産業・業務・家庭・運輸のどの部門で使われたか（電力の最終消費）も、同じ年度について部門別の積み上げグラフと表で載せています。発電量と最終消費の差（ロス・所内消費など）も、年度ごとの電力量と発電量に対する割合で載せています。あわせて、一次エネルギー自給率の推移（1990年度〜2024年度、IEAベース。震災前の約20%から2014年度に過去最低の6.3%まで落ち、2024年度は16.3%）も、折れ線グラフと表で載せています。「出典」タブでは、サイト全体で使っている統計・公表資料をタブごとにまとめ、発行機関・資料名と使っているデータの一覧が見られます。「給付金」タブでは、会社を辞めたときに使える公的支援（失業手当の目安計算、再就職手当、健康保険の3つの選択肢、国民年金の特例免除、傷病手当金、教育訓練給付と職業訓練）に加えて、子育て・出産（出産育児一時金50万円、児童手当、育児休業給付金、高校・大学の修学支援）、住まい（住宅ローン減税、省エネリフォーム補助、移住支援金、結婚新生活支援）、病気・ケガ・介護（高額療養費、医療費控除、介護休業給付金、被災者生活再建支援金）など、条件を満たすと個人が受けられる国の給付・補助をまとめています。自治体独自の上乗せがある制度は、その旨を明記しています。</p>
+      <p class="lead" id="leadText">年収（額面）を入れるだけで、所得税・住民税・社会保険料と手取りの目安がわかります。ふるさと納税で自己負担2,000円で済む寄付上限の目安も、同じ入力から試算できます。買い物で払う消費税の概算や、会社が負担する社会保険料と総人件費もあわせて試算できます。会社員では、年収が給与所得者の中で上位何%かもわかります。「ランキング」タブには自治体別比較もあり、協会けんぽの健康保険料率の47都道府県ランキング（入力中の年収での社会保険料・手取りの比較）と、国民健康保険料の主要都市比較（単身・40歳未満・前年所得200万円のモデルケース、53件）を載せています。年代別（年齢階層別）の平均年収と、自分の年収を比べる表示もあります。世界全体の所得分布での位置や、アメリカ・ドイツ・韓国など主要国の賃金分布の中で上位何%に入るかも比べられます。年収階級別の人数（分布）は2008年・2013年・2019年・2024年の各年の統計に切り替えて比べられます。また、同じ年収のまま2008年（平成20年）〜2026年（令和8年）の各年の制度で計算し直した「年別の手取り」もグラフで見られます。財務省・OECDの統計による主要国との「国際比較」（国民負担率と税ウェッジ）も載せています。働き方で「自営業・個人事業主」を選ぶと、売上・経費から事業所得・国民年金・国民健康保険・個人事業税と手残りを試算できます。「年金」タブでは、今の年収のまま働き続けた場合に65歳から受け取る老齢年金の目安も試算できます。年金保険料の推移（厚生年金保険料率と国民年金保険料の月額、2004年〜2026年）と、受け取る側の老齢基礎年金・満額（年額）の推移もグラフで確認できます。「国の予算」タブでは、一般会計予算の歳入の内訳と省庁別の歳出を一覧でき、年度を切り替えて2010年度・2015年度・2020年度・2025年度・2026年度の当初予算（総額は92.3兆円〜122.3兆円）を比べられます。歳出については、目的別（主要経費別）の内訳と、主な省庁ごとの使い道（令和8年度）も「使い道」サブタブに載せています。歳入のうち税収については、消費税・所得税・法人税など税目別の内訳も年度ごとに表示されます。税収の決算額の長期推移（1990年度〜2025年度、所得税・法人税・消費税・その他の積み上げ）もグラフで載せています。同じタブには、税金と社会保険料を合わせた国民負担率（対国民所得比）の1970年度〜2026年度の推移グラフも載せています。さらに、社会保障給付費（年金・医療・福祉その他の3区分）の1990年度〜2024年度の推移も積み上げグラフで載せています。金利については、日本銀行の政策金利の主な変更の推移（1999年〜2026年）と、長期金利（10年物国債利回り）の年末値の推移、現在の主な金利の一覧を「金利」サブタブに載せています。同じサブタブには、日経平均株価（年末終値、1990年〜2025年）の推移に、長期金利・政策金利・税収総額をボタンで切り替えて重ねる2軸の比較グラフも載せています。「人口」タブでは、総人口の推移と将来推計（1970年〜2070年）、年齢3区分（年少・生産年齢・老年）の構成と高齢化率の変化、生産年齢人口何人で高齢者1人を支える構造かも載せています。「労働」タブでは、厚生労働省「毎月勤労統計調査」による産業別の残業時間（所定外労働時間・1人平均月間）の2010年〜2025年の推移を、産業を切り替える折れ線グラフと、年度を切り替えて見られる産業別ランキング（2010年〜2025年）で載せています。あわせて、財務省「法人企業統計調査」による産業別の売上高ランキング（2015年度・2020年度・2024年度）と、国税庁「民間給与実態統計調査」による産業別の平均年収ランキング（2019年分・2024年分）も、年度を切り替えて見られます。さらに、厚生労働省「就労条件総合調査」（令和7年調査）による産業別の年間休日数ランキング（労働者1人平均、全産業平均116.6日）も載せています。「政治」タブでは、衆議院議員総選挙ごとの政党別獲得議席数（1990年〜2024年の12回）の推移を、政党別に色分けした積み上げグラフと、選挙ごとの年表形式の数値表で載せています。あわせて、税金から政党に配られる政党交付金の政党別交付額（2015年・2020年・2025年）も、年を切り替える横棒グラフで載せています。さらに、衆議院総選挙と参議院通常選挙の投票率の推移（戦後〜最新、衆院選は1946年〜2026年・参院選は1947年〜2025年）を2系列の折れ線グラフと選挙ごとの数値表で載せ、2024年衆議院総選挙については総務省の抽出調査による年代別投票率（10歳刻み）も棒グラフで載せています。「エネルギー」タブでは、日本の発電電力量と電源構成（火力・原子力・水力・再生可能エネルギー）の推移を、資源エネルギー庁「総合エネルギー統計」に基づき、東日本大震災の前（2010年度）から2024年度まで、電源別の積み上げグラフと表で載せています。発電した電気が産業・業務・家庭・運輸のどの部門で使われたか（電力の最終消費）も、同じ年度について部門別の積み上げグラフと表で載せています。発電量と最終消費の差（ロス・所内消費など）も、年度ごとの電力量と発電量に対する割合で載せています。あわせて、一次エネルギー自給率の推移（1990年度〜2024年度、IEAベース。震災前の約20%から2014年度に過去最低の6.3%まで落ち、2024年度は16.3%）も、折れ線グラフと表で載せています。「出典」タブでは、サイト全体で使っている統計・公表資料をタブごとにまとめ、発行機関・資料名と使っているデータの一覧が見られます。「給付金」タブでは、会社を辞めたときに使える公的支援（失業手当の目安計算、再就職手当、健康保険の3つの選択肢、国民年金の特例免除、傷病手当金、教育訓練給付と職業訓練）に加えて、子育て・出産（出産育児一時金50万円、児童手当、育児休業給付金、高校・大学の修学支援）、住まい（住宅ローン減税、省エネリフォーム補助、移住支援金、結婚新生活支援）、病気・ケガ・介護（高額療養費、医療費控除、介護休業給付金、被災者生活再建支援金）など、条件を満たすと個人が受けられる国の給付・補助をまとめています。自治体独自の上乗せがある制度は、その旨を明記しています。</p>
       <div class="premise">
         <span>令和8年分</span>
         <span id="workChip">会社員・給与所得のみ</span>
@@ -1875,6 +1886,26 @@
           </tbody>
         </table>
 
+        <h3>日経平均株価との比較</h3>
+        <p class="intl-sub">日経平均株価（年末終値＝各年の最終営業日・大納会の終値、1990年〜2025年）の推移を主系列として、重ねる相手をボタンで切り替えられる2軸グラフです。左軸が日経平均（円）、右軸が選択中の系列です。単位もスケールも違う系列を重ねているため、線の高さ同士をそのまま比べることはできません（詳しくは下の「注意書き・出典」）。重ねられるのは、長期金利（上の「長期金利の推移」と同じ年末値）、政策金利（各年末時点の誘導目標の水準）、税収総額（「税収の推移」と同じ決算額）の3つです。日経平均は1989年末に38,915.87円のバブル期の高値を付け、1990年末に23,848.71円まで下がったあと長く低迷し、2024年末に39,894.54円と年末値ではじめて1989年末を超え、2025年末は50,339.48円でした。</p>
+        <div class="rank-toggle" id="nikkeiCmpToggle" role="radiogroup" aria-label="日経平均に重ねる系列の切替">
+          <button type="button" data-cmp="jgb" role="radio" aria-checked="true" class="active">長期金利</button>
+          <button type="button" data-cmp="policy" role="radio" aria-checked="false">政策金利</button>
+          <button type="button" data-cmp="tax" role="radio" aria-checked="false">税収総額</button>
+        </div>
+        <div class="intl-legend">
+          <span><span class="sw" style="background:var(--ink)"></span>日経平均株価（年末終値・左軸）</span>
+          <span><span class="sw" id="nikkeiCmpLegendSw" style="background:var(--c-shaho)"></span><span id="nikkeiCmpLegendName">長期金利（10年物国債利回り・年末値・右軸）</span></span>
+        </div>
+        <div class="hist-chart-wrap" id="nikkeiCmpChartWrap"></div>
+        <table class="pen-table">
+          <thead>
+            <tr><th scope="col">年</th><th scope="col">日経平均株価（年末終値）</th><th scope="col" id="nikkeiCmpColHead">長期金利（10年物国債利回り・年末値）</th></tr>
+          </thead>
+          <tbody id="nikkeiCmpTableBody"></tbody>
+        </table>
+        <p class="intl-sub">「—」は、その年の値が元のデータにないものです（長期金利は上の表にある年のみ、政策金利はデータが1999年から）。税収は年度（4月〜翌年3月）の決算額で、同じ行の日経平均（その年の年末終値）とは時点の取り方が違います。</p>
+
       </section>
 
       
@@ -1930,6 +1961,15 @@
           <li>「現在の主な金利」は、政策金利まわりは2026年9月18日の決定（9月24日適用開始）に基づき、国債金利は財務省が公表した2026年11月26日の値です。金利は日々・会合ごとに変わるため、最新の値は各出典の公式公表を確認してください。</li>
         </ul>
 <p class="intl-src">出典：日本銀行「金融市場調節方針の変更について」（各決定日の公表文）、日本銀行「金融市場調節方針の変遷を教えてください」「（参考）1990年代後半以降の非伝統的金融政策」、財務省「国債金利情報」（各営業日公表・全期間データ）。個別の銀行の預金金利・ローン金利は、銀行ごとの商品条件であり公式統計ではないため、このページには載せていません。</p>
+        <h3 class="notes-h3">日経平均株価との比較について</h3>
+<ul class="intl-points">
+          <li>日経平均株価は<b>年末終値</b>（各年の最終営業日・大納会の終値）です。年の途中の高値・安値ではありません。たとえば2024年は、2月22日に終値39,098.68円で1989年末の38,915.87円を日々の終値として34年ぶりに超えましたが、年末終値同士の比較でも2024年末（39,894.54円）がはじめて1989年末を超えた年です。2025年末は50,339.48円です。</li>
+          <li>このグラフは<b>左右2軸</b>で、左軸が日経平均（円）、右軸がボタンで切り替えた系列（長期金利・政策金利は%、税収総額は兆円）です。左右の軸は単位もスケールも異なるため、<b>線の高さや交わり方は水準の直接の比較にはなりません</b>。それぞれの系列の「上がった・下がった」という動きの向きを並べて見るためのグラフです。</li>
+          <li><b>長期金利</b>は、上の「長期金利の推移」と同じ財務省「国債金利情報」の年末値で、値がある年（1990・1995・2000・2005・2010・2015・2019・2020・2023・2024・2025年）だけを線でつないでいます。間の年の値は作っていません。</li>
+          <li><b>政策金利</b>は、各年の年末時点で有効だった誘導目標の水準です（上の「政策金利の推移」のデータから年末値を取っています）。データは1999年からで、それ以前の年はありません。2001年3月〜2006年3月（量的緩和）と2013年4月〜2024年3月（量的・質的金融緩和）のように金利の誘導目標がなかった時期は、実質的な水準（量的緩和期は実質0%、量的・質的金融緩和期は2016年1月のマイナス金利導入前が0〜0.1%程度の上限0.1%、導入後は-0.1%）でつないでいます。</li>
+          <li><b>税収総額</b>は、「税収の推移」と同じ一般会計税収の<b>決算額</b>です。税収は年度（4月〜翌年3月）の値、日経平均はその年の年末（12月）の値で、時点の取り方が違うものを同じ行・同じ位置に並べています。株価は企業業績の先行指標、税収（とくに法人税）は業績に遅れて付いてくる関係があるため、動きがずれながら似る時期がありますが、このグラフ自体は因果関係を示すものではありません。</li>
+        </ul>
+<p class="intl-src">出典：日経平均株価の年末終値は、日本経済新聞社（日経）が算出・公表する日経平均株価の公表値（各年最終営業日の終値）に基づきます。長期金利・政策金利・税収の出典は、それぞれ上の各セクションの出典と同じです。</p>
         <h3 class="notes-h3">歳出・金額表示について</h3>
 <ul class="intl-points" id="budgetPoints">
           <li><b>上位3省庁で全体の約73%</b>を占めますが、その中身は省庁が自由に使えるお金ばかりではありません。財務省の約96%は国債費（借金の返済と利払い）、総務省の約98%は地方交付税交付金等（地方自治体への配分）で、いわば国を「通過するお金」が大半です。</li>
@@ -2857,6 +2897,7 @@
           <li><span class="src-name">厚生労働省「令和8年度厚生労働省予算の概要」、財務省「令和8年度防衛関係予算のポイント」・「令和8年度文教・科学技術予算のポイント」、財務省広報誌「ファイナンス」令和8年度予算特集、こども家庭庁「令和8年度予算の概要」</span><span class="src-use">省庁ごとの主な使い道（厚生労働省・防衛省・文部科学省・国土交通省・こども家庭庁など）。各省の当初予算概要などから主な項目のみを抜粋し、全額の内訳ではない。</span></li>
           <li><span class="src-name">日本銀行 — 金融市場調節方針の公表文・「金融市場調節方針の変遷」・「1990年代後半以降の非伝統的金融政策」</span><span class="src-use">政策金利（無担保コールレート・オーバーナイト物の誘導目標）の主な変更（1999年2月のゼロ金利政策から2026年9月18日の1.25%程度まで）と、補完当座預金制度の適用利率1.25%・基準貸付利率1.5%（いずれも2026年9月24日適用開始）。「金利」サブタブに使用。政策金利は誘導目標で、市場の実勢金利そのものではない。</span></li>
           <li><span class="src-name">財務省「国債金利情報」</span><span class="src-use">各営業日公表の年限別国債利回り（流通市場の実勢価格に基づく半年複利）。10年物の年末値（各年12月の最終営業日、1990年6.619%〜2025年2.066%）と、直近値（2026年11月26日：2年1.747%・5年2.073%・10年2.704%・30年3.956%）。「金利」サブタブの長期金利と現在の一覧に使用。長期金利は市場で決まる利回りで、日本銀行が決める政策金利とは別物。</span></li>
+          <li><span class="src-name">日本経済新聞社（日経）— 日経平均株価の公表値</span><span class="src-use">日経平均株価の年末終値（各年の最終営業日・大納会の終値。1990年末23,848.71円〜2025年末50,339.48円。参考：1989年末38,915.87円、2012年末10,395.18円、2023年末33,464.17円、2024年末39,894.54円）。「金利」サブタブの「日経平均株価との比較」で、長期金利・政策金利・税収総額と切り替えて重ねる主系列に使用。年末終値であり、年途中の高値・安値ではない。</span></li>
         </ul>
 
         <h3>人口タブ</h3>
@@ -5543,6 +5584,172 @@
           wrap.innerHTML = s;
         }
 
+        // ===== 金利：日経平均株価との比較（年末終値×長期金利／政策金利／税収・切替式2軸） =====
+        // 日経平均は日本経済新聞社（日経）が算出・公表する年末終値（各年の最終営業日・大納会）。
+        // 検算：1989年末38,915.87（参考）、1990年末23,848.71、2012年末10,395.18、
+        // 2023年末33,464.17、2024年末39,894.54、2025年末50,339.48。
+        // 重ねる系列は既存データの再利用のみ：長期金利＝JGB10Y_DATA（2026年の直近値は除く）、
+        // 政策金利＝POLICY_RATE_DATAから各年末時点の水準を算出、税収＝TAXREV_DATAの総額（決算）。
+        var NIKKEI_DATA = [
+          [1990, 23848.71], [1991, 22983.77], [1992, 16924.95], [1993, 17417.24],
+          [1994, 19723.06], [1995, 19868.15], [1996, 19361.35], [1997, 15258.74],
+          [1998, 13842.17], [1999, 18934.34], [2000, 13785.69], [2001, 10542.62],
+          [2002, 8578.95], [2003, 10676.64], [2004, 11488.76], [2005, 16111.43],
+          [2006, 17225.83], [2007, 15307.78], [2008, 8859.56], [2009, 10546.44],
+          [2010, 10228.92], [2011, 8455.35], [2012, 10395.18], [2013, 16291.31],
+          [2014, 17450.77], [2015, 19033.71], [2016, 19114.40], [2017, 22764.94],
+          [2018, 20014.77], [2019, 23656.62], [2020, 27444.17], [2021, 28791.71],
+          [2022, 26094.50], [2023, 33464.17], [2024, 39894.54], [2025, 50339.48]
+        ];
+        var nikkeiCmpMode = 'jgb';
+        function nikkeiOf(year) {
+          for (var i = 0; i < NIKKEI_DATA.length; i++) if (NIKKEI_DATA[i][0] === year) return NIKKEI_DATA[i][1];
+          return null;
+        }
+        function jgbOf(year) {
+          for (var i = 0; i < JGB10Y_DATA.length; i++) if (JGB10Y_DATA[i][0] === year) return JGB10Y_DATA[i][1];
+          return null;
+        }
+        function policyYearEnd(year) {
+          var limit = year + '-12-31', v = null;
+          for (var i = 0; i < POLICY_RATE_DATA.length; i++) {
+            if (POLICY_RATE_DATA[i][0] <= limit) v = POLICY_RATE_DATA[i][1];
+            else break;
+          }
+          return v;
+        }
+        function taxOf(year) {
+          for (var i = 0; i < TAXREV_DATA.length; i++) if (TAXREV_DATA[i][0] === year) return TAXREV_DATA[i][1];
+          return null;
+        }
+        function fmtNikkei(v) { return v.toLocaleString('ja-JP', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function fmtPolicy(v) {
+          if (v === 0) return '0%（実質0%）';
+          return String(v).replace('-', '−') + '%程度';
+        }
+        var NIKKEI_CMP_MODES = {
+          jgb: { name: '長期金利（10年物国債利回り・年末値）', unit: '（%）', rmin: -1, rmax: 7.5, ticks: [0, 2, 4, 6], cls: 'line-cmp-jgb', dotStroke: 'var(--c-shaho)', sw: 'var(--c-shaho)',
+            val: function (y) { return jgbOf(y); },
+            fmtVal: function (v) { return v.toFixed(3) + '%'; } },
+          policy: { name: '政策金利（各年末時点の誘導目標）', unit: '（%）', rmin: -0.5, rmax: 1.5, ticks: [0, 0.5, 1.0], cls: 'line-cmp-policy', dotStroke: 'var(--accent)', sw: 'var(--accent)',
+            val: function (y) { return policyYearEnd(y); },
+            fmtVal: function (v) { return fmtPolicy(v); } },
+          tax: { name: '税収総額（決算・兆円）', unit: '（兆円）', rmin: 0, rmax: 90, ticks: [0, 30, 60, 90], cls: 'line-cmp-tax', dotStroke: 'var(--c-income)', sw: 'var(--c-income)',
+            val: function (y) { var t = taxOf(y); return t === null ? null : t / 10000; },
+            fmtVal: function (v) { return (v).toFixed(1) + '兆円'; } }
+        };
+        function renderNikkeiCmp() {
+          var wrap = document.getElementById('nikkeiCmpChartWrap');
+          if (!wrap) return;
+          var mode = NIKKEI_CMP_MODES[nikkeiCmpMode] || NIKKEI_CMP_MODES.jgb;
+          var W = 720, H = 320, L = 64, R = 64, T = 44, B = 38;
+          var PW = W - L - R, PH = H - T - B;
+          var NMAX = 55000;
+          function X(year) { return L + (year - 1990) / (2025 - 1990) * PW; }
+          function YN(v) { return T + (NMAX - v) / NMAX * PH; }
+          function YR(v) { return T + (mode.rmax - v) / (mode.rmax - mode.rmin) * PH; }
+          var lastN = NIKKEI_DATA[NIKKEI_DATA.length - 1];
+          var ariaTxt = '日経平均株価（年末終値）と' + mode.name + 'を重ねた2軸グラフ。左軸が日経平均（円）、右軸が' + mode.name + 'です。日経平均は1990年末23,848.71円から下がり、2012年末は10,395.18円、2024年末に39,894.54円と1989年末の38,915.87円を年末値で初めて超え、2025年末は50,339.48円です。左右の軸は単位とスケールが異なるため、水準の直接比較はできません';
+          var s = '<svg class="hist-svg nikkei-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + ariaTxt + '">';
+          s += '<title>日経平均株価と' + mode.name + 'の比較（1990年〜2025年）</title>';
+          s += '<text class="axis-label" x="' + L + '" y="16">日経平均（円）</text>';
+          s += '<text class="axis-label-r" x="' + (W - R) + '" y="16" text-anchor="end">' + mode.name + mode.unit + '</text>';
+          for (var g = 0; g <= 5; g++) {
+            var gv = g * 10000;
+            var gy = YN(gv);
+            s += '<line class="grid" x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '"/>';
+            s += '<text class="axis-label" x="' + (L - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end">' + fmt(gv) + '</text>';
+          }
+          for (var t = 0; t < mode.ticks.length; t++) {
+            var tv = mode.ticks[t];
+            s += '<text class="axis-label-r" x="' + (W - R + 8) + '" y="' + (YR(tv) + 4).toFixed(1) + '" text-anchor="start">' + tv + '</text>';
+          }
+          if (mode.rmin < 0) {
+            var zy = YR(0);
+            s += '<line class="zero-line" x1="' + L + '" y1="' + zy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + zy.toFixed(1) + '"/>';
+          }
+          // 重ねる系列（右軸）を先に描き、日経平均（左軸・主系列）を上に重ねる
+          var cpts = [], ci;
+          if (nikkeiCmpMode === 'jgb') {
+            for (ci = 0; ci < JGB10Y_DATA.length; ci++) {
+              if (JGB10Y_DATA[ci][0] <= 2025) cpts.push([JGB10Y_DATA[ci][0], JGB10Y_DATA[ci][1]]);
+            }
+          } else {
+            for (var yy = 1990; yy <= 2025; yy++) {
+              var vv = mode.val(yy);
+              if (vv !== null) cpts.push([yy, vv]);
+            }
+          }
+          var cpath = cpts.map(function (p) { return X(p[0]).toFixed(1) + ',' + YR(p[1]).toFixed(1); }).join(' ');
+          s += '<polyline class="' + mode.cls + '" points="' + cpath + '"/>';
+          var npath = NIKKEI_DATA.map(function (p) { return X(p[0]).toFixed(1) + ',' + YN(p[1]).toFixed(1); }).join(' ');
+          s += '<polyline class="line-nikkei" points="' + npath + '"/>';
+          for (var pi = 0; pi < NIKKEI_DATA.length; pi++) {
+            var pd = NIKKEI_DATA[pi];
+            s += '<circle cx="' + X(pd[0]).toFixed(1) + '" cy="' + YN(pd[1]).toFixed(1) + '" r="6" fill="transparent"><title>' + pd[0] + '年末 日経平均 ' + fmtNikkei(pd[1]) + '円</title></circle>';
+          }
+          for (var pj = 0; pj < cpts.length; pj++) {
+            var cd = cpts[pj];
+            s += '<circle cx="' + X(cd[0]).toFixed(1) + '" cy="' + YR(cd[1]).toFixed(1) + '" r="6" fill="transparent"><title>' + cd[0] + (nikkeiCmpMode === 'tax' ? '年度' : '年末') + ' ' + mode.name + ' ' + (nikkeiCmpMode === 'tax' ? fmt(taxOf(cd[0])) + '億円' : mode.fmtVal(cd[1])) + '</title></circle>';
+          }
+          var xYears = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025];
+          for (var xi = 0; xi < xYears.length; xi++) {
+            s += '<text class="year-label" x="' + X(xYears[xi]).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle">' + xYears[xi] + '</text>';
+          }
+          // 日経平均の注釈（2012年末・2025年末）
+          var n12 = nikkeiOf(2012);
+          s += '<circle class="anno-dot-nikkei" cx="' + X(2012).toFixed(1) + '" cy="' + YN(n12).toFixed(1) + '" r="5"/>';
+          s += '<text class="anno" x="' + X(2012).toFixed(1) + '" y="' + (YN(n12) - 12).toFixed(1) + '" text-anchor="middle">2012年末 10,395円</text>';
+          s += '<circle class="anno-dot-nikkei" cx="' + X(2025).toFixed(1) + '" cy="' + YN(lastN[1]).toFixed(1) + '" r="5"/>';
+          s += '<text class="anno" x="' + X(2025).toFixed(1) + '" y="' + (YN(lastN[1]) - 12).toFixed(1) + '" text-anchor="end">2025年末 50,339円</text>';
+          // 重ねた系列の最新値の注釈（位置は系列ごとにずらして日経平均の注釈と重ねない）
+          var lastC = cpts[cpts.length - 1];
+          if (lastC) {
+            var lcy = YR(lastC[1]);
+            var ldy = nikkeiCmpMode === 'jgb' ? 26 : (nikkeiCmpMode === 'tax' ? 26 : -12);
+            s += '<circle class="anno-dot-cmp" style="stroke:' + mode.dotStroke + '" cx="' + X(lastC[0]).toFixed(1) + '" cy="' + lcy.toFixed(1) + '" r="5"/>';
+            s += '<text class="anno" x="' + X(lastC[0]).toFixed(1) + '" y="' + (lcy + ldy).toFixed(1) + '" text-anchor="end">' + lastC[0] + (nikkeiCmpMode === 'tax' ? '年度' : '年末') + ' ' + mode.fmtVal(lastC[1]) + '</text>';
+          }
+          s += '</svg>';
+          // このコンテナは日経平均比較グラフ専用で、中の要素は作り直しても他に影響しない
+          wrap.innerHTML = s;
+          var sw = document.getElementById('nikkeiCmpLegendSw');
+          if (sw) sw.style.background = mode.sw;
+          var nm = document.getElementById('nikkeiCmpLegendName');
+          if (nm) nm.textContent = mode.name + '・右軸';
+          var head = document.getElementById('nikkeiCmpColHead');
+          if (head) head.textContent = mode.name;
+          var tbody = document.getElementById('nikkeiCmpTableBody');
+          if (tbody) {
+            var repYears = [1990, 1995, 2000, 2005, 2010, 2012, 2015, 2020, 2023, 2024, 2025];
+            var th = '';
+            for (var ri = 0; ri < repYears.length; ri++) {
+              var ry = repYears[ri];
+              var rv = mode.val(ry);
+              var cell;
+              if (rv === null) cell = '—';
+              else if (nikkeiCmpMode === 'tax') cell = fmt(taxOf(ry)) + '億円';
+              else cell = mode.fmtVal(rv);
+              th += '<tr><td>' + ry + (nikkeiCmpMode === 'tax' ? '年（税収は' + ry + '年度）' : '年末') + '</td><td class="num">' + fmtNikkei(nikkeiOf(ry)) + '円</td><td class="num">' + cell + '</td></tr>';
+            }
+            // この tbody は日経平均比較表専用で、中の要素は作り直しても他に影響しない
+            tbody.innerHTML = th;
+          }
+          var tgl = document.getElementById('nikkeiCmpToggle');
+          if (tgl) {
+            var btns = tgl.querySelectorAll('button');
+            for (var bi = 0; bi < btns.length; bi++) {
+              var on = btns[bi].getAttribute('data-cmp') === nikkeiCmpMode;
+              btns[bi].classList.toggle('active', on);
+              btns[bi].setAttribute('aria-checked', on ? 'true' : 'false');
+            }
+          }
+        }
+        bindGroup(document.getElementById('nikkeiCmpToggle'), 'data-cmp', function (v) {
+          nikkeiCmpMode = v;
+          renderNikkeiCmp();
+        });
+
         function renderLabor() {
           var wrap = document.getElementById('laborChartWrap');
           if (!wrap) return;
@@ -6402,6 +6609,7 @@
         renderMinwage();
         renderPolicyRate();
         renderJgbRate();
+        renderNikkeiCmp();
         renderSeats();
         renderSubsidy();
         renderTurnout();
@@ -6535,7 +6743,8 @@
             { text: '省庁ごとの主な使い道（令和8年度）', group: 'use' },
             { text: '現在の主な金利（一覧）', group: 'rates' },
             { text: '政策金利の推移（日本銀行の誘導目標）', group: 'rates' },
-            { text: '長期金利の推移（10年物国債利回り・年末値）', group: 'rates' }
+            { text: '長期金利の推移（10年物国債利回り・年末値）', group: 'rates' },
+            { text: '日経平均株価との比較', group: 'rates' }
           ] },
           { tab: 'pop', sectionId: 'popSection', markers: [
             { text: '総人口の推移と将来推計（1970年〜2070年）', group: 'total' },
