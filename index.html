@@ -559,8 +559,9 @@
       .pop-svg .divider { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .65; }
       .pop-svg .anno-dot { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
       .pop-svg .anno-dot-proj { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2.5; }
-      .pop-svg .anno { fill: var(--ink); font-size: 13px; font-weight: 700; font-family: "IBM Plex Mono", monospace; }
-      .pop-svg .anno-sub { fill: var(--ink-2); font-size: 11px; font-family: "Zen Kaku Gothic New", sans-serif; }
+      .pop-svg .anno { fill: var(--ink); font-size: 13px; font-weight: 700; font-family: "IBM Plex Mono", monospace; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+      .pop-svg .anno-sub { fill: var(--ink-2); font-size: 11px; font-family: "Zen Kaku Gothic New", sans-serif; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
+      .pop-svg .leader { stroke: var(--ink-2); stroke-width: 1; opacity: .55; }
       .labor-svg .line-all { fill: none; stroke: var(--ink-2); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; stroke-linecap: round; }
       .labor-svg .line-sel { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
       .labor-svg .divider { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .65; }
@@ -5013,7 +5014,7 @@
         function renderPop() {
           var wrap = document.getElementById('popChartWrap');
           if (!wrap) return;
-          var W = 720, H = 300, L = 64, R = 16, T = 40, B = 38;
+          var W = 720, H = 340, L = 64, R = 16, T = 56, B = 38;
           var PW = W - L - R, PH = H - T - B;
           var VMIN = 8000, VMAX = 13200;
           function X(year) { return L + (year - 1970) / (2070 - 1970) * PW; }
@@ -5046,18 +5047,30 @@
             s += '<circle cx="' + X(pd[0]).toFixed(1) + '" cy="' + Y(pd[1]).toFixed(1) + '" r="5" fill="transparent"><title>' + pd[0] + '年 総人口 ' + fmt(pd[1]) + '万人' + (isProj ? '（将来推計）' : '') + '</title></circle>';
           }
           // 代表年の注釈（2008年ピーク／2024年／2050年／2070年）
+          // 2008年と2024年は点が近く、同じ「点の上」に置くとラベル同士と小注記が重なるため、
+          // 2008年は点の上、2024年は点の下（左寄せ）に離し、それぞれ引き出し線で点と結ぶ。
+          // 2050年・2070年も点の上から少し離し、折れ線が文字に被らないよう面色のハロー（CSS）で抜く。
           var annos = [
-            { y: 2008, v: 12808, anchor: 'middle', cls: 'anno-dot', label: '2008年 12,808万人', sub: 'ピーク（人口推計）' },
-            { y: 2024, v: 12380, anchor: 'end', cls: 'anno-dot', label: '2024年 12,380万人', sub: '実績（人口推計）' },
-            { y: 2050, v: 10469, anchor: 'middle', cls: 'anno-dot-proj', label: '2050年 10,469万人', sub: '将来推計' },
-            { y: 2070, v: 8700, anchor: 'end', cls: 'anno-dot-proj', label: '2070年 8,700万人', sub: '将来推計' }
+            { y: 2008, v: 12808, anchor: 'middle', cls: 'anno-dot', label: '2008年 12,808万人', sub: 'ピーク（人口推計）', dx: -16, labelDy: -38 },
+            { y: 2024, v: 12380, anchor: 'end', cls: 'anno-dot', label: '2024年 12,380万人', sub: '実績（人口推計）', dx: -14, labelDy: 38 },
+            { y: 2050, v: 10469, anchor: 'middle', cls: 'anno-dot-proj', label: '2050年 10,469万人', sub: '将来推計', dx: 0, labelDy: -32 },
+            { y: 2070, v: 8700, anchor: 'end', cls: 'anno-dot-proj', label: '2070年 8,700万人', sub: '将来推計', dx: 0, labelDy: -32 }
           ];
           for (var ai = 0; ai < annos.length; ai++) {
             var an = annos[ai];
             var ax = X(an.y), ay = Y(an.v);
+            var lx = ax + (an.dx || 0);
+            var labelY = ay + an.labelDy;
+            var subY = labelY + 14;
+            // 引き出し線：ラベル塊の端から点の縁まで（ラベルと点が離れている注釈のみ）
+            if (an.labelDy < 0) {
+              s += '<line class="leader" x1="' + lx.toFixed(1) + '" y1="' + (subY + 4).toFixed(1) + '" x2="' + ax.toFixed(1) + '" y2="' + (ay - 7).toFixed(1) + '"/>';
+            } else {
+              s += '<line class="leader" x1="' + ax.toFixed(1) + '" y1="' + (ay + 7).toFixed(1) + '" x2="' + lx.toFixed(1) + '" y2="' + (labelY - 17).toFixed(1) + '"/>';
+            }
             s += '<circle class="' + an.cls + '" cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="5"/>';
-            s += '<text class="anno" x="' + ax.toFixed(1) + '" y="' + (ay - 22).toFixed(1) + '" text-anchor="' + an.anchor + '">' + an.label + '</text>';
-            s += '<text class="anno-sub" x="' + ax.toFixed(1) + '" y="' + (ay - 8).toFixed(1) + '" text-anchor="' + an.anchor + '">' + an.sub + '</text>';
+            s += '<text class="anno" x="' + lx.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="' + an.anchor + '">' + an.label + '</text>';
+            s += '<text class="anno-sub" x="' + lx.toFixed(1) + '" y="' + subY.toFixed(1) + '" text-anchor="' + an.anchor + '">' + an.sub + '</text>';
           }
           s += '</svg>';
           // このコンテナは総人口グラフ専用で、中の要素は作り直しても他に影響しない
