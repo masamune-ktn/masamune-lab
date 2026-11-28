@@ -695,8 +695,8 @@
       <aside class="sidenav" id="sideNav">
         <nav class="sidenav-inner" role="tablist" aria-label="表示する内容の切替（サイドメニュー）">
           <div class="side-group">
-            <div class="side-cat">計算</div>
-            <button type="button" class="side-btn has-subs active" data-target-tab="calc" data-cat="cat-calc" role="tab" aria-selected="true" aria-expanded="true">計算</button>
+            <div class="side-cat">年収計算</div>
+            <button type="button" class="side-btn has-subs active" data-target-tab="calc" data-cat="cat-calc" role="tab" aria-selected="true" aria-expanded="true">年収計算</button>
             <div class="side-subs" data-side-subs="calc">
               <button type="button" class="side-sub-btn active" data-side-subtab="main" aria-selected="true">メイン計算</button>
               <button type="button" class="side-sub-btn" data-side-subtab="vat" aria-selected="false">消費税の目安</button>
@@ -851,12 +851,12 @@
 
       <div class="tabnav">
         <div class="catbar" role="tablist" aria-label="内容の分類">
-          <button type="button" class="cat-btn active" id="catBtnCalc" data-cat="cat-calc" role="tab" aria-selected="true">計算</button>
+          <button type="button" class="cat-btn active" id="catBtnCalc" data-cat="cat-calc" role="tab" aria-selected="true">年収計算</button>
           <button type="button" class="cat-btn" id="catBtnData" data-cat="cat-data" role="tab" aria-selected="false">社会データ</button>
           <button type="button" class="cat-btn" id="catBtnSources" data-cat="cat-sources" role="tab" aria-selected="false">出典</button>
         </div>
         <div class="tabbar" id="tabBar" role="tablist" aria-label="表示する内容の切替">
-          <button type="button" class="tab-btn active" id="tabBtnCalc" data-target-tab="calc" data-cat="cat-calc" role="tab" aria-selected="true">計算</button>
+          <button type="button" class="tab-btn active" id="tabBtnCalc" data-target-tab="calc" data-cat="cat-calc" role="tab" aria-selected="true">年収計算</button>
           <button type="button" class="tab-btn" id="tabBtnRank" data-target-tab="rank" data-cat="cat-calc" role="tab" aria-selected="false">ランキング</button>
           <button type="button" class="tab-btn" id="tabBtnHist" data-target-tab="hist" data-cat="cat-calc" role="tab" aria-selected="false">年別</button>
           <button type="button" class="tab-btn" id="tabBtnPension" data-target-tab="pension" data-cat="cat-calc" role="tab" aria-selected="false">年金</button>
@@ -871,7 +871,7 @@
         </div>
       </div>
 
-          <div class="subtab-bar subtab-bar-top" data-tab="calc" data-subtab-bar="calc" role="tablist" aria-label="計算タブの表示切替">
+          <div class="subtab-bar subtab-bar-top" data-tab="calc" data-subtab-bar="calc" role="tablist" aria-label="年収計算タブの表示切替">
             <button type="button" class="subtab-btn active" data-subtab="main" role="tab" aria-selected="true">メイン計算</button>
             <button type="button" class="subtab-btn" data-subtab="vat" role="tab" aria-selected="false">消費税の目安</button>
             <button type="button" class="subtab-btn" data-subtab="employer" role="tab" aria-selected="false">会社負担</button>
@@ -1058,7 +1058,7 @@
         <h3 class="notes-h3">世界の所得分布について</h3>
 <p class="rank-note">世界の所得分布は、世界銀行の統計による「世帯の1人あたり所得・消費」（2022年、2017年PPPドル）がベースです。個人の給与額面とは単純に比較できないため、あくまで参考値として見てください。分布のアンカー点の間は対数補間でつないだ概算です。出典：世界銀行「Poverty and Inequality Platform」、OECD平均年収統計。</p>
         <h3 class="notes-h3">健保の都道府県ランキングについて</h3>
-<p class="rank-note">出典：全国健康保険協会（協会けんぽ）の令和8年度・都道府県別健康保険料率（最安は新潟県9.21%、最高は佐賀県10.55%）。健康保険料率は勤務先（事業所）の所在地の都道府県で決まり、住所では決まりません。各都道府県の社会保険料・手取りは、このサイトの計算タブと同じ計算方法（年収ベースの概算で、標準報酬月額の等級への丸めや上限は再現していません）で、料率だけをその都道府県のものに替えて算出しています。介護保険料は、計算タブで選択中の年齢区分が40〜64歳のときだけ含みます（協会けんぽ1.62%の労使折半）。大企業の組合健保は組合ごとに独自の料率のため、このランキングの対象外です。</p>
+<p class="rank-note">出典：全国健康保険協会（協会けんぽ）の令和8年度・都道府県別健康保険料率（最安は新潟県9.21%、最高は佐賀県10.55%）。健康保険料率は勤務先（事業所）の所在地の都道府県で決まり、住所では決まりません。各都道府県の社会保険料・手取りは、このサイトの年収計算タブと同じ計算方法（年収ベースの概算で、標準報酬月額の等級への丸めや上限は再現していません）で、料率だけをその都道府県のものに替えて算出しています。介護保険料は、年収計算タブで選択中の年齢区分が40〜64歳のときだけ含みます（協会けんぽ1.62%の労使折半）。大企業の組合健保は組合ごとに独自の料率のため、このランキングの対象外です。</p>
         <h3 class="notes-h3">国保の主要都市比較について</h3>
 <p class="rank-note">出典：各市の公式資料（令和8年度の国民健康保険料率。東京23区は東京都保健医療局「令和8年度 特別区国民健康保険料一覧表」、大阪市・堺市は大阪府の統一保険料率など）で確認した値です。対象は政令指定都市20市・都道府県庁所在地・東京23区で、公式資料で料率を確認できた53件を収録しています（甲府市は公式資料で確認できなかったため収録していません）。</p>
 <p class="rank-note">モデルケース：単身世帯（被保険者1人）・40歳未満・前年の総所得金額等200万円（所得割の賦課基準額は基礎控除43万円を引いた157万円）。介護分は含みません。低所得者向けの均等割・平等割の軽減（7割・5割・2割）は適用していません。子ども・子育て支援金分の均等割は18歳以上の金額で計算しています。国保料の計算方式は市町村ごとに異なり（所得割・均等割・平等割の組合せが2方式・3方式など）、資産割を採る市町村もありますが、収録した都市はいずれも資産割がなく、モデルケースでも固定資産税額は0円として計算しています。実際の保険料は世帯構成・所得・軽減の有無で変わるため、あくまでモデルケースでの概算です。</p>
@@ -2820,7 +2820,7 @@
             <h2>退職後に気をつけたいこと</h2>
             <p class="intl-intro">退職直後は、収入が止まる一方で「前年の収入を前提にした請求」が続く時期です。落とし穴はだいたい決まっているので、先に知っておくと備えられます。</p>
             <ul class="intl-points">
-              <li><b>住民税は前年の所得にかかる</b>：住民税は前年1〜12月の所得をもとに計算され、翌年6月から請求が始まります。退職した翌年は、収入が下がっている（または無い）のに、前年の給料に応じた住民税がまるごと来るため、退職直後がいちばん重く感じます。年の途中で退職した場合は、残りの住民税が最後の給料から一括で引かれるか、自分で納める「普通徴収」に切り替わります。納付書が届いてから慌てないよう、退職前に前年の年収から住民税の年額（このサイトの計算タブで概算できます）を把握し、その分を手元に残しておくのが安全です。</li>
+              <li><b>住民税は前年の所得にかかる</b>：住民税は前年1〜12月の所得をもとに計算され、翌年6月から請求が始まります。退職した翌年は、収入が下がっている（または無い）のに、前年の給料に応じた住民税がまるごと来るため、退職直後がいちばん重く感じます。年の途中で退職した場合は、残りの住民税が最後の給料から一括で引かれるか、自分で納める「普通徴収」に切り替わります。納付書が届いてから慌てないよう、退職前に前年の年収から住民税の年額（このサイトの年収計算タブで概算できます）を把握し、その分を手元に残しておくのが安全です。</li>
               <li><b>請求が重なる時期がある</b>：退職直後は、住民税に加えて国民健康保険料と国民年金保険料が全額自己負担で始まります。在職中は給料から引かれていた分が、まとめて納付書で届く形に変わるため、金額以上に負担感が大きくなります。</li>
               <li><b>期限が短い手続き</b>：任意継続の申請は資格喪失日から<b>20日以内</b>、健康保険と国民年金の切替は<b>14日以内</b>が目安です。失業手当の受給期間は離職日の翌日から<b>原則1年</b>で、手続きが遅いと所定給付日数を残したまま打ち切りになります。雇用保険説明会と失業認定日は欠席すると支給が止まる・遅れる原因になります。</li>
               <li><b>減免・免除は「申請しないと始まらない」ものが多い</b>：国保の非自発的失業者軽減は市区町村への届出、国民年金の特例免除は申請が必要です。どちらも知らずに満額を払い続けてしまうケースがあるため、退職したらまず窓口で「失業で使える軽減・免除」を確認してください。払えない保険料を未納のまま放置するのと、免除を受けるのとでは、将来の年金への影響がまったく違います。</li>
@@ -2845,7 +2845,7 @@
         <h2>出典一覧</h2>
         <p class="intl-intro">このサイトで使っている統計・公表資料を、タブごとにまとめた一覧です。各タブの末尾にある「注意書き・出典」に書かれている出典を集約したもので、各資料について「発行機関／資料名／このサイトで使っているデータ」を並べています。</p>
 
-        <h3>計算タブ</h3>
+        <h3>年収計算タブ</h3>
         <ul class="src-list">
           <li><span class="src-name">国税庁 — 所得税・住民税の税率と控除（令和8年分）</span><span class="src-use">給与所得控除、所得税の基礎控除（合計所得489万円以下は104万円など段階制）、5%〜45%の累進税率と復興特別所得税2.1%、住民税の基礎控除43万円・所得割10%・調整控除・均等割4,000円・森林環境税1,000円など、手取り計算の根拠（末尾「計算の前提」に記載）。</span></li>
           <li><span class="src-name">全国健康保険協会（協会けんぽ） — 健康保険料率（令和8年度・都道府県別）と介護保険料率</span><span class="src-use">健康保険料率（東京都9.85%をはじめ47都道府県分。子ども・子育て支援金0.23%を含み労使折半）と介護保険料率1.62%（労使折半0.81%、40〜64歳のみ）。社会保険料と会社負担の計算に使用。</span></li>
@@ -2865,7 +2865,7 @@
           <li><span class="src-name">世界銀行 — PPP換算率</span><span class="src-use">各国の中央値の対象年のPPP換算率。国別ランキングの換算に使用。</span></li>
           <li><span class="src-name">世界銀行「Poverty and Inequality Platform」</span><span class="src-use">世帯の1人あたり所得・消費（2022年、2017年PPPドル）。世界の所得分布のベースに使用。</span></li>
           <li><span class="src-name">OECD — 平均年収統計</span><span class="src-use">世界の所得分布の出典のひとつとして、世界銀行「Poverty and Inequality Platform」とあわせて記載。</span></li>
-          <li><span class="src-name">全国健康保険協会（協会けんぽ） — 健康保険料率（令和8年度・都道府県別）</span><span class="src-use">47都道府県の健康保険料率（新潟県9.21%〜佐賀県10.55%）。自治体別比較の「健保（都道府県）」ランキングに使用（社会保険料・手取りは計算タブと同じ計算方法で都道府県ごとに再計算）。</span></li>
+          <li><span class="src-name">全国健康保険協会（協会けんぽ） — 健康保険料率（令和8年度・都道府県別）</span><span class="src-use">47都道府県の健康保険料率（新潟県9.21%〜佐賀県10.55%）。自治体別比較の「健保（都道府県）」ランキングに使用（社会保険料・手取りは年収計算タブと同じ計算方法で都道府県ごとに再計算）。</span></li>
           <li><span class="src-name">各市・都道府県の公式資料 — 国民健康保険料率（令和8年度）</span><span class="src-use">政令指定都市・都道府県庁所在地・東京23区の計53件について、各市の公式ページ等で公表された令和8年度の料率（医療分・後期高齢者支援金分・子ども・子育て支援金分の所得割率・均等割額・平等割額・賦課限度額）を確認して使用。東京23区は東京都保健医療局「令和8年度 特別区国民健康保険料一覧表」、大阪市・堺市は大阪府の統一保険料率に基づく。自治体別比較の「国保（主要都市）」で、単身・40歳未満・前年所得200万円のモデルケースの年間保険料を計算。</span></li>
         </ul>
 
