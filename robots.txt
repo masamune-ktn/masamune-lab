@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://masamune-lab.jp/sitemap.xml
