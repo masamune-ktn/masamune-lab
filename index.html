@@ -689,6 +689,59 @@
       .contact-link:hover { opacity: .85; }
       .src-contact { color: var(--ink-2); font-size: .84rem; margin: 18px 0 0; border-top: 1px solid var(--line); padding-top: 12px; line-height: 1.7; }
       @media (prefers-reduced-motion: reduce) { .bar > div, .rank-fill, .rank-marker { transition: none; } }
+      /* ===== サイト内検索（タイトル下・全タブ共通） ===== */
+      .site-search { position: relative; margin: 0 0 18px; }
+      .site-search-box {
+        display: flex; align-items: center; gap: 8px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 0 6px 0 12px;
+      }
+      .site-search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+      .site-search-icon { flex: none; width: 18px; height: 18px; color: var(--ink-2); }
+      .site-search-input {
+        flex: 1 1 auto; min-width: 0; min-height: 46px; border: 0; background: transparent;
+        color: var(--ink); font: inherit; font-size: 1rem; padding: 8px 0; outline: none;
+      }
+      .site-search-input::placeholder { color: var(--ink-2); }
+      .site-search-clear {
+        flex: none; width: 38px; min-height: 38px; border: 0; border-radius: 8px;
+        background: var(--surface-2); color: var(--ink-2); font: inherit; font-size: 1.05rem; font-weight: 700;
+        cursor: pointer; line-height: 1;
+        touch-action: manipulation; -webkit-tap-highlight-color: rgba(14, 107, 79, .18);
+      }
+      .site-search-clear:hover { color: var(--ink); }
+      .site-search-list {
+        position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, .18); overflow: hidden;
+        max-height: min(60vh, 430px); overflow-y: auto;
+      }
+      .site-search-item {
+        display: block; width: 100%; text-align: left; border: 0; background: transparent;
+        color: var(--ink); font: inherit; cursor: pointer; padding: 10px 14px; min-height: 48px;
+        touch-action: manipulation; -webkit-tap-highlight-color: rgba(14, 107, 79, .18);
+      }
+      .site-search-item + .site-search-item { border-top: 1px solid var(--line); }
+      .site-search-item .ss-title { display: block; font-weight: 700; font-size: .95rem; }
+      .site-search-item .ss-crumb { display: block; color: var(--ink-2); font-size: .78rem; margin-top: 1px; }
+      .site-search-item.active, .site-search-item:hover { background: var(--surface-2); }
+      .site-search-item.active .ss-title { color: var(--accent); }
+      .site-search-none { padding: 14px; color: var(--ink-2); font-size: .92rem; }
+      /* 検索から飛んだ先の一時ハイライト */
+      .search-hit { animation: searchHitFlash 2s ease-out 1; border-radius: 6px; }
+      @keyframes searchHitFlash {
+        0%, 55% { background-color: rgba(14, 107, 79, .16); box-shadow: 0 0 0 3px var(--accent); }
+        100% { background-color: transparent; box-shadow: 0 0 0 3px transparent; }
+      }
+      @media (prefers-color-scheme: dark) {
+        @keyframes searchHitFlash {
+          0%, 55% { background-color: rgba(53, 181, 138, .20); box-shadow: 0 0 0 3px var(--accent); }
+          100% { background-color: transparent; box-shadow: 0 0 0 3px transparent; }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .search-hit { animation: none; box-shadow: 0 0 0 3px var(--accent); }
+      }
     </style>
   </head>
   <body>
@@ -786,6 +839,15 @@
         <span>単身・扶養なし</span>
         <span class="age-chip" id="ageChip">40歳未満（介護保険料なし）</span>
         <span id="healthChip">健康保険：協会けんぽ東京都 9.85%</span>
+      </div>
+
+      <div class="site-search" id="siteSearch">
+        <div class="site-search-box">
+          <svg class="site-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.3 15.3 L21 21"></path></svg>
+          <input type="text" class="site-search-input" id="siteSearchInput" placeholder="サイト内検索（例：最低賃金・年金・ふるさと納税）" aria-label="サイト内検索" autocomplete="off" autocapitalize="off" role="combobox" aria-expanded="false" aria-controls="siteSearchList" aria-autocomplete="list" />
+          <button type="button" class="site-search-clear" id="siteSearchClear" hidden aria-label="検索のことばを消す">×</button>
+        </div>
+        <div class="site-search-list" id="siteSearchList" role="listbox" aria-label="検索候補" hidden></div>
       </div>
 
       <div class="card input-card" id="inputCard">
@@ -7089,6 +7151,275 @@
         }
         sel.addEventListener('change', update);
         update();
+      })();
+    </script>
+    <script>
+      // ===== サイト内検索 =====
+      // タイトル下の検索窓から、全タブ・サブタブの見出しと関連キーワードを引く索引検索。
+      // 候補を選ぶと、既存のタブボタン／サブタブボタンの click() で切り替えてから
+      // 対象の見出し・セクションへスクロールし、一時ハイライトする。
+      // 既存要素の再構築は一切しない（候補リストは新規要素だけを作る）。
+      (function () {
+        var wrap = document.getElementById('siteSearch');
+        var input = document.getElementById('siteSearchInput');
+        var list = document.getElementById('siteSearchList');
+        var clearBtn = document.getElementById('siteSearchClear');
+        if (!wrap || !input || !list) return;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        var TAB_NAMES = {
+          calc: '年収計算', rank: 'ランキング', hist: '年別', pension: '年金',
+          intl: '国際比較', budget: '国の予算', pop: '人口', labor: '労働',
+          politics: '政治', energy: 'エネルギー', kyufu: '給付金', sources: '出典'
+        };
+        // 索引：t=表示名 / tab=タブ / sub=サブタブ / target=要素id / head=見出し文（h2・h3を前方一致で探す）
+        //       toggle=ランキング内の切替ボタン / kw=検索キーワード（漢字・読み・別名をまとめて書く）
+        var INDEX = [
+          { t: '手取りの計算（メイン計算）', tab: 'calc', sub: 'main', target: 'calcMainSection', kw: 'てどり 手取り ねんしゅう 年収計算 所得税 住民税 社会保険料 しょとくぜい じゅうみんぜい しゃかいほけん メイン計算 けいさん' },
+          { t: '計算の流れ', tab: 'calc', sub: 'main', target: 'calcStepsSection', kw: 'けいさんのながれ 計算の流れ 給与所得 きゅうよしょとく 控除 こうじょ 内訳 うちわけ' },
+          { t: '消費税の目安', tab: 'calc', sub: 'vat', target: 'calcVatSection', kw: 'しょうひぜい 消費税 買い物 かいもの 払う消費税' },
+          { t: '会社負担と総人件費', tab: 'calc', sub: 'employer', target: 'employerSection', kw: 'かいしゃふたん 会社負担 そうじんけんひ 総人件費 会社分 社会保険料 労働保険 ろうどうほけん' },
+          { t: 'ふるさと納税の上限額', tab: 'calc', sub: 'furusato', target: 'furusatoSection', kw: 'ふるさと納税 ふるさとのうぜい 寄付 きふ 上限 じょうげん 自己負担 じこふたん' },
+          { t: '年収ランキング（日本・上位何%か）', tab: 'rank', target: 'rankSection', kw: 'らんきんぐ ランキング 上位 じょうい 年収分布 ねんしゅうぶんぷ パーセント 日本 にほん' },
+          { t: '年代別の平均年収と比べる', tab: 'rank', head: '年代別の平均年収と比べる', kw: 'ねんだいべつ 年代別 へいきんねんしゅう 平均年収 年齢 ねんれい' },
+          { t: '年収階級別の人数（分布）', tab: 'rank', head: '年収階級別の人数', kw: 'かいきゅう 階級 分布 ぶんぷ 人数 にんずう ヒストグラム' },
+          { t: '世界の所得分布・国別ランキング', tab: 'rank', head: '国別の分布ランキング', toggle: { box: 'rankToggle', attr: 'region', val: 'world' }, kw: 'せかい 世界 こくべつ 国別 所得分布 しょとくぶんぷ アメリカ ドイツ 韓国 かんこく' },
+          { t: '健康保険料率の都道府県ランキング（協会けんぽ）', tab: 'rank', target: 'localSection', toggle: { box: 'localToggle', attr: 'local', val: 'kenpo' }, kw: 'けんぽ 健保 協会けんぽ きょうかいけんぽ 都道府県 とどうふけん 健康保険料率 けんこうほけんりょうりつ 自治体 じちたい' },
+          { t: '国民健康保険料の主要都市比較', tab: 'rank', target: 'localSection', toggle: { box: 'localToggle', attr: 'local', val: 'kokuho' }, kw: 'こくほ 国保 国民健康保険 こくみんけんこうほけん 主要都市 しゅようとし 比較 ひかく' },
+          { t: '年別の手取り（2008年〜2026年）', tab: 'hist', target: 'histSection', kw: 'ねんべつ 年別 手取り 推移 すいい 過去 かこ 平成 へいせい 令和 れいわ 制度 せいど' },
+          { t: '年金の試算（65歳からの受給額）', tab: 'pension', sub: 'estimate', target: 'pensionSection', kw: 'ねんきん 年金 ろうれいねんきん 老齢年金 受給額 じゅきゅうがく 試算 しさん 65歳 もらえる金額' },
+          { t: '年金保険料と受給額の推移', tab: 'pension', sub: 'history', head: '年金保険料と受給額の推移', kw: 'ねんきんほけんりょう 年金保険料 推移 すいい 厚生年金 こうせいねんきん 国民年金 こくみんねんきん 満額 まんがく 基礎年金 きそねんきん' },
+          { t: '国民負担率の国際比較', tab: 'intl', head: '国民負担率の国際比較（対国民所得比）', kw: 'こくみんふたんりつ 国民負担率 こくさいひかく 国際比較 OECD 諸外国 しょがいこく 税金 ぜいきん' },
+          { t: '税ウェッジ（給料から引かれる割合）', tab: 'intl', head: '個人の税ウェッジ（給料から引かれる割合）', kw: 'ぜいウェッジ 税ウェッジ ウェッジ 引かれる割合 わりあい 国際比較 こくさいひかく' },
+          { t: '国の予算（歳入と歳出・省庁別）', tab: 'budget', sub: 'main', head: '歳入（入ってくるお金）', kw: 'よさん 予算 さいにゅう 歳入 さいしゅつ 歳出 しょうちょうべつ 省庁別 一般会計 いっぱんかいけい 国家予算 こっかよさん' },
+          { t: '歳出（省庁別）', tab: 'budget', sub: 'main', head: '歳出（使うお金・所管別）', kw: 'さいしゅつ 歳出 しょうちょうべつ 省庁別 所管別 しょかんべつ 使い道 つかいみち' },
+          { t: '税収の内訳（税目別）', tab: 'budget', sub: 'tax', head: '税収の内訳（税目別）', kw: 'ぜいしゅう 税収 ないわけ 内訳 ぜいもく 税目 消費税 所得税 法人税 しょうひぜい しょとくぜい ほうじんぜい' },
+          { t: '税収の推移（1990年度〜2025年度）', tab: 'budget', sub: 'taxhist', head: '税収の推移（1990年度〜2025年度・決算）', kw: 'ぜいしゅう 税収 すいい 推移 決算 けっさん 長期 ちょうき グラフ' },
+          { t: '国民負担率の推移', tab: 'budget', sub: 'burden', head: '国民負担率の推移（1970年度〜2026年度）', kw: 'こくみんふたんりつ 国民負担率 すいい 推移 対国民所得比' },
+          { t: '社会保障給付費の推移', tab: 'budget', sub: 'benefit', head: '社会保障給付費の推移（1990年度〜2024年度）', kw: 'しゃかいほしょうきゅうふひ 社会保障給付費 年金 医療 いりょう 福祉 ふくし 給付費 きゅうふひ' },
+          { t: '予算の使い道（目的別・省庁ごと）', tab: 'budget', sub: 'use', head: '目的別に見る（主要経費別）', kw: 'つかいみち 使い道 もくてきべつ 目的別 主要経費 しゅようけいひ 防衛費 ぼうえいひ 社会保障費 しゃかいほしょうひ 国債費 こくさいひ' },
+          { t: '金利（現在の主な金利の一覧）', tab: 'budget', sub: 'rates', head: '現在の主な金利（一覧）', kw: 'きんり 金利 せいさくきんり 政策金利 ちょうききんり 長期金利 こくさい 国債 にちぎん 日銀 日本銀行 にほんぎんこう 一覧 いちらん' },
+          { t: '政策金利の推移', tab: 'budget', sub: 'rates', head: '政策金利の推移（日本銀行の誘導目標）', kw: 'せいさくきんり 政策金利 日銀 にちぎん 日本銀行 ゼロ金利 ぜろきんり 利上げ りあげ 誘導目標 ゆうどうもくひょう' },
+          { t: '長期金利の推移（10年物国債利回り）', tab: 'budget', sub: 'rates', head: '長期金利の推移（10年物国債利回り・年末値）', kw: 'ちょうききんり 長期金利 10年国債 こくさいりまわり 国債利回り 年末値 ねんまつち' },
+          { t: '日経平均株価との比較', tab: 'budget', sub: 'rates', head: '日経平均株価との比較', kw: 'にっけい 日経 日経平均 にっけいへいきん 株価 かぶか 日経平均株価 比較 ひかく 重ねる' },
+          { t: '総人口の推移と将来推計', tab: 'pop', sub: 'total', head: '総人口の推移と将来推計（1970年〜2070年）', kw: 'じんこう 人口 そうじんこう 総人口 将来推計 しょうらいすいけい 減少 げんしょう ピーク' },
+          { t: '年齢構成と高齢化率', tab: 'pop', sub: 'age', head: '年齢3区分の構成と高齢化率', kw: 'ねんれいこうせい 年齢構成 こうれいかりつ 高齢化率 生産年齢 せいさんねんれい 年少 ねんしょう 老年 ろうねん' },
+          { t: '支える構造（現役何人で高齢者1人）', tab: 'pop', sub: 'support', head: '現役何人で高齢者1人を支えるか', kw: 'ささえる 支える 現役 げんえき 高齢者 こうれいしゃ 構造 こうぞう 支え合い' },
+          { t: '産業別の残業時間', tab: 'labor', sub: 'overtime', head: '産業別の残業時間の推移（2010年〜2025年）', kw: 'ざんぎょう 残業 さんぎょうべつ 産業別 労働時間 ろうどうじかん 所定外 しょていがい ランキング' },
+          { t: '産業別の売上高ランキング', tab: 'labor', sub: 'sales', target: 'salesRankTitle', kw: 'うりあげだか 売上高 ランキング 産業別 さんぎょうべつ 法人企業 ほうじんきぎょう' },
+          { t: '産業別の平均年収ランキング', tab: 'labor', sub: 'salary', target: 'salaryRankTitle', kw: 'へいきんねんしゅう 平均年収 ランキング 産業別 さんぎょうべつ 給与 きゅうよ' },
+          { t: '産業別の年間休日数ランキング', tab: 'labor', sub: 'holiday', target: 'holidayRankTitle', kw: 'ねんかんきゅうじつ 年間休日数 休日 きゅうじつ ランキング 産業別 さんぎょうべつ' },
+          { t: '最低賃金（推移と都道府県別）', tab: 'labor', sub: 'minwage', target: 'minwageTitle', kw: 'さいていちんぎん 最低賃金 ちんぎん 賃金 時給 じきゅう 都道府県 とどうふけん 全国加重平均' },
+          { t: '政党別議席数の推移', tab: 'politics', sub: 'seats', head: '政党別議席数の推移（衆議院総選挙・1990年〜2024年）', kw: 'ぎせき 議席 せいとう 政党 衆議院 しゅうぎいん 総選挙 そうせんきょ 自民党 じみんとう' },
+          { t: '政党交付金', tab: 'politics', sub: 'subsidy', target: 'subsidyTitle', kw: 'せいとうこうふきん 政党交付金 政党助成金 せいとうじょせいきん 税金 ぜいきん 配分 はいぶん' },
+          { t: '投票率の推移', tab: 'politics', sub: 'turnout', head: '投票率の推移（衆議院総選挙・参議院通常選挙）', kw: 'とうひょうりつ 投票率 選挙 せんきょ 参議院 さんぎいん 年代別 ねんだいべつ' },
+          { t: 'エネルギー自給率の推移', tab: 'energy', sub: 'selfsuff', head: 'エネルギー自給率の推移（一次エネルギー・年度・%）', kw: 'じきゅうりつ 自給率 エネルギー えねるぎー 原子力 げんしりょく 一次エネルギー いちじえねるぎー' },
+          { t: '発電と消費（電源構成・電力の使われ方）', tab: 'energy', sub: 'power', head: '電源別発電電力量の推移（年度・億kWh）', kw: 'はつでん 発電 でんげん 電源構成 かりょく 火力 水力 すいりょく 再生可能エネルギー さいせいかのうえねるぎー 原子力 げんしりょく 電力 でんりょく 消費 しょうひ ロス' },
+          { t: '退職・失業でもらえるお金（失業手当の目安計算）', tab: 'kyufu', sub: 'retire', target: 'retireMoneySection', kw: 'しつぎょう 失業 たいしょく 退職 しつぎょうてあて 失業手当 基本手当 きほんてあて 雇用保険 こようほけん 再就職手当 さいしゅうしょくてあて 傷病手当金 しょうびょうてあてきん ハローワーク はろーわーく 辞めた やめた' },
+          { t: '退職後の保険と年金（任意継続・特例免除）', tab: 'kyufu', sub: 'insurance', target: 'retireInsuranceSection', kw: 'たいしょくご 退職後 ほけん 保険 任意継続 にんいけいぞく 国民年金 こくみんねんきん 特例免除 とくれいめんじょ 健康保険 けんこうほけん 切替 きりかえ' },
+          { t: '学び直し・職業訓練', tab: 'kyufu', sub: 'study', target: 'retireStudySection', kw: 'まなびなおし 学び直し くんれん 訓練 教育訓練給付 きょういくくんれんきゅうふ ハロートレーニング 職業訓練 しょくぎょうくんれん 資格 しかく' },
+          { t: '子育て・出産でもらえるお金', tab: 'kyufu', sub: 'child', target: 'kyufuChildSection', kw: 'こそだて 子育て しゅっさん 出産 じどうてあて 児童手当 出産育児一時金 しゅっさんいくじいちじきん 育児休業給付金 いくじきゅうぎょうきゅうふきん 奨学金 しょうがくきん 修学支援 しゅうがくしえん' },
+          { t: '住まいに関する支援', tab: 'kyufu', sub: 'housing', target: 'kyufuHousingSection', kw: 'すまい 住まい 住宅ローン じゅうたくろーん 減税 げんぜい リフォーム りふぉーむ 移住支援金 いじゅうしえんきん 結婚新生活 けっこんしんせいかつ 補助金 ほじょきん' },
+          { t: '病気・ケガ・介護に関する支援', tab: 'kyufu', sub: 'medical', target: 'kyufuMedicalSection', kw: 'びょうき 病気 けが ケガ かいご 介護 高額療養費 こうがくりょうようひ 医療費控除 いりょうひこうじょ 介護休業給付金 かいごきゅうぎょうきゅうふきん 被災者 ひさいしゃ' },
+          { t: '退職後に気をつけたいこと', tab: 'kyufu', sub: 'caution', target: 'retireCautionSection', kw: 'ちゅういてん 注意点 退職後 たいしょくご 住民税 じゅうみんぜい 確定申告 かくていしんこく 退職金 たいしょくきん 手続き てつづき' },
+          { t: '出典一覧', tab: 'sources', target: 'sourcesSection', kw: 'しゅってん 出典 データ 出所 しりょう 資料 統計 とうけい 根拠 こんきょ' }
+        ];
+
+        // 表記ゆれ吸収：全角英数→半角、カタカナ→ひらがな、小文字化、空白と句読点・記号を除去
+        function norm(s) {
+          s = (s || '').replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+          s = s.toLowerCase();
+          s = s.replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); });
+          s = s.replace(/[\s　・／/、。,.\-―ー:：;；()（）「」%％]/g, '');
+          return s;
+        }
+        for (var ii = 0; ii < INDEX.length; ii++) {
+          INDEX[ii].nTitle = norm(INDEX[ii].t);
+          INDEX[ii].nHay = norm(INDEX[ii].t + ' ' + (INDEX[ii].kw || ''));
+          // パンくず表示（タブ名 › サブタブ名）は既存ボタンから取る
+          var subName = '';
+          if (INDEX[ii].sub) {
+            var bar0 = document.querySelector('[data-subtab-bar="' + INDEX[ii].tab + '"]');
+            var sb0 = bar0 ? bar0.querySelector('.subtab-btn[data-subtab="' + INDEX[ii].sub + '"]') : null;
+            if (sb0) subName = sb0.textContent.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+          }
+          INDEX[ii].crumb = (TAB_NAMES[INDEX[ii].tab] || INDEX[ii].tab) + (subName ? ' › ' + subName : '');
+        }
+
+        var results = [];
+        var activeIdx = -1;
+        var open = false;
+
+        function search(q) {
+          var nq = norm(q);
+          if (!nq) return [];
+          var tokens = q.split(/[\s　]+/);
+          var ntoks = [];
+          for (var i = 0; i < tokens.length; i++) { var nt = norm(tokens[i]); if (nt) ntoks.push(nt); }
+          if (!ntoks.length) return [];
+          var scored = [];
+          for (var j = 0; j < INDEX.length; j++) {
+            var e = INDEX[j];
+            var okAll = true, score = 0;
+            for (var k = 0; k < ntoks.length; k++) {
+              var tok = ntoks[k];
+              if (e.nHay.indexOf(tok) === -1) { okAll = false; break; }
+              if (e.nTitle.indexOf(tok) === 0) score += 40;
+              else if (e.nTitle.indexOf(tok) !== -1) score += 25;
+              else score += 10;
+            }
+            if (okAll) scored.push({ e: e, s: score - j * 0.01 });
+          }
+          scored.sort(function (a, b) { return b.s - a.s; });
+          var out = [];
+          for (var m = 0; m < scored.length && m < 8; m++) out.push(scored[m].e);
+          return out;
+        }
+
+        function closeList() {
+          open = false;
+          list.hidden = true;
+          input.setAttribute('aria-expanded', 'false');
+          input.removeAttribute('aria-activedescendant');
+          activeIdx = -1;
+          results = [];
+        }
+        function renderList() {
+          while (list.firstChild) list.removeChild(list.firstChild);
+          if (!results.length) {
+            var none = document.createElement('div');
+            none.className = 'site-search-none';
+            none.textContent = '見つかりませんでした。別のことばで試してみてください。';
+            list.appendChild(none);
+          } else {
+            for (var i = 0; i < results.length; i++) {
+              (function (idx) {
+                var e = results[idx];
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'site-search-item' + (idx === activeIdx ? ' active' : '');
+                btn.id = 'siteSearchOpt' + idx;
+                btn.setAttribute('role', 'option');
+                btn.setAttribute('aria-selected', idx === activeIdx ? 'true' : 'false');
+                var ttl = document.createElement('span');
+                ttl.className = 'ss-title';
+                ttl.textContent = e.t;
+                var crm = document.createElement('span');
+                crm.className = 'ss-crumb';
+                crm.textContent = e.crumb;
+                btn.appendChild(ttl);
+                btn.appendChild(crm);
+                btn.addEventListener('click', function () { go(e); });
+                btn.addEventListener('mousemove', function () { if (activeIdx !== idx) { activeIdx = idx; markActive(); } });
+                list.appendChild(btn);
+              })(i);
+            }
+          }
+          list.hidden = false;
+          open = true;
+          input.setAttribute('aria-expanded', 'true');
+          if (activeIdx >= 0 && results[activeIdx]) input.setAttribute('aria-activedescendant', 'siteSearchOpt' + activeIdx);
+          else input.removeAttribute('aria-activedescendant');
+        }
+        function markActive() {
+          var items = list.querySelectorAll('.site-search-item');
+          for (var i = 0; i < items.length; i++) {
+            items[i].classList.toggle('active', i === activeIdx);
+            items[i].setAttribute('aria-selected', i === activeIdx ? 'true' : 'false');
+          }
+          if (activeIdx >= 0 && results[activeIdx]) input.setAttribute('aria-activedescendant', 'siteSearchOpt' + activeIdx);
+        }
+        function refresh() {
+          clearBtn.hidden = !input.value;
+          if (!norm(input.value)) { closeList(); return; }
+          results = search(input.value);
+          activeIdx = results.length ? 0 : -1;
+          renderList();
+        }
+
+        function findTarget(e) {
+          if (e.target) {
+            var byId = document.getElementById(e.target);
+            if (byId) return byId;
+          }
+          if (e.head) {
+            var nh = norm(e.head);
+            var secs = document.querySelectorAll('[data-tab="' + e.tab + '"]');
+            for (var i = 0; i < secs.length; i++) {
+              var hs = secs[i].querySelectorAll('h2, h3');
+              for (var j = 0; j < hs.length; j++) {
+                if (norm(hs[j].textContent).indexOf(nh) === 0) return hs[j];
+              }
+            }
+          }
+          return document.querySelector('section[data-tab="' + e.tab + '"]');
+        }
+
+        var hitTimer = null;
+        function go(e) {
+          closeList();
+          input.blur();
+          // 既存の切替仕組みを使う：タブボタン→（ランキング内トグル）→サブタブボタンの順に click
+          var tabBtn = document.querySelector('.tab-btn[data-target-tab="' + e.tab + '"]');
+          if (tabBtn) tabBtn.click();
+          if (e.toggle) {
+            var box = document.getElementById(e.toggle.box);
+            var tb = box ? box.querySelector('button[data-' + e.toggle.attr + '="' + e.toggle.val + '"]') : null;
+            if (tb && !tb.classList.contains('active')) tb.click();
+          }
+          if (e.sub) {
+            var bar = document.querySelector('[data-subtab-bar="' + e.tab + '"]');
+            var subBtn = bar ? bar.querySelector('.subtab-btn[data-subtab="' + e.sub + '"]') : null;
+            if (subBtn) subBtn.click();
+          }
+          setTimeout(function () {
+            var target = findTarget(e);
+            if (!target) return;
+            var nav = document.querySelector('.tabnav');
+            var offset = 12;
+            if (nav && nav.offsetParent !== null) offset += nav.offsetHeight;
+            var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' });
+            if (hitTimer) clearTimeout(hitTimer);
+            var prev = document.querySelector('.search-hit');
+            if (prev) prev.classList.remove('search-hit');
+            target.classList.remove('search-hit');
+            void target.offsetWidth;
+            target.classList.add('search-hit');
+            hitTimer = setTimeout(function () { target.classList.remove('search-hit'); }, 2200);
+          }, 60);
+        }
+
+        input.addEventListener('input', refresh);
+        input.addEventListener('focus', function () { if (norm(input.value)) refresh(); });
+        input.addEventListener('keydown', function (ev) {
+          if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+            if (!open) { refresh(); if (!open) return; }
+            if (!results.length) return;
+            ev.preventDefault();
+            var d = ev.key === 'ArrowDown' ? 1 : -1;
+            activeIdx = (activeIdx + d + results.length) % results.length;
+            markActive();
+            var act = document.getElementById('siteSearchOpt' + activeIdx);
+            if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest' });
+          } else if (ev.key === 'Enter') {
+            if (open && results.length) {
+              ev.preventDefault();
+              go(results[activeIdx >= 0 ? activeIdx : 0]);
+            }
+          } else if (ev.key === 'Escape') {
+            if (open) { ev.preventDefault(); closeList(); }
+          }
+        });
+        clearBtn.addEventListener('click', function () {
+          input.value = '';
+          clearBtn.hidden = true;
+          closeList();
+          input.focus();
+        });
+        document.addEventListener('pointerdown', function (ev) {
+          if (open && !wrap.contains(ev.target)) closeList();
+        });
       })();
     </script>
   </body>
