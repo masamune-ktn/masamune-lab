@@ -570,6 +570,15 @@
       .benefit-svg .seg-medical { fill: var(--c-vat); opacity: .88; }
       .benefit-svg .seg-welfare { fill: var(--c-kaigo); opacity: .88; }
       .benefit-svg .bar-total { fill: var(--ink); font-size: 12px; font-weight: 700; font-family: "IBM Plex Mono", monospace; }
+      .pb-svg .line-actual { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .pb-svg .line-proj { fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-dasharray: 7 5; stroke-linejoin: round; stroke-linecap: round; }
+      .pb-svg .zero-line { stroke: var(--ink); stroke-width: 1.5; opacity: .6; }
+      .pb-svg .zone-deficit { fill: var(--c-expense); opacity: .07; }
+      .pb-svg .anno-dot { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+      .pb-svg .anno-dot-proj { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2.5; }
+      .pb-svg .anno { fill: var(--ink); font-size: 13px; font-weight: 700; font-family: "IBM Plex Mono", monospace; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+      .pb-svg .anno-sub { fill: var(--ink-2); font-size: 11px; font-family: "Zen Kaku Gothic New", sans-serif; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
+      .pb-svg .zero-label { fill: var(--ink-2); font-size: 11px; font-family: "Zen Kaku Gothic New", sans-serif; }
       .pop-svg .line-actual { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
       .pop-svg .line-proj { fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-dasharray: 7 5; stroke-linejoin: round; stroke-linecap: round; }
       .pop-svg .divider { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .65; }
@@ -819,6 +828,7 @@
               <button type="button" class="side-sub-btn" data-side-subtab="taxhist" aria-selected="false">税収の推移</button>
               <button type="button" class="side-sub-btn" data-side-subtab="burden" aria-selected="false">国民負担率</button>
               <button type="button" class="side-sub-btn" data-side-subtab="benefit" aria-selected="false">社会保障給付費</button>
+              <button type="button" class="side-sub-btn" data-side-subtab="pb" aria-selected="false">財政収支</button>
               <button type="button" class="side-sub-btn" data-side-subtab="use" aria-selected="false">使い道</button>
               <button type="button" class="side-sub-btn" data-side-subtab="rates" aria-selected="false">金利</button>
             </div>
@@ -1791,6 +1801,7 @@
           <button type="button" class="subtab-btn" data-subtab="taxhist" role="tab" aria-selected="false">税収の推移</button>
           <button type="button" class="subtab-btn" data-subtab="burden" role="tab" aria-selected="false">国民負担率</button>
           <button type="button" class="subtab-btn" data-subtab="benefit" role="tab" aria-selected="false">社会保障給付費</button>
+          <button type="button" class="subtab-btn" data-subtab="pb" role="tab" aria-selected="false">財政収支</button>
           <button type="button" class="subtab-btn" data-subtab="use" role="tab" aria-selected="false">使い道</button>
           <button type="button" class="subtab-btn" data-subtab="rates" role="tab" aria-selected="false">金利</button>
         </div>
@@ -1906,8 +1917,39 @@
             <tr><td>2024年度</td><td class="num">57.9兆円<span class="cell-sub">41.8%</span></td><td class="num">44.8兆円<span class="cell-sub">32.4%</span></td><td class="num">35.6兆円<span class="cell-sub">25.8%</span></td><td class="num">138.3兆円</td></tr>
           </tbody>
         </table>
-        
-        
+
+        <h3>プライマリーバランス（基礎的財政収支）の推移（2009年度〜2027年度）</h3>
+        <p class="intl-sub">プライマリーバランス（基礎的財政収支、PB）は、社会保障や公共事業などの政策的経費を、税収等でどれだけ賄えているかを示す指標です。歳入と歳出から国債費（借金の利払いと償還）を除いて比べた収支で、<b>黒字なら「その年の政策経費を新たな借金に頼らず賄えている」</b>状態、赤字なら不足分を借金で埋めている状態です。ここでは国と地方を合わせたPBの対GDP比を、内閣府「中長期の経済財政に関する試算」の系列で表示しています。リーマン・ショック後の2009年度に▲7.3%まで悪化し、コロナ禍の2020年度には▲9.1%まで落ち込みましたが、その後は改善が続き、2025年度は▲0.0%と概ね均衡し、2027年度には+0.2%と黒字化する姿が最新の試算（2026年7月）で示されています。実線が実績（2024年度まで）、破線が見込み・試算です。2011年度は、この系列で確認できる公式の数値がそろわなかったため表示していません（詳しくは下の「注意書き・出典」）。</p>
+        <div class="intl-legend">
+          <span><span class="sw" style="background:var(--accent)"></span>実績（2024年度まで）</span>
+          <span><span class="sw" style="background:var(--ink-2)"></span>見込み・試算（2025年度は見込み、2026・2027年度は試算）</span>
+        </div>
+        <div class="hist-chart-wrap" id="pbChartWrap"></div>
+        <table class="pen-table">
+          <thead>
+            <tr><th scope="col">年度</th><th scope="col">国・地方PB（対GDP比）</th><th scope="col">区分</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2009年度</td><td class="num">▲7.3%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2010年度</td><td class="num">▲6.5%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2012年度</td><td class="num">▲5.4%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2013年度</td><td class="num">▲5.3%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2014年度</td><td class="num">▲3.8%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2015年度</td><td class="num">▲2.9%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2016年度</td><td class="num">▲2.9%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2017年度</td><td class="num">▲2.2%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2018年度</td><td class="num">▲1.9%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2019年度</td><td class="num">▲2.6%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2020年度</td><td class="num">▲9.1%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2021年度</td><td class="num">▲5.8%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2022年度</td><td class="num">▲3.5%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2023年度</td><td class="num">▲2.1%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2024年度</td><td class="num">▲1.8%</td><td class="note-cell">実績</td></tr>
+            <tr><td>2025年度</td><td class="num">▲0.0%</td><td class="note-cell">見込み（概ね均衡）</td></tr>
+            <tr><td>2026年度</td><td class="num">▲0.2%</td><td class="note-cell">試算</td></tr>
+            <tr><td>2027年度</td><td class="num">+0.2%</td><td class="note-cell">試算（黒字化）</td></tr>
+          </tbody>
+        </table>
 
         <h3>歳出（使うお金・所管別）</h3>
         <p class="intl-sub">歳出は所管（担当する府省庁）ごとに予算が付きます。金額の大きい順です。バーの長さは最大の厚生労働省を100%とした相対表示です。</p>
@@ -2183,6 +2225,16 @@
           <li>金額は各年度の公表値です。内訳の合計と総額は四捨五入のため1億円程度ずれる年があります。また、この統計は集計方法の見直しで過去の値が改定されることがあります。</li>
         </ul>
 <p class="intl-src">出典：国立社会保障・人口問題研究所「社会保障費用統計」（各年度版および令和6年度版）の部門別社会保障給付費（ILO基準）。</p>
+        <h3 class="notes-h3">プライマリーバランス（基礎的財政収支）について</h3>
+<ul class="intl-points">
+          <li>PBは、財政収支（国民経済計算＝SNAにおける国・地方の純貸出／純借入）から<b>純利払費</b>（利払いから受取利子を差し引いたもの）を除いた収支です。PBが黒字でも利払費は残るため、その分だけ財政収支は赤字になりえます。2024年度は、PBが▲1.8%、純利払費が0.8%で、財政収支は▲2.5%でした。</li>
+          <li>ここで使っている中長期試算のPBは、<b>復旧・復興対策、GX対策、AI・半導体支援の経費と財源を除いたベース</b>で、単年度限りの特殊要因も除かれています。財務省「日本の財政関係資料」に載る国・地方PBの長期グラフも、2002年度以降は同じ中長期試算に基づいています。</li>
+          <li><b>黒字化目標の経緯</b>：PB黒字化の目標は2001年度に掲げられ、達成時期は2011年度→2020年度（2010年の「財政運営戦略」）→2025年度（2018年の「新経済・財政再生計画」）と先送りされてきました。2025年度は▲0.0%と概ね均衡する見込みまで来ましたが、黒字化には届きませんでした。2026年1月の経済財政諮問会議では、単年度ごとのPB黒字化の達成状況を見ていく方針を、数年単位でバランスを確認する方向に見直すことが示されています。</li>
+          <li>2026年度・2027年度は<b>試算値</b>です。成長率・金利・歳出の伸びなどの前提によって変わります。2027年度の+0.2%は、2026年7月の試算ではケースによらず示された値ですが、その先はケースで分かれ、黒字幅が緩やかに拡大していく姿と、2030年代後半に再び赤字へ転じる姿があります。</li>
+          <li>国と地方の内訳では、赤字は主に<b>国</b>にあります。2024年度は国が▲2.3%、地方が+0.6%でした（中長期試算（2026年7月）の財政の詳細計数表）。このため、地方を合わせた国・地方PBが均衡に近づいても、国単体ではなお赤字が残ります。</li>
+          <li><b>2011年度は表示していません</b>。東日本大震災への対応で補正予算が重なった年で、この系列（中長期試算ベース）で確認できる公表値がそろわなかったためです。2009年度・2010年度は当時の内閣府の公表値（2009年度▲7.3%、2010年度▲6.5%）で、その後の国民経済計算の改定により小幅に変わりうる値です。</li>
+        </ul>
+<p class="intl-src">出典：内閣府「中長期の経済財政に関する試算」（2026年7月30日経済財政諮問会議提出）の主要計数表・財政の詳細計数表、および同試算（2026年1月・2025年1月）の公表値、内閣府「国民経済計算」。2012年度以降は各年の中長期試算における実績値で、試算の改訂にあわせて過去の値が小幅に変わることがあります。</p>
         <h3 class="notes-h3">使い道（目的別・省庁別）について</h3>
 <ul class="intl-points">
           <li>「目的別（主要経費別）」は、所管別とは<b>別の分類</b>です。同じ一般会計の歳出を「何のために使うか」で切り直したもので、省庁をまたぐ経費もまとめています。たとえば文教及び科学振興費には文部科学省以外の省庁の科学技術経費が含まれ、社会保障関係費にはこども家庭庁などの子育て関係経費も含まれます。そのため、所管別の金額とは一致しない項目があります。</li>
@@ -3212,6 +3264,7 @@
           <li><span class="src-name">財務省「昭和54年度以降の税収の推移」（税収に関する資料）</span><span class="src-use">一般会計税収と所得税・法人税・消費税の決算額の推移。「税収の推移」セクション（1990年度〜2025年度・決算ベース）に使用。</span></li>
           <li><span class="src-name">財務省「国民負担率（対国民所得比）の推移」（令和8年度版）</span><span class="src-use">国民負担率の推移（1970年度〜2026年度）。国際比較タブの各国の国民負担率も同じ統計に基づく。</span></li>
           <li><span class="src-name">国立社会保障・人口問題研究所「社会保障費用統計」（各年度版および令和6年度版）</span><span class="src-use">部門別社会保障給付費（ILO基準）。年金・医療・福祉その他の推移（1990年度〜2024年度）に使用。</span></li>
+          <li><span class="src-name">内閣府「中長期の経済財政に関する試算」（2026年7月30日経済財政諮問会議提出）・同試算（2026年1月・2025年1月）の公表値、内閣府「国民経済計算」</span><span class="src-use">国・地方のプライマリーバランス（基礎的財政収支）対GDP比の推移（2009年度〜2027年度）。2024年度まで実績、2025年度は見込み、2026・2027年度は試算。「財政収支」サブタブに使用。復旧・復興対策・GX対策・AI・半導体支援の経費と財源を除いたベースで、2011年度は表示していない。</span></li>
           <li><span class="src-name">財務省「令和8年度予算について」（特集）・「我が国財政の現状」</span><span class="src-use">一般会計歳出の主要経費別内訳（社会保障関係費・国債費・地方交付税交付金等・防衛関係費・公共事業関係費・文教及び科学振興費・その他）。「使い道」サブタブの目的別表示（令和8年度）に使用。主要経費別は所管別とは別の分類。</span></li>
           <li><span class="src-name">厚生労働省「令和8年度厚生労働省予算の概要」、財務省「令和8年度防衛関係予算のポイント」・「令和8年度文教・科学技術予算のポイント」、財務省広報誌「ファイナンス」令和8年度予算特集、こども家庭庁「令和8年度予算の概要」</span><span class="src-use">省庁ごとの主な使い道（厚生労働省・防衛省・文部科学省・国土交通省・こども家庭庁など）。各省の当初予算概要などから主な項目のみを抜粋し、全額の内訳ではない。</span></li>
           <li><span class="src-name">日本銀行 — 金融市場調節方針の公表文・「金融市場調節方針の変遷」・「1990年代後半以降の非伝統的金融政策」</span><span class="src-use">政策金利（無担保コールレート・オーバーナイト物の誘導目標）の主な変更（1999年2月のゼロ金利政策から2026年9月18日の1.25%程度まで）と、補完当座預金制度の適用利率1.25%・基準貸付利率1.5%（いずれも2026年9月24日適用開始）。「金利」サブタブに使用。政策金利は誘導目標で、市場の実勢金利そのものではない。</span></li>
@@ -5195,6 +5248,104 @@
           wrap.innerHTML = s;
         }
 
+        // ===== プライマリーバランス（基礎的財政収支）の推移（2009年度〜2027年度・静的表示） =====
+        // 国・地方のPB対GDP比（SNAベース、復旧・復興対策・GX対策・AI・半導体支援の経費及び
+        // 財源を除いたベース）。[年度, 対GDP比(%), 区分, 表示文字列（任意）]
+        // 区分：0=実績、1=見込み、2=試算。
+        // 出典：内閣府「中長期の経済財政に関する試算」（2026年7月30日）の主要計数表
+        // （2024年度▲1.8・2025年度▲0.0・2026年度▲0.2・2027年度+0.2）と本文
+        // （2018年度▲1.9・2020年度▲9.1）、同試算（2026年1月）本文（2021年度▲5.8・
+        // 2022年度▲3.5・2023年度▲2.1）、同試算（2025年1月。財務省の政策評価書が引用）
+        // （2015年度▲2.9・2016年度▲2.9・2017年度▲2.2・2019年度▲2.6）、
+        // 各年の中長期試算の実績値の集計（2012年度▲5.4・2013年度▲5.3・2014年度▲3.8）、
+        // 当時の内閣府公表値（2009年度▲7.3・2010年度▲6.5）。
+        // 2011年度はこの系列で確認できる公表値がそろわなかったため入れていない。
+        var PB_DATA = [
+          [2009, -7.3, 0], [2010, -6.5, 0],
+          [2012, -5.4, 0], [2013, -5.3, 0], [2014, -3.8, 0], [2015, -2.9, 0],
+          [2016, -2.9, 0], [2017, -2.2, 0], [2018, -1.9, 0], [2019, -2.6, 0],
+          [2020, -9.1, 0], [2021, -5.8, 0], [2022, -3.5, 0], [2023, -2.1, 0],
+          [2024, -1.8, 0], [2025, 0, 1, '▲0.0%'], [2026, -0.2, 2], [2027, 0.2, 2]
+        ];
+        function renderPb() {
+          var wrap = document.getElementById('pbChartWrap');
+          if (!wrap) return;
+          var W = 720, H = 320, L = 56, R = 20, T = 42, B = 38;
+          var PW = W - L - R, PH = H - T - B;
+          var VMIN = -10, VMAX = 2;
+          function X(year) { return L + (year - 2009) / (2027 - 2009) * PW; }
+          function Y(v) { return T + (VMAX - v) / (VMAX - VMIN) * PH; }
+          function fmt(d) {
+            if (d[3]) return d[3];
+            if (d[1] > 0) return '+' + d[1].toFixed(1) + '%';
+            if (d[1] < 0) return '▲' + Math.abs(d[1]).toFixed(1) + '%';
+            return '0.0%';
+          }
+          function kindName(k) { return k === 0 ? '実績' : (k === 1 ? '見込み' : '試算'); }
+          function pt(d) { return X(d[0]).toFixed(1) + ',' + Y(d[1]).toFixed(1); }
+          var ariaTxt = '国と地方を合わせたプライマリーバランス（基礎的財政収支）の対GDP比の推移グラフ。リーマン・ショック後の2009年度に▲7.3%、コロナ禍の2020年度に▲9.1%まで悪化したあと改善が続き、2024年度は▲1.8%（実績）、2025年度は▲0.0%で概ね均衡（見込み）、2027年度は+0.2%と黒字化する試算です。2011年度は表示していません';
+          var s = '<svg class="hist-svg pb-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + ariaTxt + '">';
+          s += '<title>プライマリーバランス（基礎的財政収支）の推移（2009年度〜2027年度）</title>';
+          s += '<text class="axis-label" x="' + L + '" y="16">（対GDP比・%）</text>';
+          // 赤字ゾーン（0%より下）を薄く示す
+          s += '<rect class="zone-deficit" x="' + L + '" y="' + Y(0).toFixed(1) + '" width="' + PW + '" height="' + (Y(VMIN) - Y(0)).toFixed(1) + '"/>';
+          var grids = [2, 0, -2, -4, -6, -8, -10];
+          for (var g = 0; g < grids.length; g++) {
+            var gv = grids[g], gy = Y(gv);
+            s += '<line class="' + (gv === 0 ? 'zero-line' : 'grid') + '" x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '"/>';
+            s += '<text class="axis-label" x="' + (L - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end">' + (gv > 0 ? '+' + gv : gv) + '</text>';
+          }
+          s += '<text class="zero-label" x="' + (L + 6) + '" y="' + (Y(0) - 6).toFixed(1) + '">0%＝収支均衡（線より下が赤字）</text>';
+          // 実績の線：年度が連続する区間ごとに分ける（2011年度が未掲載のため2区間になる）
+          var runs = [], run = [];
+          for (var i = 0; i < PB_DATA.length; i++) {
+            var d0 = PB_DATA[i];
+            if (d0[2] !== 0) continue;
+            if (run.length && d0[0] !== run[run.length - 1][0] + 1) { runs.push(run); run = []; }
+            run.push(d0);
+          }
+          if (run.length) runs.push(run);
+          for (var r = 0; r < runs.length; r++) {
+            if (runs[r].length < 2) continue;
+            s += '<polyline class="line-actual" points="' + runs[r].map(pt).join(' ') + '"/>';
+          }
+          // 見込み・試算の線：最後の実績（2024年度）から破線でつなぐ
+          var lastActual = null, proj = [];
+          for (var j = 0; j < PB_DATA.length; j++) {
+            if (PB_DATA[j][2] === 0) lastActual = PB_DATA[j];
+            else proj.push(PB_DATA[j]);
+          }
+          if (lastActual && proj.length) {
+            s += '<polyline class="line-proj" points="' + [lastActual].concat(proj).map(pt).join(' ') + '"/>';
+          }
+          // 全ポイントのツールチップ
+          for (var pi = 0; pi < PB_DATA.length; pi++) {
+            var pd = PB_DATA[pi];
+            s += '<circle cx="' + X(pd[0]).toFixed(1) + '" cy="' + Y(pd[1]).toFixed(1) + '" r="6" fill="transparent"><title>' + pd[0] + '年度 国・地方プライマリーバランス ' + fmt(pd) + '（' + kindName(pd[2]) + '）</title></circle>';
+          }
+          var xYears = [2009, 2012, 2015, 2018, 2021, 2024, 2027];
+          for (var xi = 0; xi < xYears.length; xi++) {
+            s += '<text class="year-label" x="' + X(xYears[xi]).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle">' + xYears[xi] + '</text>';
+          }
+          function anno(year, cls, mainDy, subDy, anchor, subText) {
+            var ad = null;
+            for (var k = 0; k < PB_DATA.length; k++) if (PB_DATA[k][0] === year) ad = PB_DATA[k];
+            if (!ad) return '';
+            var ax = X(ad[0]), ay = Y(ad[1]), out = '';
+            out += '<circle class="' + cls + '" cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="5"/>';
+            out += '<text class="anno" x="' + ax.toFixed(1) + '" y="' + (ay + mainDy).toFixed(1) + '" text-anchor="' + anchor + '">' + ad[0] + '年度 ' + fmt(ad) + '</text>';
+            if (subText) out += '<text class="anno-sub" x="' + ax.toFixed(1) + '" y="' + (ay + subDy).toFixed(1) + '" text-anchor="' + anchor + '">' + subText + '</text>';
+            return out;
+          }
+          s += anno(2009, 'anno-dot', -32, -18, 'start', 'リーマン・ショック後');
+          s += anno(2020, 'anno-dot', -26, -12, 'middle', 'コロナ禍で急悪化');
+          s += anno(2025, 'anno-dot-proj', -34, -20, 'end', '概ね均衡（見込み）');
+          s += anno(2027, 'anno-dot-proj', 24, 38, 'end', '黒字化の見込み（試算）');
+          s += '</svg>';
+          // このコンテナはプライマリーバランスグラフ専用で、中の要素は作り直しても他に影響しない
+          wrap.innerHTML = s;
+        }
+
         // ===== 社会保障給付費の推移（1990年度〜2024年度・静的表示） =====
         // 国立社会保障・人口問題研究所「社会保障費用統計」（各年度版・令和6年度版）の
         // 部門別社会保障給付費（ILO基準）。[年度, 年金, 医療, 福祉その他, 公表総額]（単位：億円）。
@@ -7035,6 +7186,7 @@
 
         renderBudget();
         renderBurden();
+        renderPb();
         renderBenefit();
         renderTaxRev();
         renderPop();
@@ -7177,6 +7329,7 @@
             { text: '税収の推移（1990年度〜2025年度・決算）', group: 'taxhist' },
             { text: '国民負担率の推移（1970年度〜2026年度）', group: 'burden' },
             { text: '社会保障給付費の推移（1990年度〜2024年度）', group: 'benefit' },
+            { text: 'プライマリーバランス（基礎的財政収支）の推移（2009年度〜2027年度）', group: 'pb' },
             { text: '歳出（使うお金・所管別）', group: 'main' },
             { text: '目的別に見る（主要経費別）', group: 'use' },
             { text: '省庁ごとの主な使い道（令和8年度）', group: 'use' },
@@ -7569,6 +7722,7 @@
           { t: '税収の内訳（税目別）', tab: 'budget', sub: 'tax', head: '税収の内訳（税目別）', kw: 'ぜいしゅう 税収 ないわけ 内訳 ぜいもく 税目 消費税 所得税 法人税 しょうひぜい しょとくぜい ほうじんぜい' },
           { t: '税収の推移（1990年度〜2025年度）', tab: 'budget', sub: 'taxhist', head: '税収の推移（1990年度〜2025年度・決算）', kw: 'ぜいしゅう 税収 すいい 推移 決算 けっさん 長期 ちょうき グラフ' },
           { t: '国民負担率の推移', tab: 'budget', sub: 'burden', head: '国民負担率の推移（1970年度〜2026年度）', kw: 'こくみんふたんりつ 国民負担率 すいい 推移 対国民所得比' },
+          { t: 'プライマリーバランス（基礎的財政収支）の推移', tab: 'budget', sub: 'pb', head: 'プライマリーバランス（基礎的財政収支）の推移（2009年度〜2027年度）', kw: 'ぷらいまりーばらんす プライマリーバランス きそてきざいせいしゅうし 基礎的財政収支 ざいせいしゅうし 財政収支 PB 黒字化 くろじか 赤字 あかじ 対GDP比 財政健全化 ざいせいけんぜんか 国債費 こくさいひ 借金 しゃっきん' },
           { t: '社会保障給付費の推移', tab: 'budget', sub: 'benefit', head: '社会保障給付費の推移（1990年度〜2024年度）', kw: 'しゃかいほしょうきゅうふひ 社会保障給付費 年金 医療 いりょう 福祉 ふくし 給付費 きゅうふひ' },
           { t: '予算の使い道（目的別・省庁ごと）', tab: 'budget', sub: 'use', head: '目的別に見る（主要経費別）', kw: 'つかいみち 使い道 もくてきべつ 目的別 主要経費 しゅようけいひ 防衛費 ぼうえいひ 社会保障費 しゃかいほしょうひ 国債費 こくさいひ' },
           { t: '金利（現在の主な金利の一覧）', tab: 'budget', sub: 'rates', head: '現在の主な金利（一覧）', kw: 'きんり 金利 せいさくきんり 政策金利 ちょうききんり 長期金利 こくさい 国債 にちぎん 日銀 日本銀行 にほんぎんこう 一覧 いちらん' },
