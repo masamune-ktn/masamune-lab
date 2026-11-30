@@ -7,7 +7,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TNBK5VXC1H"></script>
     <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-TNBK5VXC1H');</script>
     <link rel="icon" href="data:," />
-    <title>でーたけんきゅうじょ｜年収・手取り計算と税金・年金・国の予算・人口・労働・政治・エネルギー・給付金のデータ集</title>
+    <title>でーたけんきゅうじょ｜年収・手取り計算と税金・年金・国の予算・人口・労働・政治・エネルギー・給付金・比較のデータ集</title>
     <meta name="description" content="年収を入れるだけで、所得税・住民税・社会保険料と手取りの目安が分かる計算機と、年金・国の予算・人口・労働・政治・エネルギーなどの公式統計データを集めたサイトです。年代別の平均年収との比較や、政党別議席数・投票率・エネルギー自給率の推移も出典つきで掲載しています。" />
     <meta property="og:title" content="でーたけんきゅうじょ｜年収・手取り計算と税金・年金・国の予算・人口・労働・政治・エネルギーのデータ集" />
     <meta property="og:description" content="年収を入れるだけで、所得税・住民税・社会保険料と手取りの目安が分かる計算機と、年金・国の予算・人口・労働・政治・エネルギーなどの公式統計データを集めたサイトです。年代別の平均年収との比較や、政党別議席数・投票率・エネルギー自給率の推移も出典つきで掲載しています。" />
@@ -622,6 +622,60 @@
       .nikkei-svg .anno { fill: var(--ink); font-size: 13px; font-weight: 700; font-family: "IBM Plex Mono", monospace; }
       .nikkei-svg .anno-sub { fill: var(--ink-2); font-size: 11px; font-family: "Zen Kaku Gothic New", sans-serif; }
       .nikkei-svg .axis-label-r { fill: var(--ink-2); font-size: 12px; font-family: "IBM Plex Mono", monospace; }
+      /* ===== 比較タブ ===== */
+      .cmp-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px 14px; margin: 14px 0 6px; }
+      @media (max-width: 760px) { .cmp-controls { grid-template-columns: 1fr; } }
+      .cmp-field label { font-weight: 700; font-size: .92rem; display: block; margin-bottom: 6px; }
+      .cmp-field select {
+        width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--surface-2); color: var(--ink); font: inherit; font-weight: 700; font-size: .92rem;
+        padding: 6px 10px; cursor: pointer;
+      }
+      .cmp-field select:hover, .cmp-field select:focus { border-color: var(--accent); }
+      .cmp-field .cmp-dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+      .cmp-row2 { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: end; margin: 12px 0 4px; }
+      .cmp-mode-toggle { display: flex; gap: 8px; max-width: 420px; flex: 1 1 260px; }
+      .cmp-mode-toggle button {
+        flex: 1 1 0; min-height: 44px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--surface-2); color: var(--ink); font: inherit; font-weight: 700; font-size: .9rem;
+        cursor: pointer; padding: 6px 4px; line-height: 1.35;
+        touch-action: manipulation; -webkit-tap-highlight-color: rgba(14, 107, 79, .18);
+        user-select: none; -webkit-user-select: none;
+      }
+      .cmp-mode-toggle button:hover { border-color: var(--accent); }
+      .cmp-mode-toggle button.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .cmp-base-field label { font-weight: 700; font-size: .92rem; display: block; margin-bottom: 6px; }
+      .cmp-base-field select {
+        min-width: 170px; min-height: 48px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--surface-2); color: var(--ink); font: inherit; font-weight: 700; font-size: .95rem;
+        padding: 6px 10px; cursor: pointer;
+      }
+      .cmp-base-field select:hover, .cmp-base-field select:focus { border-color: var(--accent); }
+      .cmp-msg { color: var(--ink-2); font-size: .85rem; margin: 8px 0 0; }
+      .cmp-msg:empty { display: none; }
+      .cmp-legend { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 2px; }
+      .cmp-legend .cmp-leg-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: .88rem; }
+      .cmp-legend .cmp-chip { flex: none; width: 22px; height: 5px; border-radius: 3px; align-self: center; }
+      .cmp-legend .cmp-leg-name { font-weight: 900; }
+      .cmp-legend .cmp-leg-detail { color: var(--ink-2); font-size: .82rem; }
+      .cmp-svg .cmp-line { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .cmp-svg .cmp-l0 { stroke: var(--c-take); }
+      .cmp-svg .cmp-l1 { stroke: var(--c-income); }
+      .cmp-svg .cmp-l2 { stroke: var(--c-shaho); }
+      .cmp-svg .cmp-dot0 { fill: var(--surface); stroke: var(--c-take); stroke-width: 2.5; }
+      .cmp-svg .cmp-dot1 { fill: var(--surface); stroke: var(--c-income); stroke-width: 2.5; }
+      .cmp-svg .cmp-dot2 { fill: var(--surface); stroke: var(--c-shaho); stroke-width: 2.5; }
+      .cmp-svg .cmp-end { font-size: 13px; font-weight: 700; font-family: "IBM Plex Mono", monospace; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+      .cmp-svg .cmp-end0 { fill: var(--c-take); }
+      .cmp-svg .cmp-end1 { fill: var(--c-income); }
+      .cmp-svg .cmp-end2 { fill: var(--c-shaho); }
+      .cmp-svg .cmp-base-line { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .65; }
+      .cmp-svg .axis-label-r0 { fill: var(--c-take); font-size: 12px; font-family: "IBM Plex Mono", monospace; }
+      .cmp-svg .axis-label-r1 { fill: var(--c-income); font-size: 12px; font-family: "IBM Plex Mono", monospace; }
+      .cmp-svg .axis-label-r2 { fill: var(--c-shaho); font-size: 12px; font-family: "IBM Plex Mono", monospace; }
+      .cmp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .cmp-table-wrap .pen-table { min-width: 520px; }
+      .cmp-table-wrap .pen-table td.na { color: var(--ink-2); }
       .seats-svg .bar-total { fill: var(--ink); font-size: 12px; font-weight: 700; font-family: "IBM Plex Mono", monospace; }
       .seats-svg .seg-label { fill: #ffffff; font-size: 11px; font-weight: 700; font-family: "IBM Plex Mono", monospace; }
       .seats-svg .seg-label-dark { fill: #43390a; font-size: 11px; font-weight: 700; font-family: "IBM Plex Mono", monospace; }
@@ -879,6 +933,7 @@
               <button type="button" class="side-sub-btn" data-side-subtab="medical" aria-selected="false">病気・ケガ・介護</button>
               <button type="button" class="side-sub-btn" data-side-subtab="caution" aria-selected="false">注意点</button>
             </div>
+            <button type="button" class="side-btn" data-target-tab="compare" data-cat="cat-data" role="tab" aria-selected="false">比較</button>
           </div>
           <div class="side-group">
             <div class="side-cat">出典</div>
@@ -891,8 +946,8 @@
       </aside>
     <main>
       <h1>でーたけんきゅうじょ</h1>
-      <p class="subtitle">年収と税金の計算／年金／国の予算／人口／労働／政治／エネルギー／給付金のデータ集と出典一覧</p>
-      <p class="lead" id="leadText">年収（額面）を入れるだけで、所得税・住民税・社会保険料と手取りの目安がわかります。ふるさと納税で自己負担2,000円で済む寄付上限の目安も、同じ入力から試算できます。買い物で払う消費税の概算や、会社が負担する社会保険料と総人件費もあわせて試算できます。会社員では、年収が給与所得者の中で上位何%かもわかります。「ランキング」タブには自治体別比較もあり、協会けんぽの健康保険料率の47都道府県ランキング（入力中の年収での社会保険料・手取りの比較）と、国民健康保険料の主要都市比較（単身・40歳未満・前年所得200万円のモデルケース、53件）を載せています。年代別（年齢階層別）の平均年収と、自分の年収を比べる表示もあります。世界全体の所得分布での位置や、アメリカ・ドイツ・韓国など主要国の賃金分布の中で上位何%に入るかも比べられます。年収階級別の人数（分布）は2008年・2013年・2019年・2024年の各年の統計に切り替えて比べられます。また、同じ年収のまま2008年（平成20年）〜2026年（令和8年）の各年の制度で計算し直した「年別の手取り」もグラフで見られます。「年収の壁」タブでは、所得税がかかり始める178万円（令和8年分。令和6年分までは103万円、令和7年分は160万円）、扶養の基準130万円、社会保険の加入条件など、主な年収の壁を金額順に整理しています。財務省・OECDの統計による主要国との「国際比較」（国民負担率と税ウェッジ）も載せています。働き方で「自営業・個人事業主」を選ぶと、売上・経費から事業所得・国民年金・国民健康保険・個人事業税と手残りを試算できます。「年金」タブでは、今の年収のまま働き続けた場合に65歳から受け取る老齢年金の目安も試算できます。年金保険料の推移（厚生年金保険料率と国民年金保険料の月額、2004年〜2026年）と、受け取る側の老齢基礎年金・満額（年額）の推移もグラフで確認できます。「国の予算」タブでは、一般会計予算の歳入の内訳と省庁別の歳出を一覧でき、年度を切り替えて2010年度・2015年度・2020年度・2025年度・2026年度の当初予算（総額は92.3兆円〜122.3兆円）を比べられます。歳出については、目的別（主要経費別）の内訳と、主な省庁ごとの使い道（令和8年度）も「使い道」サブタブに載せています。歳入のうち税収については、消費税・所得税・法人税など税目別の内訳も年度ごとに表示されます。税収の決算額の長期推移（1990年度〜2025年度、所得税・法人税・消費税・その他の積み上げ）もグラフで載せています。同じタブには、税金と社会保険料を合わせた国民負担率（対国民所得比）の1970年度〜2026年度の推移グラフも載せています。さらに、社会保障給付費（年金・医療・福祉その他の3区分）の1990年度〜2024年度の推移も積み上げグラフで載せています。金利については、日本銀行の政策金利の主な変更の推移（1999年〜2026年）と、長期金利（10年物国債利回り）の年末値の推移、現在の主な金利の一覧を「金利」サブタブに載せています。同じサブタブには、日経平均株価（年末終値、1990年〜2025年）の推移に、長期金利・政策金利・税収総額をボタンで切り替えて重ねる2軸の比較グラフも載せています。「人口」タブでは、総人口の推移と将来推計（1970年〜2070年）、年齢3区分（年少・生産年齢・老年）の構成と高齢化率の変化、生産年齢人口何人で高齢者1人を支える構造かも載せています。「労働」タブでは、厚生労働省「毎月勤労統計調査」による産業別の残業時間（所定外労働時間・1人平均月間）の2010年〜2025年の推移を、産業を切り替える折れ線グラフと、年度を切り替えて見られる産業別ランキング（2010年〜2025年）で載せています。あわせて、財務省「法人企業統計調査」による産業別の売上高ランキング（2015年度・2020年度・2024年度）と、国税庁「民間給与実態統計調査」による産業別の平均年収ランキング（2019年分・2024年分）も、年度を切り替えて見られます。さらに、厚生労働省「就労条件総合調査」（令和7年調査）による産業別の年間休日数ランキング（労働者1人平均、全産業平均116.6日）も載せています。あわせて、実質賃金指数と消費者物価指数（CPI）の推移（2000年〜2025年、どちらも2020年平均＝100）も重ねて見られます。正規・非正規の雇用者数と非正規の割合の推移（2002年〜2025年、2025年は36.5%）も載せています。「政治」タブでは、衆議院議員総選挙ごとの政党別獲得議席数（1990年〜2024年の12回）の推移を、政党別に色分けした積み上げグラフと、選挙ごとの年表形式の数値表で載せています。あわせて、税金から政党に配られる政党交付金の政党別交付額（2015年・2020年・2025年）も、年を切り替える横棒グラフで載せています。さらに、衆議院総選挙と参議院通常選挙の投票率の推移（戦後〜最新、衆院選は1946年〜2026年・参院選は1947年〜2025年）を2系列の折れ線グラフと選挙ごとの数値表で載せ、2024年衆議院総選挙については総務省の抽出調査による年代別投票率（10歳刻み）も棒グラフで載せています。「エネルギー」タブでは、日本の発電電力量と電源構成（火力・原子力・水力・再生可能エネルギー）の推移を、資源エネルギー庁「総合エネルギー統計」に基づき、東日本大震災の前（2010年度）から2024年度まで、電源別の積み上げグラフと表で載せています。発電した電気が産業・業務・家庭・運輸のどの部門で使われたか（電力の最終消費）も、同じ年度について部門別の積み上げグラフと表で載せています。発電量と最終消費の差（ロス・所内消費など）も、年度ごとの電力量と発電量に対する割合で載せています。あわせて、一次エネルギー自給率の推移（1990年度〜2024年度、IEAベース。震災前の約20%から2014年度に過去最低の6.3%まで落ち、2024年度は16.3%）も、折れ線グラフと表で載せています。「出典」タブでは、サイト全体で使っている統計・公表資料をタブごとにまとめ、発行機関・資料名と使っているデータの一覧が見られます。「給付金」タブでは、会社を辞めたときに使える公的支援（失業手当の目安計算、再就職手当、健康保険の3つの選択肢、国民年金の特例免除、傷病手当金、教育訓練給付と職業訓練）に加えて、子育て・出産（出産育児一時金50万円、児童手当、育児休業給付金、高校・大学の修学支援）、住まい（住宅ローン減税、省エネリフォーム補助、移住支援金、結婚新生活支援）、病気・ケガ・介護（高額療養費、医療費控除、介護休業給付金、被災者生活再建支援金）など、条件を満たすと個人が受けられる国の給付・補助をまとめています。自治体独自の上乗せがある制度は、その旨を明記しています。</p>
+      <p class="subtitle">年収と税金の計算／年金／国の予算／人口／労働／政治／エネルギー／給付金／比較のデータ集と出典一覧</p>
+      <p class="lead" id="leadText">年収（額面）を入れるだけで、所得税・住民税・社会保険料と手取りの目安がわかります。ふるさと納税で自己負担2,000円で済む寄付上限の目安も、同じ入力から試算できます。買い物で払う消費税の概算や、会社が負担する社会保険料と総人件費もあわせて試算できます。会社員では、年収が給与所得者の中で上位何%かもわかります。「ランキング」タブには自治体別比較もあり、協会けんぽの健康保険料率の47都道府県ランキング（入力中の年収での社会保険料・手取りの比較）と、国民健康保険料の主要都市比較（単身・40歳未満・前年所得200万円のモデルケース、53件）を載せています。年代別（年齢階層別）の平均年収と、自分の年収を比べる表示もあります。世界全体の所得分布での位置や、アメリカ・ドイツ・韓国など主要国の賃金分布の中で上位何%に入るかも比べられます。年収階級別の人数（分布）は2008年・2013年・2019年・2024年の各年の統計に切り替えて比べられます。また、同じ年収のまま2008年（平成20年）〜2026年（令和8年）の各年の制度で計算し直した「年別の手取り」もグラフで見られます。「年収の壁」タブでは、所得税がかかり始める178万円（令和8年分。令和6年分までは103万円、令和7年分は160万円）、扶養の基準130万円、社会保険の加入条件など、主な年収の壁を金額順に整理しています。財務省・OECDの統計による主要国との「国際比較」（国民負担率と税ウェッジ）も載せています。働き方で「自営業・個人事業主」を選ぶと、売上・経費から事業所得・国民年金・国民健康保険・個人事業税と手残りを試算できます。「年金」タブでは、今の年収のまま働き続けた場合に65歳から受け取る老齢年金の目安も試算できます。年金保険料の推移（厚生年金保険料率と国民年金保険料の月額、2004年〜2026年）と、受け取る側の老齢基礎年金・満額（年額）の推移もグラフで確認できます。「国の予算」タブでは、一般会計予算の歳入の内訳と省庁別の歳出を一覧でき、年度を切り替えて2010年度・2015年度・2020年度・2025年度・2026年度の当初予算（総額は92.3兆円〜122.3兆円）を比べられます。歳出については、目的別（主要経費別）の内訳と、主な省庁ごとの使い道（令和8年度）も「使い道」サブタブに載せています。歳入のうち税収については、消費税・所得税・法人税など税目別の内訳も年度ごとに表示されます。税収の決算額の長期推移（1990年度〜2025年度、所得税・法人税・消費税・その他の積み上げ）もグラフで載せています。同じタブには、税金と社会保険料を合わせた国民負担率（対国民所得比）の1970年度〜2026年度の推移グラフも載せています。さらに、社会保障給付費（年金・医療・福祉その他の3区分）の1990年度〜2024年度の推移も積み上げグラフで載せています。金利については、日本銀行の政策金利の主な変更の推移（1999年〜2026年）と、長期金利（10年物国債利回り）の年末値の推移、現在の主な金利の一覧を「金利」サブタブに載せています。同じサブタブには、日経平均株価（年末終値、1990年〜2025年）の推移に、長期金利・政策金利・税収総額をボタンで切り替えて重ねる2軸の比較グラフも載せています。「人口」タブでは、総人口の推移と将来推計（1970年〜2070年）、年齢3区分（年少・生産年齢・老年）の構成と高齢化率の変化、生産年齢人口何人で高齢者1人を支える構造かも載せています。「労働」タブでは、厚生労働省「毎月勤労統計調査」による産業別の残業時間（所定外労働時間・1人平均月間）の2010年〜2025年の推移を、産業を切り替える折れ線グラフと、年度を切り替えて見られる産業別ランキング（2010年〜2025年）で載せています。あわせて、財務省「法人企業統計調査」による産業別の売上高ランキング（2015年度・2020年度・2024年度）と、国税庁「民間給与実態統計調査」による産業別の平均年収ランキング（2019年分・2024年分）も、年度を切り替えて見られます。さらに、厚生労働省「就労条件総合調査」（令和7年調査）による産業別の年間休日数ランキング（労働者1人平均、全産業平均116.6日）も載せています。あわせて、実質賃金指数と消費者物価指数（CPI）の推移（2000年〜2025年、どちらも2020年平均＝100）も重ねて見られます。正規・非正規の雇用者数と非正規の割合の推移（2002年〜2025年、2025年は36.5%）も載せています。「政治」タブでは、衆議院議員総選挙ごとの政党別獲得議席数（1990年〜2024年の12回）の推移を、政党別に色分けした積み上げグラフと、選挙ごとの年表形式の数値表で載せています。あわせて、税金から政党に配られる政党交付金の政党別交付額（2015年・2020年・2025年）も、年を切り替える横棒グラフで載せています。さらに、衆議院総選挙と参議院通常選挙の投票率の推移（戦後〜最新、衆院選は1946年〜2026年・参院選は1947年〜2025年）を2系列の折れ線グラフと選挙ごとの数値表で載せ、2024年衆議院総選挙については総務省の抽出調査による年代別投票率（10歳刻み）も棒グラフで載せています。「エネルギー」タブでは、日本の発電電力量と電源構成（火力・原子力・水力・再生可能エネルギー）の推移を、資源エネルギー庁「総合エネルギー統計」に基づき、東日本大震災の前（2010年度）から2024年度まで、電源別の積み上げグラフと表で載せています。発電した電気が産業・業務・家庭・運輸のどの部門で使われたか（電力の最終消費）も、同じ年度について部門別の積み上げグラフと表で載せています。発電量と最終消費の差（ロス・所内消費など）も、年度ごとの電力量と発電量に対する割合で載せています。あわせて、一次エネルギー自給率の推移（1990年度〜2024年度、IEAベース。震災前の約20%から2014年度に過去最低の6.3%まで落ち、2024年度は16.3%）も、折れ線グラフと表で載せています。「比較」タブでは、サイト内の主な時系列データ（税収総額・国民負担率・社会保障給付費・総人口・長期金利・政策金利・日経平均株価・実質賃金指数・消費者物価指数（CPI）・最低賃金・国民年金保険料・基礎年金満額・非正規の割合など）から最大3つを選んで、基準年を100とする指数または実数のまま、1つのグラフに重ねて比べられます。「出典」タブでは、サイト全体で使っている統計・公表資料をタブごとにまとめ、発行機関・資料名と使っているデータの一覧が見られます。「給付金」タブでは、会社を辞めたときに使える公的支援（失業手当の目安計算、再就職手当、健康保険の3つの選択肢、国民年金の特例免除、傷病手当金、教育訓練給付と職業訓練）に加えて、子育て・出産（出産育児一時金50万円、児童手当、育児休業給付金、高校・大学の修学支援）、住まい（住宅ローン減税、省エネリフォーム補助、移住支援金、結婚新生活支援）、病気・ケガ・介護（高額療養費、医療費控除、介護休業給付金、被災者生活再建支援金）など、条件を満たすと個人が受けられる国の給付・補助をまとめています。自治体独自の上乗せがある制度は、その旨を明記しています。</p>
       <div class="premise">
         <span>令和8年分</span>
         <span id="workChip">会社員・給与所得のみ</span>
@@ -991,6 +1046,7 @@
           <button type="button" class="tab-btn" id="tabBtnPolitics" data-target-tab="politics" data-cat="cat-data" role="tab" aria-selected="false">政治</button>
           <button type="button" class="tab-btn" id="tabBtnEnergy" data-target-tab="energy" data-cat="cat-data" role="tab" aria-selected="false">エネルギー</button>
           <button type="button" class="tab-btn" id="tabBtnKyufu" data-target-tab="kyufu" data-cat="cat-data" role="tab" aria-selected="false">給付金</button>
+          <button type="button" class="tab-btn" id="tabBtnCompare" data-target-tab="compare" data-cat="cat-data" role="tab" aria-selected="false">比較</button>
           <button type="button" class="tab-btn" id="tabBtnSources" data-target-tab="sources" data-cat="cat-sources" role="tab" aria-selected="false">出典</button>
         </div>
       </div>
@@ -3271,6 +3327,52 @@
 <p class="rank-note">出産育児一時金は1児につき50万円（産科医療補償制度の加算対象でない出産は48万8千円）です。児童手当は2024年10月分からの拡充後の額（所得制限なし、高校生年代まで、第3子以降は月3万円）です。育児休業給付金の給付率（180日目まで67%、181日目以降50%）と出生後休業支援給付金（13%・最大28日、2025年4月創設）は厚生労働省の公表内容に基づきます。高等学校等就学支援金は、2026年度から収入要件を撤廃し私立高校等の支給上限額を年45万7,200円（全日制）とする令和8年度予算の内容です。住宅ローン減税は令和8年度税制改正後の内容（控除率0.7%、原則13年、借入限度額は住宅性能により2,000万円〜4,500万円、適用期限は2030年12月31日入居まで）で、省エネ性能の要件は建築確認の時期で扱いが変わります。省エネリフォーム補助・CEV補助金は年度ごとの予算事業で、事業名・上限額・受付期間が毎年度変わります。移住支援金と結婚新生活支援は実施自治体のみが対象で、金額・条件は自治体が定めます。高額療養費の限度額は70歳未満の所得区分で、区分は標準報酬月額等で決まるため年収の目安は概算です。制度や金額は改正で変わるため、申請前に各制度の公式案内で最新情報を確認してください。</p>
 <p class="intl-src">出典：厚生労働省・ハローワーク「雇用保険の基本手当日額が変更になります（令和7年8月1日）」「就職促進給付（再就職手当）」「教育訓練給付制度」「ハロートレーニング・求職者支援制度」、全国健康保険協会（協会けんぽ）「任意継続」「傷病手当金」、厚生労働省「倒産・解雇などによる離職者への国民健康保険料の軽減」、日本年金機構「国民年金保険料の免除・納付猶予（退職・失業による特例免除）」「被扶養者の認定基準」、厚生労働省「育児休業給付・出生後休業支援給付金」「介護休業給付金」「高額療養費制度」、こども家庭庁「児童手当」「妊婦のための支援給付」「結婚新生活支援事業」、全国健康保険協会「出産育児一時金・出産手当金」、文部科学省「高等学校等就学支援金」「高等教育の修学支援新制度」、国土交通省「住宅ローン減税」「住宅省エネ支援事業」、内閣府「地方創生移住支援事業」「被災者生活再建支援制度」、経済産業省「クリーンエネルギー自動車導入促進補助金」、国税庁「医療費控除」。</p>
       </section>
+<section class="card intl" id="compareSection" data-tab="compare">
+        <h2>データ比較（グラフで重ねる）</h2>
+        <p class="intl-intro">このサイトに載っている年次データの中から、最大3つの系列を選んで1つのグラフに重ねます。データは各タブで使っているものと同じで、新しい数値は足していません。単位が違う系列同士は、基準年の値を100とする「指数」で重ねると伸び方の違いが比べられます。元の値で見たいときは「実数」に切り替えてください（単位が違う場合は、系列ごとに目盛りを自動調整します）。表示期間は、選んだ系列すべてに共通する範囲に合わせます。値のない年は線をつながず、飛ばして表示します。</p>
+        <div class="cmp-controls">
+          <div class="cmp-field">
+            <label for="cmpSel1"><span class="cmp-dot" style="background:var(--c-take)"></span>系列1</label>
+            <select id="cmpSel1" aria-label="比較する系列1"></select>
+          </div>
+          <div class="cmp-field">
+            <label for="cmpSel2"><span class="cmp-dot" style="background:var(--c-income)"></span>系列2</label>
+            <select id="cmpSel2" aria-label="比較する系列2"></select>
+          </div>
+          <div class="cmp-field">
+            <label for="cmpSel3"><span class="cmp-dot" style="background:var(--c-shaho)"></span>系列3</label>
+            <select id="cmpSel3" aria-label="比較する系列3"></select>
+          </div>
+        </div>
+        <div class="cmp-row2">
+          <div class="cmp-mode-toggle" id="cmpModeToggle" role="radiogroup" aria-label="表示モード（指数か実数か）">
+            <button type="button" data-cmp-mode="index" class="active" role="radio" aria-checked="true">指数（基準年＝100）</button>
+            <button type="button" data-cmp-mode="raw" role="radio" aria-checked="false">実数</button>
+          </div>
+          <div class="cmp-base-field" id="cmpBaseField">
+            <label for="cmpBaseYear">基準年</label>
+            <select id="cmpBaseYear" aria-label="指数の基準年"></select>
+          </div>
+        </div>
+        <p class="cmp-msg" id="cmpMsg"></p>
+        <div class="cmp-legend" id="cmpLegend"></div>
+        <div class="hist-chart-wrap" id="cmpChartWrap"></div>
+        <h3 class="rank-h3">実数値の表</h3>
+        <p class="rank-h3-sub">グラフと同じ期間について、選んだ系列の元の値（実数）を年ごとに並べた表です。指数表示のときも、表は実数のままです。「–」はその年にその系列の値がないことを示します。</p>
+        <div class="cmp-table-wrap" id="cmpTableWrap"></div>
+      </section>
+
+      <section class="card tab-notes" data-tab="compare">
+        <h2>注意書き・出典</h2>
+        <h3 class="notes-h3">指数と実数の読み方</h3>
+<p class="rank-note">指数モードは、各系列の基準年の値を100として換算したもので、水準（値そのものの大きさ）ではなく、基準年からの変化の大きさ・方向を比べるための表示です。たとえば指数が150なら「基準年より5割増えた」という意味で、別の系列の指数150と水準が同じという意味ではありません。実数モードで単位が異なる系列を同時に選んだ場合は、1つの目盛りに収めると小さな系列が読めなくなるため、系列ごとに目盛りを自動調整しています。この場合も、線の高さ同士をそのまま比べることはできません。正確な値は下の「実数値の表」で確認してください。単位が同じ系列同士（例：実質賃金指数と消費者物価指数、どちらも2020年平均＝100）の場合は、実数モードでも共通の目盛りで表示します。</p>
+        <h3 class="notes-h3">指数化できない系列</h3>
+<p class="rank-note">プライマリーバランス（対GDP比）は0%やマイナスの年を含むため、基準年＝100の指数には換算できません。指数モードではグラフから除き、実数モードでのみ表示します。同じ理由で、選んだ基準年の値が0またはマイナスの系列（例：基準年によっては長期金利・政策金利）も、その基準年では指数化せずグラフから除きます。基準年を変えると表示されることがあります。</p>
+        <h3 class="notes-h3">期間と欠けた年</h3>
+<p class="rank-note">表示期間は、選んだ系列すべてに共通する範囲（最も遅い開始年〜最も早い終了年）です。総人口には将来推計（2025年以降）を含みますが、他の系列と組み合わせた場合はその系列の終了年までに切り取られます。年次データのない年（例：プライマリーバランスの2011年度）は線をつながず、その前後で線を分けています。5年ごとなど間隔を空けて公表・収録されている系列（総人口・社会保障給付費・長期金利・エネルギー自給率）は、収録されている年同士を線でつないでいます。離職率（産業計）は収録が2019年・2024年・2025年の3年分のみのため、その3点だけが表示されます。</p>
+        <h3 class="notes-h3">各系列の出典</h3>
+<p class="rank-note">各系列のデータと出典は、元のタブとまったく同じです。税収総額＝財務省「昭和54年度以降の税収の推移」（決算額、「国の予算」タブの税収の推移）／国民負担率＝財務省「国民負担率（対国民所得比）の推移」（同タブの国民負担率）／社会保障給付費＝国立社会保障・人口問題研究所「社会保障費用統計」（同タブの社会保障給付費）／プライマリーバランス＝内閣府「中長期の経済財政に関する試算」ほか（同タブの財政収支。2025年度は見込み、2026・2027年度は試算）／長期金利＝財務省「国債金利情報」の10年物国債利回り・年末値、政策金利＝日本銀行の金融市場調節方針（いずれも同タブの金利。政策金利は各年末時点で有効だった誘導目標）／日経平均株価＝日本経済新聞社（日経）の年末終値（同タブの金利）／総人口＝総務省統計局「国勢調査」「人口推計」と国立社会保障・人口問題研究所「日本の将来推計人口（令和5年推計）」（「人口」タブ）／国民年金保険料・老齢基礎年金満額・厚生年金保険料率＝日本年金機構などの公表値（「年金」タブの保険料と受給額の推移）／実質賃金指数＝厚生労働省「毎月勤労統計調査」、消費者物価指数（CPI）＝総務省統計局「消費者物価指数」（いずれも「労働」タブの実質賃金。どちらも2020年平均＝100）／最低賃金＝厚生労働省「地域別最低賃金額の推移（全国加重平均）」（「労働」タブの最低賃金）／非正規の割合＝総務省統計局「労働力調査」（「労働」タブの雇用形態）／離職率＝厚生労働省「雇用動向調査」の産業計（「労働」タブの離職率）／残業時間＝厚生労働省「毎月勤労統計調査」の調査産業計（「労働」タブの残業時間）／エネルギー自給率＝資源エネルギー庁「エネルギー白書」・エネルギー需給実績（「エネルギー」タブの自給率）。詳しい出典は「出典」タブの「比較タブ」の項と、各タブ末尾の「注意書き・出典」にあります。</p>
+      </section>
 <section class="card intl" id="sourcesSection" data-tab="sources">
         <h2>出典一覧</h2>
         <p class="intl-intro">このサイトで使っている統計・公表資料を、タブごとにまとめた一覧です。各タブの末尾にある「注意書き・出典」に書かれている出典を集約したもので、各資料について「発行機関／資料名／このサイトで使っているデータ」を並べています。</p>
@@ -3392,6 +3494,11 @@
           <li><span class="src-name">内閣府 — 地方創生移住支援事業・被災者生活再建支援制度</span><span class="src-use">移住支援金（世帯最大100万円・単身最大60万円、18歳未満の子ども1人につき最大100万円の加算、実施自治体のみ）と、被災者生活再建支援金（基礎支援金100万円／大規模半壊50万円、加算支援金は建築・購入200万円／補修100万円／賃借50万円、最大300万円）。</span></li>
           <li><span class="src-name">経済産業省 — クリーンエネルギー自動車導入促進補助金（CEV補助金）、国税庁 — 医療費控除</span><span class="src-use">CEV補助金（車種・性能ごとに支給額を定める。令和7年度は普通車のEVで最大90万円）と、医療費控除（支払った医療費−保険金等の補てん−10万円（総所得金額等200万円未満はその5%）、上限200万円）。</span></li>
           <li><span class="src-name">厚生労働省 — 教育訓練給付制度、ハロートレーニング・求職者支援制度</span><span class="src-use">教育訓練給付の給付率（一般20%・上限10万円／特定一般40%・上限20万円／専門実践最大70%・年間上限56万円）と、公共職業訓練の受講指示による基本手当の延長・受講手当・通所手当、求職者支援訓練と職業訓練受講給付金（月10万円）。</span></li>
+        </ul>
+
+        <h3>比較タブ</h3>
+        <ul class="src-list">
+          <li><span class="src-name">各タブの時系列データ（再利用）</span><span class="src-use">比較タブは新しいデータを追加せず、このサイトの各タブに既に収録されている年次系列だけを選んで重ねています。各系列の発行機関・資料名は元のタブと同じです：税収総額・国民負担率・社会保障給付費・プライマリーバランス・長期金利・政策金利・日経平均株価は「国の予算」タブ、総人口は「人口」タブ、国民年金保険料・老齢基礎年金満額・厚生年金保険料率は「年金」タブ、実質賃金指数・消費者物価指数（CPI）・最低賃金・非正規の割合・離職率・残業時間は「労働」タブ、エネルギー自給率は「エネルギー」タブの各項を参照してください。指数（基準年＝100）への換算と実数モードの目盛りの自動調整は、このサイト側の表示上の加工です。</span></li>
         </ul>
 
         <p class="src-foot">各データの詳しい前提や注意点は、各タブ末尾の「注意書き・出典」にあります。</p>
@@ -7260,6 +7367,419 @@
           wrap.innerHTML = th;
         }
 
+        // ===== 比較タブ（既存の時系列データから最大3系列を選んで重ねる） =====
+        // 系列はすべて、このファイル内に既にあるデータ変数の再利用だけで作る（新規データは足さない）。
+        // 描画先は比較タブ専用のコンテナ（cmpChartWrap / cmpTableWrap / cmpLegend）だけを書き換える。
+        function cmpComma(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+        function cmpF1(v) { return v.toLocaleString('ja-JP', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+        function cmpF2(v) { return v.toLocaleString('ja-JP', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function cmpF3(v) { return v.toFixed(3); }
+        function cmpSigned1(v) { return (v > 0 ? '+' : '') + v.toFixed(1); }
+        function cmpPairs(arr, vi) {
+          var out = [];
+          for (var i = 0; i < arr.length; i++) out.push([arr[i][0], arr[i][vi]]);
+          return out;
+        }
+        function cmpZip(years, vals) {
+          var out = [];
+          for (var i = 0; i < years.length; i++) out.push([years[i], vals[i]]);
+          return out;
+        }
+        // 政策金利：POLICY_RATE_DATA（変更日の列）から、各年末時点で有効だった水準を年次化する
+        var CMP_POLICY_PTS = (function () {
+          var out = [];
+          for (var y = 1999; y <= 2026; y++) {
+            var lim = y + '-12-31', v = null;
+            for (var i = 0; i < POLICY_RATE_DATA.length; i++) {
+              if (POLICY_RATE_DATA[i][0] <= lim) v = POLICY_RATE_DATA[i][1];
+            }
+            if (v !== null) out.push([y, v]);
+          }
+          return out;
+        })();
+        // 総人口：実績（POP_ACTUAL）と将来推計（POP_PROJ）を年でつなぐ（2024年は実績側を優先）
+        var CMP_POP_PTS = (function () {
+          var out = POP_ACTUAL.slice();
+          for (var i = 0; i < POP_PROJ.length; i++) {
+            if (POP_PROJ[i][0] > 2024) out.push(POP_PROJ[i]);
+          }
+          return out;
+        })();
+        // 長期金利：年末値の整数年だけを使う（2026年の直近値 2026.87 は年次系列に混ぜない）
+        var CMP_JGB_PTS = (function () {
+          var out = [];
+          for (var i = 0; i < JGB10Y_DATA.length; i++) {
+            if (Math.floor(JGB10Y_DATA[i][0]) === JGB10Y_DATA[i][0]) out.push([JGB10Y_DATA[i][0], JGB10Y_DATA[i][1]]);
+          }
+          return out;
+        })();
+        var CMP_SERIES = [
+          { id: 'nikkei', group: '財政・株価', name: '日経平均株価（年末終値）', unit: '円', fmt: cmpF2, points: NIKKEI_DATA },
+          { id: 'taxrev', group: '財政・株価', name: '税収総額（一般会計・決算）', unit: '億円', fmt: cmpComma, points: cmpPairs(TAXREV_DATA, 1) },
+          { id: 'burden', group: '財政・株価', name: '国民負担率（税＋社会保険料・合計）', unit: '%', fmt: cmpF1, points: cmpPairs(BURDEN_DATA, 3) },
+          { id: 'benefit', group: '財政・株価', name: '社会保障給付費（総額）', unit: '億円', fmt: cmpComma, sparse: true, points: cmpPairs(BENEFIT_DATA, 4) },
+          { id: 'pb', group: '財政・株価', name: 'プライマリーバランス（対GDP比）', unit: '%', fmt: cmpSigned1, noIndex: true, points: cmpPairs(PB_DATA, 1) },
+          { id: 'jgb', group: '金利', name: '長期金利（10年物国債利回り・年末値）', unit: '%', fmt: cmpF3, sparse: true, points: CMP_JGB_PTS },
+          { id: 'policy', group: '金利', name: '政策金利（年末時点の誘導目標）', unit: '%', fmt: cmpF2, points: CMP_POLICY_PTS },
+          { id: 'pop', group: '人口・年金', name: '総人口（実績・将来推計）', unit: '万人', fmt: cmpComma, sparse: true, points: CMP_POP_PTS },
+          { id: 'kokumin', group: '人口・年金', name: '国民年金保険料（月額）', unit: '円', fmt: cmpComma, points: PENHIST_KOKUMIN },
+          { id: 'kiso', group: '人口・年金', name: '老齢基礎年金・満額（年額）', unit: '円', fmt: cmpComma, points: PENHIST_KISO },
+          { id: 'kosei', group: '人口・年金', name: '厚生年金保険料率', unit: '%', fmt: cmpF3, points: PENHIST_KOSEI },
+          { id: 'realwage', group: '賃金・物価', name: '実質賃金指数（2020年平均＝100）', unit: '', fmt: cmpF1, points: cmpZip(REALWAGE_YEARS, REALWAGE_IDX) },
+          { id: 'cpi', group: '賃金・物価', name: '消費者物価指数 CPI（2020年平均＝100）', unit: '', fmt: cmpF1, points: cmpZip(REALWAGE_YEARS, CPI_IDX) },
+          { id: 'minwage', group: '賃金・物価', name: '最低賃金（全国加重平均・時給）', unit: '円', fmt: cmpComma, points: cmpZip(MINWAGE_YEARS, MINWAGE_AVG) },
+          { id: 'nonreg', group: '労働・エネルギー', name: '非正規の割合', unit: '%', fmt: cmpF1, points: cmpZip(EMPTYPE_YEARS, EMPTYPE_RATE) },
+          { id: 'turnover', group: '労働・エネルギー', name: '離職率（産業計）', unit: '%', fmt: cmpF1, points: [[2019, TURNOVER_DATA[2019].avgOut], [2024, TURNOVER_DATA[2024].avgOut], [2025, TURNOVER_DATA[2025].avgOut]] },
+          { id: 'overtime', group: '労働・エネルギー', name: '残業時間（調査産業計・1人平均月間）', unit: '時間', fmt: cmpF1, points: cmpZip(LABOR_YEARS, LABOR_DATA.all.vals) },
+          { id: 'selfsuff', group: '労働・エネルギー', name: 'エネルギー自給率', unit: '%', fmt: cmpF1, sparse: true, points: SELF_SUFF.map(function (d) { return [d.year, d.rate]; }) }
+        ];
+        for (var cmpSi = 0; cmpSi < CMP_SERIES.length; cmpSi++) {
+          var cmpS0 = CMP_SERIES[cmpSi];
+          cmpS0.map = {};
+          for (var cmpPi = 0; cmpPi < cmpS0.points.length; cmpPi++) cmpS0.map[cmpS0.points[cmpPi][0]] = cmpS0.points[cmpPi][1];
+          cmpS0.firstYear = cmpS0.points[0][0];
+          cmpS0.lastYear = cmpS0.points[cmpS0.points.length - 1][0];
+        }
+        function cmpSeriesById(id) {
+          for (var i = 0; i < CMP_SERIES.length; i++) if (CMP_SERIES[i].id === id) return CMP_SERIES[i];
+          return null;
+        }
+        var cmpMode = 'index';
+        var cmpBaseYear = 2000;
+        var cmpBaseSig = '';
+        var cmpInited = false;
+        function renderCompare() {
+          var sel1 = document.getElementById('cmpSel1');
+          var sel2 = document.getElementById('cmpSel2');
+          var sel3 = document.getElementById('cmpSel3');
+          var wrap = document.getElementById('cmpChartWrap');
+          var legendEl = document.getElementById('cmpLegend');
+          var tableWrap = document.getElementById('cmpTableWrap');
+          var msgEl = document.getElementById('cmpMsg');
+          var baseSel = document.getElementById('cmpBaseYear');
+          var baseField = document.getElementById('cmpBaseField');
+          if (!sel1 || !wrap || !tableWrap) return;
+          if (!cmpInited) {
+            cmpInited = true;
+            var sels = [sel1, sel2, sel3];
+            for (var si = 0; si < sels.length; si++) {
+              (function (sel, isFirst) {
+                if (!isFirst) {
+                  var none = document.createElement('option');
+                  none.value = '';
+                  none.textContent = '（なし）';
+                  sel.appendChild(none);
+                }
+                var lastGroup = null, og = null;
+                for (var i = 0; i < CMP_SERIES.length; i++) {
+                  var s = CMP_SERIES[i];
+                  if (s.group !== lastGroup) {
+                    lastGroup = s.group;
+                    og = document.createElement('optgroup');
+                    og.label = s.group;
+                    sel.appendChild(og);
+                  }
+                  var op = document.createElement('option');
+                  op.value = s.id;
+                  op.textContent = s.name;
+                  og.appendChild(op);
+                }
+                sel.addEventListener('change', function () { renderCompare(); });
+              })(sels[si], si === 0);
+            }
+            sel1.value = 'nikkei';
+            sel2.value = 'taxrev';
+            sel3.value = '';
+            var toggle = document.getElementById('cmpModeToggle');
+            if (toggle) {
+              var mbtns = toggle.querySelectorAll('button');
+              for (var mi = 0; mi < mbtns.length; mi++) {
+                (function (b) {
+                  b.addEventListener('click', function () {
+                    cmpMode = b.getAttribute('data-cmp-mode');
+                    var bs = toggle.querySelectorAll('button');
+                    for (var j = 0; j < bs.length; j++) {
+                      var on = bs[j] === b;
+                      bs[j].classList.toggle('active', on);
+                      bs[j].setAttribute('aria-checked', on ? 'true' : 'false');
+                    }
+                    renderCompare();
+                  });
+                })(mbtns[mi]);
+              }
+            }
+            if (baseSel) baseSel.addEventListener('change', function () {
+              cmpBaseYear = Number(baseSel.value);
+              renderCompare();
+            });
+          }
+          if (baseField) baseField.style.display = cmpMode === 'index' ? '' : 'none';
+          // 選択中の系列（スロット順・重複は後ろを無効化）
+          var notes = [];
+          var picked = [];
+          var seen = {};
+          var rawIds = [sel1.value, sel2.value, sel3.value];
+          for (var pi = 0; pi < rawIds.length; pi++) {
+            if (!rawIds[pi]) continue;
+            if (seen[rawIds[pi]]) { notes.push('同じ系列が重複して選ばれているため、重複分は表示していません。'); continue; }
+            seen[rawIds[pi]] = true;
+            var ps = cmpSeriesById(rawIds[pi]);
+            if (ps) picked.push({ s: ps, slot: pi });
+          }
+          if (!picked.length) {
+            wrap.innerHTML = '';
+            legendEl.innerHTML = '';
+            tableWrap.innerHTML = '<p class="cmp-msg">系列が選ばれていません。系列1〜3のいずれかで系列を選んでください。</p>';
+            if (msgEl) msgEl.textContent = '';
+            cmpBaseSig = '';
+            if (baseSel) { while (baseSel.firstChild) baseSel.removeChild(baseSel.firstChild); }
+            return;
+          }
+          // 共通範囲
+          var y0 = picked[0].s.firstYear, y1 = picked[0].s.lastYear;
+          for (var ri = 1; ri < picked.length; ri++) {
+            if (picked[ri].s.firstYear > y0) y0 = picked[ri].s.firstYear;
+            if (picked[ri].s.lastYear < y1) y1 = picked[ri].s.lastYear;
+          }
+          if (y0 > y1) {
+            wrap.innerHTML = '';
+            legendEl.innerHTML = '';
+            tableWrap.innerHTML = '<p class="cmp-msg">選んだ系列に共通する期間がありません。組み合わせを変えてください。</p>';
+            if (msgEl) msgEl.textContent = '';
+            return;
+          }
+          notes.push('表示期間は ' + y0 + '年〜' + y1 + '年（選んだ系列の共通範囲）です。');
+          // 指数モードの準備
+          var excluded = {}; // seriesId -> 理由
+          var baseVals = {}; // seriesId -> 基準年の実数
+          if (cmpMode === 'index') {
+            var indexable = [];
+            for (var ii = 0; ii < picked.length; ii++) {
+              if (picked[ii].s.noIndex) excluded[picked[ii].s.id] = '0やマイナスを含むため指数化できません';
+              else indexable.push(picked[ii]);
+            }
+            if (!indexable.length) {
+              notes.push('指数にできる系列がありません。「実数」に切り替えてください。');
+            } else {
+              // 基準年候補：全ての指数化対象系列に値があり、その値が正の年
+              var cands = [];
+              for (var cy = y0; cy <= y1; cy++) {
+                var ok = true;
+                for (var ci2 = 0; ci2 < indexable.length; ci2++) {
+                  var bv = indexable[ci2].s.map[cy];
+                  if (bv === undefined || bv <= 0) { ok = false; break; }
+                }
+                if (ok) cands.push(cy);
+              }
+              var useNearest = false;
+              if (!cands.length) {
+                useNearest = true;
+                for (var cy2 = y0; cy2 <= y1; cy2++) cands.push(cy2);
+                notes.push('全系列に値がある基準年がないため、値のない系列は最も近い年の値で指数化します。');
+              }
+              var sig = cands.join(',');
+              if (sig !== cmpBaseSig) {
+                cmpBaseSig = sig;
+                while (baseSel.firstChild) baseSel.removeChild(baseSel.firstChild);
+                for (var bi = 0; bi < cands.length; bi++) {
+                  var bop = document.createElement('option');
+                  bop.value = String(cands[bi]);
+                  bop.textContent = cands[bi] + '年';
+                  baseSel.appendChild(bop);
+                }
+                if (cands.indexOf(cmpBaseYear) === -1) {
+                  var best = cands[0], bestD = Math.abs(cands[0] - 2000);
+                  for (var bj = 1; bj < cands.length; bj++) {
+                    var dd = Math.abs(cands[bj] - 2000);
+                    if (dd < bestD) { bestD = dd; best = cands[bj]; }
+                  }
+                  cmpBaseYear = best;
+                }
+                baseSel.value = String(cmpBaseYear);
+              }
+              for (var bi2 = 0; bi2 < indexable.length; bi2++) {
+                var s2 = indexable[bi2].s;
+                var bvv = s2.map[cmpBaseYear];
+                if (bvv === undefined && useNearest) {
+                  var nd = null, ndD = 1e9;
+                  for (var pk in s2.map) {
+                    var py = Number(pk);
+                    if (py < y0 || py > y1) continue;
+                    var pd2 = Math.abs(py - cmpBaseYear);
+                    if (pd2 < ndD) { ndD = pd2; nd = s2.map[pk]; }
+                  }
+                  bvv = nd;
+                }
+                if (bvv === undefined || bvv === null || bvv <= 0) excluded[s2.id] = '基準年（' + cmpBaseYear + '年）の値が0またはマイナスのため指数化できません';
+                else baseVals[s2.id] = bvv;
+              }
+            }
+          }
+          // 表示値の組み立て
+          var drawn = [];
+          for (var di = 0; di < picked.length; di++) {
+            var it = picked[di];
+            if (excluded[it.s.id]) { notes.push(it.s.name + ' は' + excluded[it.s.id] + '（このモード／基準年ではグラフに表示していません。表には実数を載せています）。'); continue; }
+            var pts = [];
+            for (var yy = y0; yy <= y1; yy++) {
+              var rv = it.s.map[yy];
+              if (rv === undefined) continue;
+              var dv = cmpMode === 'index' ? rv / baseVals[it.s.id] * 100 : rv;
+              pts.push({ year: yy, raw: rv, disp: dv });
+            }
+            if (pts.length) drawn.push({ s: it.s, slot: it.slot, pts: pts });
+          }
+          // スケール
+          var sharedUnit = true;
+          for (var ui = 1; ui < picked.length; ui++) if (picked[ui].s.unit !== picked[0].s.unit) sharedUnit = false;
+          var perSeries = cmpMode === 'raw' && !sharedUnit && drawn.length > 1;
+          function scaleFor(vals) {
+            var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+            if (mx - mn < 1e-9) { mx += Math.abs(mx) * 0.05 + 1; mn -= Math.abs(mn) * 0.05 + 1; }
+            var pad = (mx - mn) * 0.14;
+            var lo = mn - pad, hi = mx + pad;
+            if (mn >= 0 && lo < 0 && mn < mx * 0.3) lo = 0;
+            return { lo: lo, hi: hi };
+          }
+          var scales = {};
+          if (perSeries) {
+            for (var si2 = 0; si2 < drawn.length; si2++) {
+              scales[drawn[si2].s.id] = scaleFor(drawn[si2].pts.map(function (p) { return p.disp; }));
+            }
+            notes.push('実数モード：単位が異なるため、目盛りは系列ごとに自動調整しています（左の目盛りは1つ目、右の目盛りは2つ目の系列用です）。線の高さ同士は比べられません。正確な値は下の表で確認してください。');
+          } else if (drawn.length) {
+            var allVals = [];
+            for (var ai = 0; ai < drawn.length; ai++) for (var aj = 0; aj < drawn[ai].pts.length; aj++) allVals.push(drawn[ai].pts[aj].disp);
+            var sc = scaleFor(allVals);
+            for (var si3 = 0; si3 < drawn.length; si3++) scales[drawn[si3].s.id] = sc;
+          }
+          // 凡例
+          var legHtml = '';
+          for (var li = 0; li < picked.length; li++) {
+            var lp = picked[li];
+            var chipColor = lp.slot === 0 ? 'var(--c-take)' : (lp.slot === 1 ? 'var(--c-income)' : 'var(--c-shaho)');
+            var detail = '単位：' + (lp.s.unit || '指数') + '／収録 ' + lp.s.firstYear + '年〜' + lp.s.lastYear + '年';
+            var lastIn = null;
+            for (var ly = y1; ly >= y0; ly--) { if (lp.s.map[ly] !== undefined) { lastIn = ly; break; } }
+            if (lastIn !== null) {
+              detail += '／' + lastIn + '年 ' + lp.s.fmt(lp.s.map[lastIn]) + (lp.s.unit ? lp.s.unit : '');
+              if (cmpMode === 'index' && baseVals[lp.s.id]) detail += '（指数 ' + (lp.s.map[lastIn] / baseVals[lp.s.id] * 100).toFixed(1) + '）';
+            }
+            if (cmpMode === 'index' && baseVals[lp.s.id]) detail += '／基準 ' + cmpBaseYear + '年＝' + lp.s.fmt(baseVals[lp.s.id]) + (lp.s.unit || '');
+            if (perSeries && scales[lp.s.id]) detail += '／目盛り範囲 ' + lp.s.fmt(scales[lp.s.id].lo) + '〜' + lp.s.fmt(scales[lp.s.id].hi);
+            if (excluded[lp.s.id]) detail += '／※グラフには表示していません';
+            legHtml += '<div class="cmp-leg-row"><span class="cmp-chip" style="background:' + chipColor + '"></span><span class="cmp-leg-name">' + lp.s.name + '</span><span class="cmp-leg-detail">' + detail + '</span></div>';
+          }
+          legendEl.innerHTML = legHtml;
+          if (msgEl) msgEl.textContent = notes.join(' ');
+          // グラフ描画
+          if (!drawn.length) {
+            wrap.innerHTML = '<p class="cmp-msg">この条件ではグラフに描ける系列がありません。基準年か表示モードを変えてください。</p>';
+          } else {
+            var W = 720, H = 340, L = 66, T = 30, B = 38;
+            var R = perSeries && drawn.length > 1 ? 66 : 20;
+            var PW = W - L - R, PH = H - T - B;
+            function X(year) { return L + (year - y0) / Math.max(1, y1 - y0) * PW; }
+            var primary = drawn[0];
+            var pScale = scales[primary.s.id];
+            function Yfor(sid, v) { var scc = scales[sid]; return T + (scc.hi - v) / (scc.hi - scc.lo) * PH; }
+            var ariaParts = [];
+            for (var ari = 0; ari < drawn.length; ari++) {
+              var ap = drawn[ari].pts[drawn[ari].pts.length - 1];
+              ariaParts.push(drawn[ari].s.name + 'は' + ap.year + '年に' + drawn[ari].s.fmt(ap.raw) + (drawn[ari].s.unit || ''));
+            }
+            var ariaTxt = 'データ比較グラフ（' + (cmpMode === 'index' ? cmpBaseYear + '年を100とする指数' : '実数') + '、' + y0 + '年〜' + y1 + '年）。' + ariaParts.join('、') + 'です';
+            var s = '<svg class="hist-svg cmp-svg" viewBox="0 0 ' + W + ' ' + H + '\" role="img" aria-label="' + ariaTxt + '">';
+            s += '<title>データ比較（' + y0 + '年〜' + y1 + '年）</title>';
+            s += '<text class="axis-label" x="' + L + '" y="16">' + (cmpMode === 'index' ? '（指数：' + cmpBaseYear + '年＝100）' : (perSeries ? '（実数・目盛りは系列別）' : '（実数' + (primary.s.unit ? '：' + primary.s.unit : '') + '）')) + '</text>';
+            for (var g = 0; g <= 4; g++) {
+              var gv = pScale.lo + (pScale.hi - pScale.lo) * g / 4;
+              var gy = Yfor(primary.s.id, gv);
+              s += '<line class="grid" x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '"/>';
+              s += '<text class="' + (perSeries ? 'axis-label-r' + primary.slot : 'axis-label') + '" x="' + (L - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end">' + (cmpMode === 'index' ? gv.toFixed(0) : primary.s.fmt(gv)) + '</text>';
+            }
+            if (perSeries && drawn.length > 1) {
+              var second = drawn[1], sScale = scales[second.s.id];
+              for (var g2 = 0; g2 <= 4; g2++) {
+                var gv2 = sScale.lo + (sScale.hi - sScale.lo) * g2 / 4;
+                var gy2 = Yfor(second.s.id, gv2);
+                s += '<text class="axis-label-r' + second.slot + '" x="' + (W - R + 8) + '" y="' + (gy2 + 4).toFixed(1) + '" text-anchor="start">' + second.s.fmt(gv2) + '</text>';
+              }
+            }
+            if (cmpMode === 'index' && pScale.lo <= 100 && pScale.hi >= 100) {
+              var by = Yfor(primary.s.id, 100);
+              s += '<line class="cmp-base-line" x1="' + L + '" y1="' + by.toFixed(1) + '" x2="' + (W - R) + '" y2="' + by.toFixed(1) + '"/>';
+            }
+            if (cmpMode === 'raw' && !perSeries && pScale.lo < 0 && pScale.hi > 0) {
+              var zy = Yfor(primary.s.id, 0);
+              s += '<line class="cmp-base-line" x1="' + L + '" y1="' + zy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + zy.toFixed(1) + '"/>';
+            }
+            var step = Math.max(1, Math.ceil((y1 - y0) / 6));
+            for (var xy = y0; xy <= y1; xy++) {
+              if ((xy - y0) % step === 0 || xy === y1) {
+                s += '<text class="year-label" x="' + X(xy).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle">' + xy + '</text>';
+              }
+            }
+            var endLabels = [];
+            for (var d2 = 0; d2 < drawn.length; d2++) {
+              var dr = drawn[d2];
+              var seg = [];
+              function flushSeg() {
+                if (seg.length >= 2) {
+                  var ptsStr = seg.map(function (p) { return X(p.year).toFixed(1) + ',' + Yfor(dr.s.id, p.disp).toFixed(1); }).join(' ');
+                  s += '<polyline class="cmp-line cmp-l' + dr.slot + '" points="' + ptsStr + '"/>';
+                } else if (seg.length === 1) {
+                  s += '<circle class="cmp-dot' + dr.slot + '" cx="' + X(seg[0].year).toFixed(1) + '" cy="' + Yfor(dr.s.id, seg[0].disp).toFixed(1) + '" r="4.5"/>';
+                }
+                seg = [];
+              }
+              for (var qi = 0; qi < dr.pts.length; qi++) {
+                var qp = dr.pts[qi];
+                if (seg.length && !dr.s.sparse && qp.year - seg[seg.length - 1].year > 1) flushSeg();
+                seg.push(qp);
+              }
+              flushSeg();
+              for (var hi2 = 0; hi2 < dr.pts.length; hi2++) {
+                var hp = dr.pts[hi2];
+                var ttl = hp.year + '年 ' + dr.s.name + ' ' + dr.s.fmt(hp.raw) + (dr.s.unit || '') + (cmpMode === 'index' ? '（指数 ' + hp.disp.toFixed(1) + '）' : '');
+                s += '<circle cx="' + X(hp.year).toFixed(1) + '" cy="' + Yfor(dr.s.id, hp.disp).toFixed(1) + '" r="6" fill="transparent"><title>' + ttl + '</title></circle>';
+              }
+              var lastP = dr.pts[dr.pts.length - 1];
+              s += '<circle class="cmp-dot' + dr.slot + '" cx="' + X(lastP.year).toFixed(1) + '" cy="' + Yfor(dr.s.id, lastP.disp).toFixed(1) + '" r="4.5"/>';
+              endLabels.push({ slot: dr.slot, x: X(lastP.year), y: Yfor(dr.s.id, lastP.disp), txt: cmpMode === 'index' ? lastP.disp.toFixed(1) : dr.s.fmt(lastP.raw) });
+            }
+            endLabels.sort(function (a, b) { return a.y - b.y; });
+            for (var ei = 1; ei < endLabels.length; ei++) {
+              if (endLabels[ei].y - endLabels[ei - 1].y < 16) endLabels[ei].y = endLabels[ei - 1].y + 16;
+            }
+            for (var ej = 0; ej < endLabels.length; ej++) {
+              var el2 = endLabels[ej];
+              var anchor = el2.x > W - R - 90 ? 'end' : 'start';
+              s += '<text class="cmp-end cmp-end' + el2.slot + '" x="' + (anchor === 'end' ? el2.x : el2.x + 8).toFixed(1) + '" y="' + (el2.y - 8).toFixed(1) + '" text-anchor="' + anchor + '">' + el2.txt + '</text>';
+            }
+            s += '</svg>';
+            // このコンテナは比較グラフ専用で、中の要素は作り直しても他に影響しない
+            wrap.innerHTML = s;
+          }
+          // 実数値の表（専用コンテナだけを書き換える）
+          var th = '<table class="pen-table"><thead><tr><th>年</th>';
+          for (var thi = 0; thi < picked.length; thi++) {
+            th += '<th style="text-align:right">' + picked[thi].s.name + (picked[thi].s.unit ? '（' + picked[thi].s.unit + '）' : '') + '</th>';
+          }
+          th += '</tr></thead><tbody>';
+          for (var ty = y0; ty <= y1; ty++) {
+            th += '<tr><td>' + ty + '年</td>';
+            for (var tci = 0; tci < picked.length; tci++) {
+              var tv = picked[tci].s.map[ty];
+              if (tv === undefined) th += '<td class="na">–</td>';
+              else th += '<td class="num">' + picked[tci].s.fmt(tv) + '</td>';
+            }
+            th += '</tr>';
+          }
+          th += '</tbody></table>';
+          tableWrap.innerHTML = th;
+        }
+
         // ===== タブ切替 =====
         // 表示切替は .tab-off クラスの付け外し（表示/非表示）のみで行い、
         // セクション内の要素は作り直さない。モード連動の hidden 属性とは独立に管理する。
@@ -7433,6 +7953,7 @@
         renderGen();
         renderCons();
         renderLoss();
+        renderCompare();
         setValue(500, false);
       })();
     </script>
@@ -7916,7 +8437,7 @@
         var TAB_NAMES = {
           calc: '年収計算', rank: 'ランキング', hist: '年別', wall: '年収の壁', pension: '年金',
           intl: '国際比較', budget: '国の予算', pop: '人口', labor: '労働',
-          politics: '政治', energy: 'エネルギー', kyufu: '給付金', sources: '出典'
+          politics: '政治', energy: 'エネルギー', kyufu: '給付金', compare: '比較', sources: '出典'
         };
         // 索引：t=表示名 / tab=タブ / sub=サブタブ / target=要素id / head=見出し文（h2・h3を前方一致で探す）
         //       toggle=ランキング内の切替ボタン / kw=検索キーワード（漢字・読み・別名をまとめて書く）
@@ -7980,6 +8501,7 @@
           { t: '住まいに関する支援', tab: 'kyufu', sub: 'housing', target: 'kyufuHousingSection', kw: 'すまい 住まい 住宅ローン じゅうたくろーん 減税 げんぜい リフォーム りふぉーむ 移住支援金 いじゅうしえんきん 結婚新生活 けっこんしんせいかつ 補助金 ほじょきん' },
           { t: '病気・ケガ・介護に関する支援', tab: 'kyufu', sub: 'medical', target: 'kyufuMedicalSection', kw: 'びょうき 病気 けが ケガ かいご 介護 高額療養費 こうがくりょうようひ 医療費控除 いりょうひこうじょ 介護休業給付金 かいごきゅうぎょうきゅうふきん 被災者 ひさいしゃ' },
           { t: '退職後に気をつけたいこと', tab: 'kyufu', sub: 'caution', target: 'retireCautionSection', kw: 'ちゅういてん 注意点 退職後 たいしょくご 住民税 じゅうみんぜい 確定申告 かくていしんこく 退職金 たいしょくきん 手続き てつづき' },
+          { t: 'データ比較（グラフで重ねる）', tab: 'compare', target: 'compareSection', kw: 'ひかく 比較 グラフ比較 ぐらふひかく かさねる 重ねる 指数 しすう 基準年 きじゅんねん 実数 じっすう 時系列 じけいれつ 系列 けいれつ 日経平均 税収 実質賃金 CPI 最低賃金 人口 長期金利 国民負担率 プライマリーバランス' },
           { t: '出典一覧', tab: 'sources', target: 'sourcesSection', kw: 'しゅってん 出典 データ 出所 しりょう 資料 統計 とうけい 根拠 こんきょ' }
         ];
 
