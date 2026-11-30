@@ -522,6 +522,22 @@
       .pen-table th:first-child, .pen-table td:first-child { text-align: left; }
       .pen-table thead th { border-top: 0; color: var(--ink-2); font-size: .78rem; font-weight: 700; }
       .pen-table tbody tr.sel td { font-weight: 900; color: var(--accent); background: var(--surface-2); }
+      .pen-table tbody tr.hl td { font-weight: 900; color: var(--accent); background: var(--surface-2); }
+      .pen-table td.note-cell { text-align: left; color: var(--ink-2); font-size: .8rem; }
+      /* ===== 年金の3階部分 ===== */
+      .floor-stack { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 8px; }
+      .floor-row { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--surface-2); }
+      .floor-row.f3 { border: 2px solid var(--accent); background: var(--surface); }
+      .floor-row .fl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+      .floor-row .fl-badge { flex: none; font-weight: 900; font-size: .8rem; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 2px 10px; }
+      .floor-row.f1 .fl-badge, .floor-row.f2 .fl-badge { background: var(--ink-2); }
+      .floor-row .fl-name { font-weight: 900; font-size: 1rem; }
+      .floor-row .fl-who { color: var(--ink-2); font-size: .8rem; font-weight: 700; }
+      .floor-row .fl-desc { color: var(--ink-2); font-size: .86rem; margin: 6px 0 0; }
+      .floor-row .fl-desc b { color: var(--ink); }
+      .floor-list { margin: 8px 0 0; padding-left: 1.25em; color: var(--ink-2); font-size: .88rem; }
+      .floor-list li { margin: 5px 0; }
+      .floor-list b { color: var(--ink); }
       .budget-list { display: flex; flex-direction: column; gap: 7px; margin: 2px 0 4px; }
       .budget-row { display: grid; grid-template-columns: 6.4em 1fr 7.6em; gap: 10px; align-items: center; padding: 3px 6px; border-radius: 6px; }
       .budget-row .bname { font-weight: 700; font-size: .9rem; white-space: nowrap; }
@@ -789,6 +805,7 @@
             <button type="button" class="side-btn has-subs" data-target-tab="pension" data-cat="cat-calc" role="tab" aria-selected="false" aria-expanded="false">年金</button>
             <div class="side-subs" data-side-subs="pension" hidden>
               <button type="button" class="side-sub-btn active" data-side-subtab="estimate" aria-selected="true">試算</button>
+              <button type="button" class="side-sub-btn" data-side-subtab="floor3" aria-selected="false">3階部分</button>
               <button type="button" class="side-sub-btn" data-side-subtab="history" aria-selected="false">保険料と受給額の推移</button>
             </div>
           </div>
@@ -1276,6 +1293,7 @@
             <h2>将来の年金目安</h2>
             <div class="subtab-bar" data-subtab-bar="pension" role="tablist" aria-label="年金タブの表示切替">
               <button type="button" class="subtab-btn active" data-subtab="estimate" role="tab" aria-selected="true">試算</button>
+              <button type="button" class="subtab-btn" data-subtab="floor3" role="tab" aria-selected="false">3階部分</button>
               <button type="button" class="subtab-btn" data-subtab="history" role="tab" aria-selected="false">保険料と受給額の推移</button>
             </div>
             <p class="hist-intro" id="penIntro">今の年収のまま働き続けた場合に、65歳から受け取れる老齢年金の目安です。年収は上の共通入力を使います。</p>
@@ -1351,6 +1369,70 @@
             
             
             
+            <h3 class="rank-h3" id="penFloor3Title">年金の3階建てと3階部分</h3>
+            <p class="rank-h3-sub">日本の年金はよく「3階建て」にたとえられます。1階と2階は国が運営する公的年金で、3階は勤務先の企業年金や、自分で備える私的年金です。このサイトの試算（「試算」サブタブ）で扱っているのは1階と2階までで、3階は勤務先や加入状況によって有無も金額も大きく変わります。</p>
+            <div class="floor-stack" role="img" aria-label="年金の3階建ての図。3階は企業年金・iDeCo・国民年金基金などの自助部分、2階は厚生年金、1階は国民年金（基礎年金）です">
+              <div class="floor-row f3">
+                <div class="fl-head"><span class="fl-badge">3階</span><span class="fl-name">企業年金・私的年金（自助部分）</span><span class="fl-who">ある人だけ・任意</span></div>
+                <p class="fl-desc">勤務先の<b>企業年金</b>（確定給付企業年金・企業型確定拠出年金など）と、自分で加入する<b>iDeCo（個人型確定拠出年金）</b>、自営業者等向けの<b>国民年金基金</b>、国民年金の<b>付加年金</b>など。勤務先に制度がなければ3階はなく、iDeCoなどで自分で作る形になります。</p>
+              </div>
+              <div class="floor-row f2">
+                <div class="fl-head"><span class="fl-badge">2階</span><span class="fl-name">厚生年金</span><span class="fl-who">会社員・公務員など</span></div>
+                <p class="fl-desc">給料に比例して上乗せされる公的年金です。保険料は勤務先と折半で、自営業・個人事業主は対象外のため2階はありません。</p>
+              </div>
+              <div class="floor-row f1">
+                <div class="fl-head"><span class="fl-badge">1階</span><span class="fl-name">国民年金（老齢基礎年金）</span><span class="fl-who">原則として全員</span></div>
+                <p class="fl-desc">20歳以上60歳未満の全員が加入する土台の年金です。40年間納付で満額（令和8年度：年847,300円）になります。</p>
+              </div>
+            </div>
+            <p class="rank-note">3階があるかどうかで、老後に受け取る年金の総額は変わります。ただし3階は「全員にあるもの」ではなく、勤務先の制度と本人の加入手続きによって決まります。まずは自分の3階があるかを確認するところから始まります。</p>
+
+            <h3 class="rank-h3">企業年金の種類（DB・企業型DC・厚生年金基金）</h3>
+            <p class="rank-h3-sub">勤務先の企業年金は、主に次の3種類です。将来もらえる額の決まり方と、運用の責任を誰が負うかが違います。</p>
+            <table class="pen-table">
+              <thead><tr><th>種類</th><th>仕組み</th><th>受け取る額</th></tr></thead>
+              <tbody>
+                <tr><td><b>確定給付企業年金（DB）</b></td><td class="note-cell">会社が掛金を拠出し、運用も会社側が行います。あらかじめ決められた算定方法で給付が約束されるタイプです。</td><td class="note-cell">算定方法どおり（運用結果で個人の額は変わりません）</td></tr>
+                <tr><td><b>企業型確定拠出年金（企業型DC）</b></td><td class="note-cell">会社が掛金を拠出し、運用商品は加入者本人が選びます。制度によっては本人が上乗せするマッチング拠出もあります。</td><td class="note-cell">掛金と本人の運用結果で決まります（元本割れの可能性あり）</td></tr>
+                <tr><td><b>厚生年金基金</b></td><td class="note-cell">厚生年金の一部を国に代わって運用・給付する仕組みに、独自の上乗せを加えた制度です。2014年以降は新設が認められず、解散や他制度への移行が進んでいます。</td><td class="note-cell">基金の規約どおり（国の代行部分＋上乗せ部分）</td></tr>
+              </tbody>
+            </table>
+            <p class="rank-note">このほか、中小企業向けの特例や、公務員の年金払い退職給付など、働き方によって別の上乗せがある場合もあります。自分の勤務先にどの制度があるかは、制度名で案内されていることが多いため、就業規則や社内案内で名称を確認してください。</p>
+
+            <h3 class="rank-h3">自分の3階があるか確認する方法</h3>
+            <p class="rank-h3-sub">企業年金は、加入していても普段は意識しにくい制度です。次の順で確認すると、3階の有無と種類が分かります。</p>
+            <ul class="floor-list">
+              <li><b>給与明細の控除欄を見る</b>：企業型DCのマッチング拠出や厚生年金基金の掛金など、本人が負担する分がある場合は控除欄に記載されます。ただしDBや企業型DCの事業主掛金だけの制度では給与明細に出ないため、明細に何もなくても「3階がない」とは限りません。</li>
+              <li><b>運用会社・基金からの通知を見る</b>：企業型DCやiDeCoに加入していると、運営管理機関から残高のお知らせ（郵送またはWeb）が定期的に届きます。DBの場合は基金や会社から加入期間・見込額の通知が届くことがあります。</li>
+              <li><b>総務・人事に確認する</b>：最も確実な方法です。「企業年金の制度はありますか」「種類はDB・企業型DC・厚生年金基金のどれですか」「iDeCoと併用できますか」を聞けば、3階の有無と、後述するiDeCoの拠出限度額の区分もあわせて分かります。</li>
+              <li><b>ねんきん定期便・ねんきんネットもあわせて見る</b>：公的年金（1階・2階）の加入記録が確認できます。企業年金の額そのものは載らないため、3階は上の方法で別に確認してください。</li>
+            </ul>
+
+            <h3 class="rank-h3">企業年金がない人向けのiDeCoの基本</h3>
+            <p class="rank-h3-sub">勤務先に企業年金がない場合、3階は自分で作ることになります。その代表的な受け皿がiDeCo（個人型確定拠出年金）です。仕組みの要点は次のとおりです。</p>
+            <ul class="floor-list">
+              <li><b>掛金は全額が所得控除</b>：拠出した掛金は全額「小規模企業共済等掛金控除」の対象になり、その年の所得税・住民税が軽減されます。</li>
+              <li><b>運用益は非課税</b>：通常は運用益に約20%の税金がかかりますが、iDeCoの運用中は非課税です。ただし受け取るときは、年金として受け取れば公的年金等控除、一時金として受け取れば退職所得控除の対象になるなど、受取方法に応じた課税があります。</li>
+              <li><b>60歳まで原則引き出し不可</b>：老後のための制度のため、60歳になるまで原則として途中で引き出すことはできません。掛金の額の変更や拠出の停止はできます。</li>
+              <li><b>元本割れの可能性</b>：投資信託などで運用すれば、運用結果によっては元本を下回ることがあります。元本確保型の商品（定期預金・保険商品など）も選べますが、その場合は手数料を差し引くと増えにくい点に注意が必要です。</li>
+              <li><b>口座管理手数料がかかる</b>：加入時手数料や、国民年金基金連合会・金融機関への月額手数料などがかかります。金融機関によって金額が違うため、長く続ける前提で比べることが大切です。</li>
+              <li><b>受け取りは60歳以降</b>：加入期間などに応じて60歳から75歳までの間に受け取りを開始します。2026年12月の改正では、加入できる年齢の上限も70歳未満へ引き上げられます。</li>
+            </ul>
+
+            <h3 class="rank-h3">iDeCoの拠出限度額（2026年12月改正の前後）</h3>
+            <p class="rank-h3-sub">毎月の掛金の上限（拠出限度額）です。2026年12月1日に制度改正が施行され、新しい上限は<b>2026年12月分の掛金（2027年1月26日の引き落とし分）</b>から適用されます。企業年金がある第2号被保険者は、改正後はiDeCo単独の上限がなくなり、企業年金等と合計して月6.2万円が上限になります。</p>
+            <table class="pen-table">
+              <thead><tr><th>区分</th><th>改正前（2026年11月分まで）</th><th>改正後（2026年12月分〜）</th></tr></thead>
+              <tbody>
+                <tr class="hl"><td>会社員・第2号<br>（企業年金なし）</td><td class="num">月2.3万円</td><td class="num">月6.2万円</td></tr>
+                <tr><td>会社員・公務員・第2号<br>（企業年金あり・企業型DC併用を含む）</td><td class="num">月2.0万円<br><span class="cell-sub">企業年金等と合計で月5.5万円まで</span></td><td class="num">月6.2万円<br><span class="cell-sub">企業年金等と合計した上限（iDeCo分は6.2万円から企業年金等の掛金相当額を引いた額）</span></td></tr>
+                <tr><td>自営業者など・第1号<br>（任意加入の第4号を含む）</td><td class="num">月6.8万円<br><span class="cell-sub">国民年金基金の掛金・付加保険料と合算</span></td><td class="num">月7.5万円<br><span class="cell-sub">国民年金基金の掛金・付加保険料と合算</span></td></tr>
+                <tr><td>専業主婦（夫）など・第3号</td><td class="num">月2.3万円</td><td class="num">月2.3万円（変更なし）</td></tr>
+                <tr><td>60歳以上70歳未満で国民年金被保険者でない方（第5号・新設）</td><td class="num">―（加入対象外）</td><td class="num">月6.2万円<br><span class="cell-sub">企業年金等がある場合は合計で月6.2万円まで</span></td></tr>
+              </tbody>
+            </table>
+            <p class="rank-note">あわせて、企業型DC自体の拠出限度額も月5.5万円から月6.2万円へ引き上げられます。限度額は上限であって推奨額ではありません。60歳まで引き出せない性質があるため、生活費や近い将来の支出と分けて、無理のない範囲で拠出することが前提です。具体的な自分の区分と金額は、勤務先または加入先の金融機関（運営管理機関）で確認してください。</p>
+
             <h3 class="rank-h3">年金保険料と受給額の推移</h3>
             <p class="rank-h3-sub">2004年（平成16年）〜2026年（令和8年）の推移です。払う側の2系列（厚生年金保険料率・国民年金保険料の月額）と、受け取る側の1系列（老齢基礎年金・満額の年額）は単位が違うため、切り替えて表示します。</p>
             <div class="rank-toggle" id="penHistToggle" role="radiogroup" aria-label="年金保険料と受給額の推移の表示切替">
@@ -1372,6 +1454,9 @@
         <h3 class="notes-h3">年金保険料と受給額の推移について</h3>
 <p class="rank-note" id="penHistNote">–</p>
 <p class="intl-src">出典：厚生労働省・日本年金機構（厚生年金保険料率の推移、国民年金保険料の変遷、老齢基礎年金の満額）。</p>
+        <h3 class="notes-h3">年金の3階部分・企業年金・iDeCoについて</h3>
+<p class="rank-note">「3階部分」サブタブの内容は制度の一般的な説明で、特定の個人の加入状況や将来の受給額を断定するものではありません。企業年金の有無・種類・金額は勤務先によって異なり、iDeCoの拠出限度額の区分も勤務先の制度によって決まります。自分の区分は勤務先の総務・人事、または加入先の金融機関（運営管理機関）で確認してください。iDeCoの税制（掛金の全額所得控除・運用益の非課税・受取時の課税）は2026年12月1日施行の改正時点の制度に基づきます。拠出限度額の改正後は2026年12月分の掛金（2027年1月26日の引き落とし分）から適用されます。運用には元本割れの可能性があり、口座管理手数料等の費用がかかります。</p>
+<p class="intl-src">出典：厚生労働省「2025年の制度改正」（iDeCo・企業型DC・国民年金基金の拠出限度額の引き上げ＝2026年12月1日施行予定、第2号は企業年金と共通の月6.2万円、第1号は国民年金基金と共通の月7.5万円、加入可能年齢の70歳未満への引き上げ）、厚生労働省のiDeCo制度案内・iDeCo公式サイト（国民年金基金連合会）および日本年金機構の企業年金・公的年金の案内（3階建ての構造、確定給付企業年金・企業型確定拠出年金・厚生年金基金の仕組み、掛金の所得控除と受取時の課税、60歳まで原則引き出し不可）。</p>
       </section>
 
 
@@ -3110,6 +3195,8 @@
         <ul class="src-list">
           <li><span class="src-name">厚生労働省・日本年金機構 — 厚生年金保険料率の推移、国民年金保険料の変遷、老齢基礎年金の満額</span><span class="src-use">年金保険料と受給額の推移（2004年〜2026年）の3系列に使用。試算の満額は令和8年度の年847,300円。</span></li>
           <li><span class="src-name">日本年金機構「ねんきんネット」・ねんきん定期便</span><span class="src-use">正確な見込額の確認先として、年金タブの注意書きに記載（このサイトの試算は現在の制度に基づく概算）。</span></li>
+          <li><span class="src-name">厚生労働省「2025年の制度改正」・同省の私的年金制度の案内</span><span class="src-use">年金の3階建ての構造と、企業年金（確定給付企業年金DB・企業型確定拠出年金DC・厚生年金基金）の概要、およびiDeCo・企業型DC・国民年金基金の拠出限度額の引き上げ（2026年12月1日施行、2026年12月分の掛金＝2027年1月26日引き落とし分から適用。第2号は企業年金と共通で月6.2万円＝企業年金なしの会社員は月2.3万円から引上げ、企業年金ありは月2.0万円・合計5.5万円から合計6.2万円へ。第1号・第4号は国民年金基金等と合算で月6.8万円→7.5万円。第3号は月2.3万円で変更なし。第5号を新設し月6.2万円）と、iDeCoの加入可能年齢の70歳未満への引き上げに使用。</span></li>
+          <li><span class="src-name">iDeCo公式サイト（国民年金基金連合会）・厚生労働省のiDeCo制度案内</span><span class="src-use">iDeCoの基本（掛金の全額所得控除、運用益は非課税で受取時は受取方法に応じた課税、60歳まで原則引き出し不可、元本割れの可能性、口座管理手数料等の費用）に使用。</span></li>
         </ul>
 
         <h3>国際比較タブ</h3>
@@ -7081,6 +7168,7 @@
         var SPLIT_CONFIGS = [
           { tab: 'pension', sectionId: 'pensionSection', markers: [
             { id: 'penIntro', group: 'estimate' },
+            { text: '年金の3階建てと3階部分', group: 'floor3' },
             { text: '年金保険料と受給額の推移', group: 'history' }
           ] },
           { tab: 'budget', sectionId: 'budgetSection', markers: [
@@ -7471,6 +7559,9 @@
           { t: '所得税の壁（178万円・旧103万円）と住民税の壁', tab: 'wall', target: 'wallTax', kw: 'しょとくぜい 所得税 178万円 160万円 103万円 基礎控除 きそこうじょ 給与所得控除 きゅうよしょとくこうじょ じゅうみんぜい 住民税 110万円 かかり始める' },
           { t: '年金の試算（65歳からの受給額）', tab: 'pension', sub: 'estimate', target: 'pensionSection', kw: 'ねんきん 年金 ろうれいねんきん 老齢年金 受給額 じゅきゅうがく 試算 しさん 65歳 もらえる金額' },
           { t: '年金保険料と受給額の推移', tab: 'pension', sub: 'history', head: '年金保険料と受給額の推移', kw: 'ねんきんほけんりょう 年金保険料 推移 すいい 厚生年金 こうせいねんきん 国民年金 こくみんねんきん 満額 まんがく 基礎年金 きそねんきん' },
+          { t: '年金の3階部分（企業年金・iDeCo）', tab: 'pension', sub: 'floor3', head: '年金の3階建てと3階部分', kw: 'さんかい 3階 さんかいだて 3階建て きぎょうねんきん 企業年金 あいでこ iDeCo イデコ 個人型確定拠出年金 こじんがたかくていきょしゅつねんきん 確定拠出年金 かくていきょしゅつねんきん 企業型DC きぎょうがたDC DB DC 確定給付企業年金 かくていきゅうふ 国民年金基金 こくみんねんきんききん 拠出限度額 きょしゅつげんどがく 6.2万円 2.3万円 自助 じじょ 私的年金 してきねんきん' },
+          { t: 'iDeCoの拠出限度額（2026年12月改正）', tab: 'pension', sub: 'floor3', head: 'iDeCoの拠出限度額（2026年12月改正の前後）', kw: 'あいでこ iDeCo イデコ 拠出限度額 きょしゅつげんどがく 限度額 げんどがく 改正 かいせい 6.2万円 62,000円 2.3万円 7.5万円 掛金 かけきん 所得控除 しょとくこうじょ' },
+          { t: '企業年金の種類と自分の3階の確認方法', tab: 'pension', sub: 'floor3', head: '企業年金の種類（DB・企業型DC・厚生年金基金）', kw: 'きぎょうねんきん 企業年金 DB DC 確定給付 かくていきゅうふ 確定拠出 かくていきょしゅつ 厚生年金基金 こうせいねんきんききん 給与明細 きゅうよめいさい 確認 かくにん 3階 さんかい' },
           { t: '国民負担率の国際比較', tab: 'intl', head: '国民負担率の国際比較（対国民所得比）', kw: 'こくみんふたんりつ 国民負担率 こくさいひかく 国際比較 OECD 諸外国 しょがいこく 税金 ぜいきん' },
           { t: '税ウェッジ（給料から引かれる割合）', tab: 'intl', head: '個人の税ウェッジ（給料から引かれる割合）', kw: 'ぜいウェッジ 税ウェッジ ウェッジ 引かれる割合 わりあい 国際比較 こくさいひかく' },
           { t: '国の予算（歳入と歳出・省庁別）', tab: 'budget', sub: 'main', head: '歳入（入ってくるお金）', kw: 'よさん 予算 さいにゅう 歳入 さいしゅつ 歳出 しょうちょうべつ 省庁別 一般会計 いっぱんかいけい 国家予算 こっかよさん' },
