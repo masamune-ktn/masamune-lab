@@ -4887,10 +4887,15 @@
           document.getElementById('rankSection').hidden = isSelf;
           document.getElementById('rankSelfNote').hidden = !isSelf;
           document.getElementById('histSection').hidden = isSelf;
-          if (!isSelf) { renderRank(income); renderWorld(income); renderHist(income); }
-          renderKenpoRank(income);
-          renderKokuhoRank();
-          renderPension(income);
+          // ランキング／年別／年金は遅延描画：パネル表示中なら即時に描き、未表示なら
+          // クロージャを保留して、表示された時点でこの入力のまま描く（requestPanelRender）。
+          requestPanelRender('rank', function () {
+            if (!isSelf) { renderRank(income); renderWorld(income); }
+            renderKenpoRank(income);
+            renderKokuhoRank();
+          });
+          if (!isSelf) requestPanelRender('hist', function () { renderHist(income); });
+          requestPanelRender('pension', function () { renderPension(income); });
           document.getElementById('stepsEmployee').hidden = isSelf;
           document.getElementById('stepsSelf').hidden = !isSelf;
           document.getElementById('notesEmployee').hidden = isSelf;
@@ -4955,7 +4960,7 @@
             document.getElementById('stepITRateDetail').textContent = r.taxableIT > 0 ? '課税所得に税率 ' + (r.rate * 100) + '% を適用し、復興特別所得税2.1%を加算（100円未満切捨て）' : '課税所得が0のため所得税はかかりません';
             document.getElementById('stepResidentTax').textContent = '¥' + fmt(r.residentTax);
             document.getElementById('stepRTDetail').textContent = r.residentTax > 0 ? '課税所得 ¥' + fmt(r.taxableRT) + '（基礎控除43万円）× 10% − 調整控除2,500円 ＋ 均等割4,000円 ＋ 森林環境税1,000円' : '所得が非課税の範囲のため住民税はかかりません';
-            renderEmployer(income, r);
+            requestPanelRender('calc/employer', function () { renderEmployer(income, r); });
           } else {
             document.getElementById('segExpense').hidden = false;
             document.getElementById('segBizTax').hidden = false;
@@ -5010,8 +5015,8 @@
             }
           }
 
-          renderVat(income, r);
-          renderFurusato(income, r);
+          requestPanelRender('calc/vat', function () { renderVat(income, r); });
+          requestPanelRender('calc/furusato', function () { renderFurusato(income, r); });
 
           var btns = presets.querySelectorAll('button');
           for (var j = 0; j < btns.length; j++) {
@@ -8069,6 +8074,97 @@
           tableWrap.innerHTML = th;
         }
 
+        // ===== 遅延描画（軽量化） =====
+        // グラフ・表の生成は、そのパネル（タブ／サブタブ）が初めて表示された時にだけ行う。
+        // ・静的データのパネル：初回表示時に1回だけ描く（render-once）。年度セレクト等の
+        //   変更ハンドラは従来どおり各 render 関数を直接呼ぶので、初回描画後の挙動は不変。
+        // ・計算系のパネル（ランキング／年別／年金と、計算タブの消費税・会社負担・
+        //   ふるさと納税サブタブ）：render() は描画クロージャを保留し、パネル表示中なら
+        //   その場で描き、未表示なら表示された時点で最新の入力で描く。
+        // 表示判定は activeTab とサブタブバーの .active（状態の正本）から読む。
+        // サブタブ切替は別スクリプトが担うため、ここでは .subtab-btn のクリックを
+        // 追加で受けて該当パネルを描く。サイドバーのサブ項目・ページ内検索も最終的に
+        // このボタンの click() を呼ぶため、同じ経路で描画されてから表示される。
+        var lazyDone = {};
+        var lazyPending = {};
+        function currentSubtab(tab) {
+          var bar = document.querySelector('[data-subtab-bar="' + tab + '"]');
+          if (!bar) return null;
+          var ab = bar.querySelector('.subtab-btn.active');
+          return ab ? ab.getAttribute('data-subtab') : null;
+        }
+        function panelVisible(key) {
+          var slash = key.indexOf('/');
+          var tab = slash === -1 ? key : key.substring(0, slash);
+          if (tab !== activeTab) return false;
+          return slash === -1 || currentSubtab(tab) === key.substring(slash + 1);
+        }
+        function lazyShowPanel(key) {
+          var list = LAZY_STATIC[key];
+          if (list) {
+            for (var i = 0; i < list.length; i++) {
+              if (!lazyDone[list[i][0]]) {
+                lazyDone[list[i][0]] = true;
+                list[i][1]();
+              }
+            }
+          }
+          var fn = lazyPending[key];
+          if (fn) {
+            lazyPending[key] = null;
+            fn();
+          }
+        }
+        function lazyFlushVisible() {
+          lazyShowPanel(activeTab);
+          var sub = currentSubtab(activeTab);
+          if (sub) lazyShowPanel(activeTab + '/' + sub);
+        }
+        function requestPanelRender(key, fn) {
+          if (panelVisible(key)) fn();
+          else lazyPending[key] = fn;
+        }
+        // 静的パネルの対応表：キー「タブ」または「タブ/サブタブ」→ [描画済みキー, 描画関数]
+        // renderBudget は予算タブの main（歳入・歳出）／tax（税収の内訳）／use（目的別の一部）を
+        // まとめて書く1関数なので、3つのサブタブで同じ描画済みキーを共有する。
+        var LAZY_STATIC = {
+          'budget/main': [['budgetMain', renderBudget]],
+          'budget/tax': [['budgetMain', renderBudget]],
+          'budget/use': [['budgetMain', renderBudget]],
+          'budget/taxhist': [['taxrev', renderTaxRev]],
+          'budget/burden': [['burden', renderBurden]],
+          'budget/benefit': [['benefit', renderBenefit]],
+          'budget/pb': [['pb', renderPb]],
+          'budget/rates': [['rates', function () { renderPolicyRate(); renderJgbRate(); renderNikkeiCmp(); }]],
+          'pop': [['pop', renderPop]],
+          'labor/overtime': [['laborOt', function () { renderLabor(); renderLaborRank(); }]],
+          'labor/sales': [['sales', renderSalesRank]],
+          'labor/salary': [['salary', renderSalaryRank]],
+          'labor/holiday': [['holiday', renderHolidayRank]],
+          'labor/minwage': [['minwage', renderMinwage]],
+          'labor/turnover': [['turnover', renderTurnoverRank]],
+          'labor/realwage': [['realwage', renderRealwage]],
+          'labor/emptype': [['emptype', renderEmptype]],
+          'labor/gender': [['gender', renderGender]],
+          'labor/share': [['share', renderShare]],
+          'politics/seats': [['seats', renderSeats]],
+          'politics/subsidy': [['subsidy', renderSubsidy]],
+          'politics/turnout': [['turnout', renderTurnout]],
+          'energy/selfsuff': [['selfsuff', renderSelfSuff]],
+          'energy/power': [['power', function () { renderGen(); renderCons(); renderLoss(); }]],
+          'compare': [['compare', renderCompare]]
+        };
+        var lazySubBtns = document.querySelectorAll('.subtab-btn');
+        for (var lsi = 0; lsi < lazySubBtns.length; lsi++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              var bar = btn.closest ? btn.closest('[data-subtab-bar]') : null;
+              if (!bar) return;
+              lazyShowPanel(bar.getAttribute('data-subtab-bar') + '/' + btn.getAttribute('data-subtab'));
+            });
+          })(lazySubBtns[lsi]);
+        }
+
         // ===== タブ切替 =====
         // 表示切替は .tab-off クラスの付け外し（表示/非表示）のみで行い、
         // セクション内の要素は作り直さない。モード連動の hidden 属性とは独立に管理する。
@@ -8178,6 +8274,8 @@
               bar.scrollLeft = Math.max(0, targetLeft);
             }
           }
+          // 表示されたタブ／選択中サブタブのパネルを、未描画ならこの時点で描く（遅延描画）
+          lazyFlushVisible();
         }
         // 働き方モード連動：自営業では「年別」タブ（会社員専用）を隠し、
         // 表示中だったら「計算」タブへ自動で戻す。render() の末尾から呼ばれる。
@@ -8217,34 +8315,9 @@
         }
         applyTabs();
 
-        renderBudget();
-        renderBurden();
-        renderPb();
-        renderBenefit();
-        renderTaxRev();
-        renderPop();
-        renderLabor();
-        renderLaborRank();
-        renderSalesRank();
-        renderSalaryRank();
-        renderHolidayRank();
-        renderTurnoverRank();
-        renderMinwage();
-        renderRealwage();
-        renderEmptype();
-        renderGender();
-        renderShare();
-        renderPolicyRate();
-        renderJgbRate();
-        renderNikkeiCmp();
-        renderSeats();
-        renderSubsidy();
-        renderTurnout();
-        renderSelfSuff();
-        renderGen();
-        renderCons();
-        renderLoss();
-        renderCompare();
+        // 静的データのグラフ・表はここでは描かない。各タブ／サブタブが初めて
+        // 表示された時に LAZY_STATIC の対応表から描く（遅延描画）。
+        // 初期表示タブ（年収計算）だけは従来どおり即時に描く。
         setValue(500, false);
       })();
     </script>
