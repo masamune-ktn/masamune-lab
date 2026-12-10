@@ -738,6 +738,23 @@
       .agestruct-bar .seg-a4 { background: var(--c-kaigo); opacity: .88; }
       .agestruct-bar .seg-a5 { background: var(--c-resident); opacity: .88; }
       @media (max-width: 560px) { .agestruct-row { grid-template-columns: 8.4em 1fr 4.8em; gap: 6px; } .agestruct-row .aname { font-size: .78rem; } .agestruct-row .atotal { font-size: .82rem; } }
+      /* ===== 業種くらべ（横断比較表） ===== */
+      .industry-cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; }
+      .industry-cmp-table { min-width: 680px; margin-top: 0; }
+      .industry-cmp-table th, .industry-cmp-table td { white-space: nowrap; }
+      .industry-cmp-table td:first-child { font-weight: 700; }
+      .industry-cmp-table .cmp-na { color: var(--ink-2); }
+      .cmp-sort-btn {
+        display: block; width: 100%; min-height: 2rem; border: 0; background: transparent;
+        color: inherit; font: inherit; font-weight: 700; font-size: .78rem; text-align: inherit;
+        cursor: pointer; padding: 2px 0; line-height: 1.4;
+        touch-action: manipulation; -webkit-tap-highlight-color: rgba(14, 107, 79, .18);
+        user-select: none; -webkit-user-select: none;
+      }
+      .cmp-sort-btn:hover { color: var(--accent); }
+      .cmp-sort-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .cmp-sort-btn .cmp-year { display: block; font-weight: 500; font-size: .7rem; color: var(--ink-2); }
+      .cmp-sort-btn .cmp-sort-ind { color: var(--accent); font-size: .72rem; margin-left: 3px; }
       .pop-track { display: flex; height: 22px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
       .pop-track > div { height: 100%; min-width: 0; }
       .pop-track .seg-young { background: var(--c-kaigo); opacity: .85; }
@@ -934,6 +951,7 @@
               <button type="button" class="side-sub-btn" data-side-subtab="share" aria-selected="false">労働分配率</button>
               <button type="button" class="side-sub-btn" data-side-subtab="karoshi" aria-selected="false">過労死等</button>
               <button type="button" class="side-sub-btn" data-side-subtab="agestruct" aria-selected="false">年齢構成</button>
+              <button type="button" class="side-sub-btn" data-side-subtab="compare" aria-selected="false">業種くらべ</button>
             </div>
             <button type="button" class="side-btn has-subs" data-target-tab="politics" data-cat="cat-data" role="tab" aria-selected="false" aria-expanded="false">政治</button>
             <div class="side-subs" data-side-subs="politics" hidden>
@@ -2493,7 +2511,7 @@
       </section>
 <section class="card intl" id="laborSection" data-tab="labor">
         <h2>労働・残業時間</h2>
-        <p class="intl-intro">仕事によって残業時間はどれだけ違うのか。厚生労働省「毎月勤労統計調査」の産業別・所定外労働時間（1人平均月間）で、2010年〜2025年の推移を見ます。このページの税金・年金の計算には影響しない、労働時間の長期統計です。「最低賃金」では、地域別最低賃金の全国加重平均の推移（2002年度〜2025年度）と、都道府県別の最新額（2025年度）を見ます。「離職率」では、厚生労働省「雇用動向調査」の産業別離職率と入職率（2019年・2024年・2025年）を見ます。「実質賃金」では、実質賃金指数と消費者物価指数（CPI）の推移（2000年〜2025年）を重ねて、物価を差し引いた賃金の動きを見ます。「雇用形態」では、総務省「労働力調査」による正規・非正規の雇用者数と非正規の割合の推移（2002年〜2025年）を見ます。「男女別賃金」では、厚生労働省「賃金構造基本統計調査」による男女別の所定内給与額と、男性を100とした女性の水準の推移（2005年〜2025年）、OECDの男女間賃金格差の国際比較を見ます。「労働分配率」では、財務省「法人企業統計調査」による労働分配率（人件費÷付加価値額、全産業）の推移（1997年度〜2025年度）と、企業規模別の推移（2006年度〜2024年度）を見ます。「過労死等」では、厚生労働省「過労死等の労災補償状況」による脳・心臓疾患と精神障害の労災請求件数・支給決定（認定）件数の推移（2010年度〜2025年度）と、令和7年度の業種別件数・雇用者10万人あたりの割合（分母は総務省「労働力調査」の業種別雇用者数）を見ます。「年齢構成」では、総務省「労働力調査」による産業大分類別の就業者（2025年平均）の年齢構成（29歳以下／30代／40代／50代／60歳以上の構成比）を見ます。</p>
+        <p class="intl-intro">仕事によって残業時間はどれだけ違うのか。厚生労働省「毎月勤労統計調査」の産業別・所定外労働時間（1人平均月間）で、2010年〜2025年の推移を見ます。このページの税金・年金の計算には影響しない、労働時間の長期統計です。「最低賃金」では、地域別最低賃金の全国加重平均の推移（2002年度〜2025年度）と、都道府県別の最新額（2025年度）を見ます。「離職率」では、厚生労働省「雇用動向調査」の産業別離職率と入職率（2019年・2024年・2025年）を見ます。「実質賃金」では、実質賃金指数と消費者物価指数（CPI）の推移（2000年〜2025年）を重ねて、物価を差し引いた賃金の動きを見ます。「雇用形態」では、総務省「労働力調査」による正規・非正規の雇用者数と非正規の割合の推移（2002年〜2025年）を見ます。「男女別賃金」では、厚生労働省「賃金構造基本統計調査」による男女別の所定内給与額と、男性を100とした女性の水準の推移（2005年〜2025年）、OECDの男女間賃金格差の国際比較を見ます。「労働分配率」では、財務省「法人企業統計調査」による労働分配率（人件費÷付加価値額、全産業）の推移（1997年度〜2025年度）と、企業規模別の推移（2006年度〜2024年度）を見ます。「過労死等」では、厚生労働省「過労死等の労災補償状況」による脳・心臓疾患と精神障害の労災請求件数・支給決定（認定）件数の推移（2010年度〜2025年度）と、令和7年度の業種別件数・雇用者10万人あたりの割合（分母は総務省「労働力調査」の業種別雇用者数）を見ます。「年齢構成」では、総務省「労働力調査」による産業大分類別の就業者（2025年平均）の年齢構成（29歳以下／30代／40代／50代／60歳以上の構成比）を見ます。「業種くらべ」では、これらの業種別データを主要10業種で横断し、60歳以上の割合・平均年収・年間休日数・離職率・残業時間・過労死等の請求割合（雇用者10万人あたり）を1つの表で比べます。</p>
 
         <div class="subtab-bar" data-subtab-bar="labor" role="tablist" aria-label="労働タブの表示切替">
           <button type="button" class="subtab-btn active" data-subtab="overtime" role="tab" aria-selected="true">残業時間</button>
@@ -2508,6 +2526,7 @@
           <button type="button" class="subtab-btn" data-subtab="share" role="tab" aria-selected="false">労働分配率</button>
           <button type="button" class="subtab-btn" data-subtab="karoshi" role="tab" aria-selected="false">過労死等</button>
           <button type="button" class="subtab-btn" data-subtab="agestruct" role="tab" aria-selected="false">年齢構成</button>
+          <button type="button" class="subtab-btn" data-subtab="compare" role="tab" aria-selected="false">業種くらべ</button>
         </div>
         <h3>産業別の残業時間の推移（2010年〜2025年）</h3>
         <p class="intl-sub">「所定外労働時間」は、早出・残業・臨時の呼出・休日出勤など、所定の労働時間を超えて働いた時間で、公的統計でいう残業時間にあたります。事業所規模5人以上、一般労働者とパートタイム労働者を含む常用労働者（就業形態計）の1人平均月間です。産業を選ぶと、その産業の線（実線）と全産業平均＝調査産業計の線（破線）を重ねて比べられます。</p>
@@ -2922,6 +2941,36 @@
           <li><b>人数の多い業種は全産業に近い構成</b>です。製造業（1,033万人）・卸売業，小売業（1,029万人）・医療，福祉（947万人）はいずれも60歳以上が17〜22%で、医療，福祉は年齢帯が比較的均等に分布しています。</li>
         </ul>
 
+
+        <h3 id="industryCompareTitle">業種くらべ（主要10業種の横断比較）</h3>
+        <p class="intl-sub">この労働タブの各サブタブに散らばっている業種別データを、主要10業種について1つの表に横断したものです。新しいデータは足しておらず、値はすべて各セクション（年齢構成・平均年収・年間休日数・離職率・残業時間・過労死等）の表示と一致します。業界の未来は、ざっくり<b>需要（仕事の量・市場規模）×供給（働く人の量と年齢構成）×分け前（稼ぎが働く人にどれだけ回るか）</b>で決まります。この表で見られるのは、そのうち<b>供給</b>（60歳以上の割合）と、働く条件にあたる<b>年収・休日・残業・離職率・過労死等</b>で、<b>需要（市場規模の伸び）は含みません</b>。需要の材料としては「売上高」サブタブの産業別売上高もあわせて見てください。また、列ごとにデータの年次が違います（各列の見出しに明記）。1つの列だけでは業界の良し悪しは決まらないため、行全体を横に読むための表です。</p>
+        <p class="intl-sub">列見出しのボタンを押すと、その列の値で並び替えられます（もう一度押すと昇順・降順が切り替わります）。「―」は、このサイトの既存セクションに対応する値がない項目です（理由は表の下の注記）。過労死等の列は、脳・心臓疾患と精神障害の<b>請求件数の合計</b>を雇用者数で割った雇用者10万人あたりの件数で、<b>請求ベース</b>の数字です（認定件数ではありません）。</p>
+        <div class="industry-cmp-wrap">
+          <table class="pen-table industry-cmp-table" id="industryCmpTable">
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" class="cmp-sort-btn" data-cmp-key="name">業種<span class="cmp-year">主要10業種</span><span class="cmp-sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col"><button type="button" class="cmp-sort-btn" data-cmp-key="age60">60歳以上の割合<span class="cmp-year">2025年平均</span><span class="cmp-sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col"><button type="button" class="cmp-sort-btn" data-cmp-key="salary">平均年収<span class="cmp-year">2024年分</span><span class="cmp-sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col"><button type="button" class="cmp-sort-btn" data-cmp-key="holiday">年間休日数<span class="cmp-year">令和7年調査（2024年実績）</span><span class="cmp-sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col"><button type="button" class="cmp-sort-btn" data-cmp-key="turnover">離職率<span class="cmp-year">2025年</span><span class="cmp-sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col"><button type="button" class="cmp-sort-btn" data-cmp-key="overtime">残業時間（月平均）<span class="cmp-year">2025年</span><span class="cmp-sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col"><button type="button" class="cmp-sort-btn" data-cmp-key="karoshi">過労死等の請求（10万人あたり）<span class="cmp-year">2025年度・脳心臓＋精神の合計</span><span class="cmp-sort-ind" aria-hidden="true"></span></button></th>
+              </tr>
+            </thead>
+            <tbody id="industryCmpTableBody"></tbody>
+          </table>
+        </div>
+        <ul class="intl-points">
+          <li><b>運輸業，郵便業は条件面が突出して厳しい</b>のに、離職率は低めです。残業20.6時間（10業種で最長）・年間休日107.6日（最少）・過労死等の請求20.5件／10万人（最多）と負担の指標がそろって悪い一方、離職率は9.0%と低めにとどまっています。<b>離職率が低い＝良い業界とは限りません</b>。転職しにくい事情や年齢構成（50代以上が約52%）なども含めて読む必要があります。</li>
+          <li><b>情報通信業は供給と条件の両方が強い</b>業種です。60歳以上は8.3%と最も低く（若い）、平均年収660万円・年間休日123.2日（最多）ですが、残業15.8時間は運輸業，郵便業に次ぐ長さで、弱点は労働時間です。</li>
+          <li><b>医療，福祉は残業が最短でも負担が軽いわけではありません</b>。残業4.9時間は10業種で最も短い一方、過労死等の請求は15.2件／10万人（大半は精神障害）と運輸業，郵便業に次いで多く、離職率も14.3%と高めです。残業時間はパートタイム労働者を含む平均で短く出る面があり（「年齢構成」「過労死等」の注意書き参照）、指標を1つだけ見ると実態を取り違えます。</li>
+          <li><b>建設業は供給側の将来が読み取りやすい</b>業種です。60歳以上25.4%・29歳以下12.0%（「年齢構成」参照）で、50代以上が半分を超えます。年収565万円は中位ですが、残業12.8時間と過労死等の請求10.3件／10万人はやや高めです。</li>
+          <li><b>教育，学習支援業の平均年収（549万円）</b>は、民間給与実態統計調査の区分が「学術研究，専門・技術サービス業」との合算のため、その合算区分の値をそのまま載せています（「平均年収」セクションの表示と同じ値）。他の列は教育，学習支援業単独の値です。</li>
+          <li><b>電気・ガス・熱供給・水道業の「―」</b>：残業時間は、このサイトの残業セクションが追っている9産業に含まれていないため値がありません。過労死等は、労災側の業種区分では「その他の事業（上記以外の事業）」にまとめて数えられていて単独の件数がないため、割合を作れません。年収832万円・休日121.9日・離職率8.8%・60歳以上15.1%は各セクションの値です。</li>
+          <li><b>年次と定義は列ごとに違います</b>。年齢構成は就業者ベース（2025年平均）、平均年収は1年を通じて勤務した給与所得者（2024年分）、年間休日数は常用労働者30人以上の企業が定めた休日（2024年実績・有給休暇を含まない）、離職率は常用労働者計（2025年）、残業時間はパートタイムを含む常用労働者1人平均（2025年）、過労死等は請求ベース（2025年度）です。対象の範囲がそろっていないため、細かな差は目安として見てください。各列の詳しい定義と注意は、対応する各セクションと末尾の注意書きにあります。</li>
+        </ul>
+
       </section>
 
       
@@ -3052,6 +3101,15 @@
           <li>この統計は<b>産業全体の平均で、個別の会社の年齢構成ではありません</b>。同じ産業の中でも会社ごとの差は大きいため、就職・転職先の状況は、その会社の公表資料などで別に確認する必要があります。</li>
         </ul>
 <p class="intl-src">出典：総務省統計局「労働力調査（基本集計）」表2-2-1「年齢階級，産業別就業者数」（2025年平均、男女計。e-Stat データベース、2026年1月30日公表）および「労働力調査年報」基本集計・全国・構造表 I-B-5「年齢階級，産業別就業者数（実数及び構成比）」（2025年、2026年3月31日公表）。人数は万人単位の公表値で、年齢帯は5歳階級の合算です。</p>
+        <h3 class="notes-h3">業種くらべ（横断比較）について</h3>
+<ul class="intl-points">
+          <li><b>値はすべて既存セクションの再利用</b>です。60歳以上の割合は「年齢構成」、平均年収は「平均年収」（2024年分）、年間休日数は「年間休日数」（令和7年調査）、離職率は「離職率」（2025年）、残業時間は「残業時間」（2025年）、過労死等は「過労死等」（2025年度）の値をそのまま使い、新しい外部データは追加していません。したがって、各列の定義・対象範囲・注意点は、対応する各セクションの注意書きがそのまま当てはまります。</li>
+          <li><b>過労死等の列の作り方</b>：脳・心臓疾患と精神障害の請求件数を業種ごとに合計し、「過労死等」セクションと同じ分母（労働力調査2025年平均の業種別雇用者数）で割って10万人あたりに換算し、小数第1位に丸めています。個別に丸めた割合（例：運輸業，郵便業の脳・心臓7.8件＋精神12.7件）を足した値と一致しますが、業種によっては丸めの関係で0.1件ずれる場合があります（卸売業，小売業は合計796件から8.2件で、個別の丸めの合計8.3件とは異なります）。あくまで<b>請求ベース</b>で、認定件数ではありません。</li>
+          <li><b>業種の対応付け</b>：10業種のうち9業種は全列がそろいます。教育，学習支援業の平均年収だけは、原表（民間給与実態統計調査）の区分が学術研究，専門・技術サービス業との合算しかないため、その合算値（549万円）を載せています。電気・ガス・熱供給・水道業は、残業時間（このサイトの残業セクションの対象9産業に含まれない）と過労死等（労災側で「その他の事業」に合算され単独値がない）が対応付けできないため「―」としています。その他の候補業種（不動産業，物品賃貸業、学術研究，専門・技術サービス業、サービス業など）は残業時間の系列がないため、この表には入れていません。</li>
+          <li><b>需要は含みません</b>。この表は供給（年齢構成）と働く条件（年収・休日・残業・離職率・過労死等）だけの横断で、市場規模や仕事の量の将来見通しは扱っていません。「業界の未来」を考えるときは、需要×供給×分け前のうち需要が抜けた材料として読み、「売上高」セクションなどとあわせてください。</li>
+          <li><b>離職率の読み方</b>：離職率には定年・契約満了・解雇・出向など理由を問わないすべての離職が含まれます（「離職率」の注意書き参照）。低さは「辞めにくい・辞める必要がない・転職先が少ない」など複数の理由で起こりうるため、条件の指標（残業・休日・過労死等）と食い違う場合は、その食い違い自体が読みどころです（例：運輸業，郵便業）。</li>
+        </ul>
+<p class="intl-src">出典：各列とも、このタブの対応セクションと同じ出典によります。年齢構成＝総務省統計局「労働力調査（基本集計）」、平均年収＝国税庁「民間給与実態統計調査」、年間休日数＝厚生労働省「就労条件総合調査」令和7年調査、離職率＝厚生労働省「雇用動向調査」、残業時間＝厚生労働省「毎月勤労統計調査」、過労死等＝厚生労働省「過労死等の労災補償状況」（分母は総務省統計局「労働力調査（基本集計）」の業種別雇用者数）。詳しくは「出典」タブの「労働タブ」の項と、各セクション末尾の出典を参照してください。</p>
       </section>
 <section class="card intl" id="politicsSection" data-tab="politics">
         <h2>政治・政党別議席数、政党交付金と投票率</h2>
@@ -3765,6 +3823,7 @@
           <li><span class="src-name">財務省「法人企業統計調査」統計表2「業種別、規模別資産・負債・純資産及び損益表」（全産業）・中小企業庁「2026年版中小企業白書・小規模企業白書」第1-1-24図（資料：財務省「法人企業統計調査年報」）</span><span class="src-use">企業規模別の労働分配率（2006・2010・2015・2020・2022・2024年度）。2006〜2022年度は統計表2の規模別金額から算出、2024年度は白書の公表値。大企業（資本金10億円以上）は2006年度53.3%→2024年度47.3%、中規模企業（資本金1千万円以上1億円未満）は78.0%→74.4%、小規模企業（資本金1千万円未満）は85.8%→81.5%。「労働分配率」の規模別表示に使用。</span></li>
           <li><span class="src-name">厚生労働省「過労死等の労災補償状況」各年度版（令和7年度版は令和8年7月15日公表）表1-1・表1-2・表2-1・表2-2／厚生労働省「令和7年版過労死等防止対策白書（概要版）」第1章</span><span class="src-use">脳・心臓疾患と精神障害の労災請求件数・支給決定（認定）件数（うち死亡・自殺（未遂を含む））の推移（2010年度〜2025年度）と、令和7年度の業種別（大分類）件数。2021〜2025年度は令和7年度版の各表、2010〜2024年度の推移は白書概要版の図（資料：同「労災補償状況」）の数値を読み取り各年度版の公表値と突合。令和7年度は請求合計6,212件・支給決定合計1,310件（複数業務要因災害の認定11件を含む）で、業種別は脳・心臓疾患が運輸業，郵便業（請求257件・認定64件）、精神障害が医療，福祉（請求1,288件・認定292件）が最多。2024年度の精神障害の支給決定は白書の図の1,055件ではなく表2-1の1,056件を採用。割合（雇用者10万人あたり）の分母は総務省統計局「労働力調査（基本集計）」長期時系列表5「産業別雇用者数」（2025年平均）で、労災側の12業種すべてに対応付け（農業等と「その他の事業」は合算で対応付け、公務は労災対象外のため分母から除外）。</span></li>
           <li><span class="src-name">総務省統計局「労働力調査（基本集計）」表2-2-1「年齢階級，産業別就業者数」・「労働力調査年報」構造表 I-B-5</span><span class="src-use">産業大分類別の年齢階級別就業者数（2025年平均・男女計）。5歳階級を29歳以下／30代／40代／50代／60歳以上に集約して構成比を算出。全産業6,828万人で60歳以上22.3%、最も高い農業，林業は58.6%、最も低い情報通信業は8.3%。鉱業，採石業，砂利採取業（2万人）は15〜19歳が「集計していない（***）」のため年齢構成から除外。「年齢構成」の表示に使用。</span></li>
+          <li><span class="src-name">「業種くらべ」の横断表（既存データの再利用）</span><span class="src-use">新しい出典は追加していません。主要10業種について、年齢構成（労働力調査・2025年平均の60歳以上の割合）、平均年収（民間給与実態統計調査・2024年分。教育，学習支援業は学術研究，専門・技術サービス業との合算区分の値）、年間休日数（就労条件総合調査・令和7年調査）、離職率（雇用動向調査・2025年）、残業時間（毎月勤労統計調査・2025年。電気・ガス・熱供給・水道業は対象9産業外のため値なし）、過労死等の請求割合（過労死等の労災補償状況・2025年度の脳・心臓疾患＋精神障害の請求合計÷労働力調査の業種別雇用者数×10万。電気・ガス・熱供給・水道業は労災側で「その他の事業」に合算のため値なし）を並べたものです。各データの発行機関・資料名は、この「労働タブ」の項の各セクションの出典を参照してください。</span></li>
         </ul>
 
         <h3>政治タブ</h3>
@@ -7355,6 +7414,123 @@
           if (body) body.innerHTML = th;
         }
 
+        // ===== 労働：業種くらべ（主要10業種の横断比較） =====
+        // 値は新しいデータを持たず、このタブの既存セクションのデータ変数から引く：
+        // 60歳以上の割合＝AGESTRUCT_DATA（年齢構成と同じ ageStructPcts で算出）、
+        // 平均年収＝SALARY_DATA[2024]、年間休日数＝HOLIDAY_DATA、離職率＝TURNOVER_DATA[2025] の outR、
+        // 残業時間＝LABOR_DATA の2025年値、過労死等＝KAROSHI_IND_BRAIN／MENTAL の請求合計を
+        // KAROSHI_EMP で割った10万人あたり（karoshiRate と同じ式。合計件数から計算し、
+        // 個別に丸めた割合の単純合計とはしない）。
+        // 対応付け：教育，学習支援業の平均年収は原表の合算区分（学術研究，専門・技術
+        // サービス業との合算）の値。電気・ガス・熱供給・水道業は残業（対象9産業外）と
+        // 過労死等（労災側で「その他の事業」に合算）が対応付けできないため null（―表示）。
+        var INDUSTRY_CMP_DEFS = [
+          { name: '建設業', ot: 'construction', salaryName: '建設業' },
+          { name: '製造業', ot: 'manufacturing', salaryName: '製造業' },
+          { name: '情報通信業', ot: 'info', salaryName: '情報通信業' },
+          { name: '運輸業，郵便業', ot: 'transport', salaryName: '運輸業，郵便業' },
+          { name: '卸売業，小売業', ot: 'wholesale', salaryName: '卸売業，小売業' },
+          { name: '金融業，保険業', ot: 'finance', salaryName: '金融業，保険業' },
+          { name: '教育，学習支援業', ot: 'education', salaryName: '学術研究，専門・技術サービス業，教育，学習支援業', salaryNote: true },
+          { name: '医療，福祉', ot: 'medical', salaryName: '医療，福祉' },
+          { name: '宿泊業，飲食サービス業', ot: 'hotel', salaryName: '宿泊業，飲食サービス業' },
+          { name: '電気・ガス・熱供給・水道業', ot: null, salaryName: '電気・ガス・熱供給・水道業' }
+        ];
+        var industryCmpSort = { key: null, dir: 1 };
+        var industryCmpBound = false;
+        function industryCmpRows() {
+          function findNamed(rows, name) {
+            for (var i = 0; i < rows.length; i++) if (rows[i].name === name) return rows[i];
+            return null;
+          }
+          var brainByName = {}, mentalByName = {};
+          for (var bi = 0; bi < KAROSHI_IND_BRAIN.length; bi++) brainByName[KAROSHI_IND_BRAIN[bi][0]] = KAROSHI_IND_BRAIN[bi][1];
+          for (var mi = 0; mi < KAROSHI_IND_MENTAL.length; mi++) mentalByName[KAROSHI_IND_MENTAL[mi][0]] = KAROSHI_IND_MENTAL[mi][1];
+          var otIdx = LABOR_YEARS.indexOf(2025);
+          var out = [];
+          for (var d = 0; d < INDUSTRY_CMP_DEFS.length; d++) {
+            var def = INDUSTRY_CMP_DEFS[d];
+            var ageRow = null;
+            for (var ai = 0; ai < AGESTRUCT_DATA.length; ai++) if (AGESTRUCT_DATA[ai][0] === def.name) ageRow = AGESTRUCT_DATA[ai];
+            var sal = findNamed(SALARY_DATA[2024].rows, def.salaryName);
+            var hol = findNamed(HOLIDAY_DATA.rows, def.name);
+            var tur = findNamed(TURNOVER_DATA[2025].rows, def.name);
+            var kar = null;
+            if (brainByName[def.name] !== undefined && mentalByName[def.name] !== undefined && KAROSHI_EMP[def.name]) {
+              kar = karoshiRate(brainByName[def.name] + mentalByName[def.name], KAROSHI_EMP[def.name]);
+            }
+            out.push({
+              name: def.name,
+              age60: ageRow ? ageStructPcts(ageRow).pcts[4] : null,
+              salary: sal ? sal.val : null,
+              salaryNote: !!def.salaryNote,
+              holiday: hol ? hol.val : null,
+              turnover: tur ? tur.outR : null,
+              overtime: def.ot ? LABOR_DATA[def.ot].vals[otIdx] : null,
+              karoshi: kar
+            });
+          }
+          return out;
+        }
+        function renderIndustryCompare() {
+          var tbody = document.getElementById('industryCmpTableBody');
+          if (!tbody) return;
+          var rows = industryCmpRows();
+          if (industryCmpSort.key) {
+            var key = industryCmpSort.key, dir = industryCmpSort.dir;
+            rows.sort(function (a, b) {
+              if (key === 'name') return a.name.localeCompare(b.name, 'ja') * dir;
+              var av = a[key], bv = b[key];
+              if (av === null && bv === null) return 0;
+              if (av === null) return 1; // 値なし（―）は向きにかかわらず最後
+              if (bv === null) return -1;
+              return (av - bv) * dir;
+            });
+          }
+          function cell(v, fmt) {
+            return v === null ? '<td class="num cmp-na">―</td>' : '<td class="num">' + fmt(v) + '</td>';
+          }
+          var h = '';
+          for (var i = 0; i < rows.length; i++) {
+            var r = rows[i];
+            h += '<tr><td>' + r.name + '</td>'
+              + cell(r.age60, function (v) { return v.toFixed(1) + '%'; })
+              + (r.salary === null ? '<td class="num cmp-na">―</td>' : '<td class="num">' + Math.round(r.salary) + '万円' + (r.salaryNote ? '＊' : '') + '</td>')
+              + cell(r.holiday, function (v) { return v.toFixed(1) + '日'; })
+              + cell(r.turnover, function (v) { return v.toFixed(1) + '%'; })
+              + cell(r.overtime, function (v) { return v.toFixed(1) + '時間'; })
+              + cell(r.karoshi, function (v) { return v.toFixed(1) + '件'; })
+              + '</tr>';
+          }
+          // この tbody は業種くらべ表専用で、中の要素は作り直しても他に影響しない
+          tbody.innerHTML = h;
+          var table = document.getElementById('industryCmpTable');
+          if (table) {
+            var btns = table.querySelectorAll('.cmp-sort-btn');
+            for (var b = 0; b < btns.length; b++) {
+              var on = btns[b].getAttribute('data-cmp-key') === industryCmpSort.key;
+              var ind = btns[b].querySelector('.cmp-sort-ind');
+              if (ind) ind.textContent = on ? (industryCmpSort.dir === 1 ? '▲' : '▼') : '';
+              var th = btns[b].closest ? btns[b].closest('th') : btns[b].parentNode;
+              if (th) {
+                if (on) th.setAttribute('aria-sort', industryCmpSort.dir === 1 ? 'ascending' : 'descending');
+                else th.removeAttribute('aria-sort');
+              }
+            }
+            if (!industryCmpBound) {
+              industryCmpBound = true;
+              table.querySelector('thead').addEventListener('click', function (e) {
+                var btn = e.target && e.target.closest ? e.target.closest('.cmp-sort-btn') : null;
+                if (!btn) return;
+                var k = btn.getAttribute('data-cmp-key');
+                if (industryCmpSort.key === k) industryCmpSort.dir = -industryCmpSort.dir;
+                else industryCmpSort = { key: k, dir: 1 };
+                renderIndustryCompare();
+              });
+            }
+          }
+        }
+
         function renderLabor() {
           var wrap = document.getElementById('laborChartWrap');
           if (!wrap) return;
@@ -8541,6 +8717,7 @@
           'labor/share': [['share', renderShare]],
           'labor/karoshi': [['karoshi', renderKaroshi]],
           'labor/agestruct': [['agestruct', renderAgeStruct]],
+          'labor/compare': [['industryCompare', renderIndustryCompare]],
           'politics/seats': [['seats', renderSeats]],
           'politics/subsidy': [['subsidy', renderSubsidy]],
           'politics/turnout': [['turnout', renderTurnout]],
@@ -8863,7 +9040,8 @@
             { id: 'genderTitle', group: 'gender' },
             { id: 'shareTitle', group: 'share' },
             { id: 'karoshiTitle', group: 'karoshi' },
-            { id: 'ageStructTitle', group: 'agestruct' }
+            { id: 'ageStructTitle', group: 'agestruct' },
+            { id: 'industryCompareTitle', group: 'compare' }
           ] },
           { tab: 'politics', sectionId: 'politicsSection', markers: [
             { text: '政党別議席数の推移（衆議院総選挙・1990年〜2024年）', group: 'seats' },
@@ -9257,6 +9435,7 @@
           { t: '労働分配率の推移（法人企業統計）', tab: 'labor', sub: 'share', target: 'shareTitle', kw: 'ろうどうぶんぱいりつ 労働分配率 じんけんひ 人件費 ふかかち 付加価値 付加価値額 営業純益 えいぎょうじゅんえき 法人企業統計 ほうじんきぎょうとうけい 財務省 ざいむしょう 大企業 だいきぎょう 中小企業 ちゅうしょうきぎょう 賃上げ余力 ちんあげよりょく 63.0' },
           { t: '過労死等の労災認定（脳・心臓疾患／精神障害）', tab: 'labor', sub: 'karoshi', target: 'karoshiTitle', kw: 'かろうし 過労死 かろうじさつ 過労自殺 ろうさい 労災 労災認定 ろうさいにんてい 労災補償 のうしんぞうしっかん 脳・心臓疾患 せいしんしょうがい 精神障害 じさつ 自殺 支給決定 しきゅうけってい 請求件数 せいきゅうけんすう 認定件数 にんていけんすう 過労死等の労災補償状況 運輸業 医療福祉 パワーハラスメント わりあい 割合 10万人あたり 雇用者数 労働力調査 6212 1310' },
           { t: '業種別の年齢構成（産業別・年齢階級別就業者数）', tab: 'labor', sub: 'agestruct', target: 'ageStructTitle', kw: 'ねんれいこうせい 年齢構成 こうれいか 高齢化 わかて 若手 29歳以下 60歳以上 きょうきゅう 供給 ひとでぶそく 人手不足 さんぎょうべつ 産業別 ぎょうしゅべつ 業種別 ろうどうりょくちょうさ 労働力調査 しゅうぎょうしゃすう 就業者数 農業 ぎょぎょう 漁業 情報通信 6828' },
+          { t: '業種くらべ（主要10業種の横断比較・業界比較）', tab: 'labor', sub: 'compare', target: 'industryCompareTitle', kw: 'ぎょうしゅくらべ 業種くらべ ぎょうかいひかく 業界比較 さんぎょうべつひかく 産業別比較 横断 おうだん 並び替え ならびかえ ソート 業界の未来 ぎょうかいのみらい 需要 じゅよう 供給 きょうきゅう 分け前 わけまえ 運輸業 医療福祉 情報通信 建設業 製造業 20.5 15.2' },
           { t: '政党別議席数の推移', tab: 'politics', sub: 'seats', head: '政党別議席数の推移（衆議院総選挙・1990年〜2024年）', kw: 'ぎせき 議席 せいとう 政党 衆議院 しゅうぎいん 総選挙 そうせんきょ 自民党 じみんとう' },
           { t: '政党交付金', tab: 'politics', sub: 'subsidy', target: 'subsidyTitle', kw: 'せいとうこうふきん 政党交付金 政党助成金 せいとうじょせいきん 税金 ぜいきん 配分 はいぶん' },
           { t: '投票率の推移', tab: 'politics', sub: 'turnout', head: '投票率の推移（衆議院総選挙・参議院通常選挙）', kw: 'とうひょうりつ 投票率 選挙 せんきょ 参議院 さんぎいん 年代別 ねんだいべつ' },
